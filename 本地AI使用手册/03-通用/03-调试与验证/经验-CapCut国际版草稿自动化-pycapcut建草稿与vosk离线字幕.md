@@ -134,3 +134,17 @@ ASR：`python -X utf8 asr_to_srt.py <输入视频/音频> <输出.srt>`（ffmpeg
 - [[经验-无字幕视频批量ASR-whisper装不上改vosk小模型加imageio-ffmpeg]]（vosk 路线的前置经验）
 - [[经验-微信msg-video临时文件会被自动清理-收到媒体立即备份]]（本轮旁白源视频中途消失的教训）
 - 任务档案：`G:\AIrenwu\01_任务归档\2026-11-20_平静vlog剪辑\`（拍摄方案、准备报告、探针与 ASR 脚本、自测证据）
+
+## v9 补充（2026-11-27，纯手写 JSON 从零造多轨工程，无 pycapcut）
+
+本轮给《瑞克和莫蒂》S01E01 做 9 分 59 秒讲解粗剪草稿，全程没用 pycapcut，直接手写 `draft_content.json`。踩到 5 个此前没记录的坑，全部已验证：
+
+- **图片素材必须放 `materials.videos[]`，`type` 写 `"photo"`**。放 `materials.images` 会被 CapCut 直接忽略（本机所有现存草稿的 `materials.images` 都是 0 条）。photo 素材 `duration` 写 `10800000000`（3 小时，UI 上限），显示时长由片段 `source_timerange.duration` 决定。
+- **字体别抄模板**。模板里 `font.path` 指向 `.../Cache/effect/<id>/.../SourceHanSansCN-Medium.otf` 这类 effect 缓存，缓存被清后路径失效，文字会掉字。改用 CapCut 自带 `D:/CapCut/9.8.0.4213/Resources/Font/SystemFont/zh-hans.ttf`（10.2 MB，随安装包在）中文稳。**旧字体路径一定要先 `Test-Path`**，别假设模板里的还在。
+- **文字素材最省事的造法是 deepcopy 模板第一条 text 再改 `content`**。`content` 是 **JSON 字符串**（不是对象）：`{"styles":[{...,"fill":{...},"range":[0,n],"size":20,"font":{"id":...,"path":...}}],"text":"..."}`，约 150 个键手写不动。文本轨 segment：`render_index:14000`、`track_attribute:2`、`source_timerange:null`；`transform.y` 负值上移。
+- **多轨讲解稿的实用结构**：正片引用之间**故意留空隙＝口播位置**，每个空隙压一条「口播提示」文字；段落标签单独一轨铺满整段方便跳转。用户录旁白时对着提示念，不用另存稿，且口播长度变化只需拖一个空隙。EDL 用 `("sec",名称)/("clip",片段,起,止)/("card",卡名,秒)/("talk",秒,提示)` 四元组驱动生成最省心。
+- **`Path.replace()` 陷阱**：`str((d / "x.jpg").replace("\\","/"))` 报 `TypeError: Path.replace() takes 2 positional arguments but 3 were given`——`Path.replace` 是重命名方法不是字符串替换。必须先 `str()` 再 `.replace()`。
+- 封面生成走过两个废版（剧照只占 62% 高度留黑边、标题压出画面）；可用做法：剧照按「铺满 1080 高 → 按目标宽居中裁切 → 右侧 120px 与黑底 blend 渐隐」，左图右字，字块用 `x0 = 图宽 + 80` 起排。
+- **验收仍是三重文件级**（引用 0 缺失 / 全部素材 `exists()` / `duration` 三方对齐），CEF 截图黑屏问题本节不重复，见 [[踩坑-CapCut草稿素材路径迁移与CEF无法截图验证]]。
+
+任务档案：`G:\AIrenwu\01_任务归档\2026-11-27_瑞克莫蒂S01视频讲解准备\02_证据日志\第一集精讲交付核对表.md`

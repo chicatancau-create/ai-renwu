@@ -1,9 +1,10 @@
 # 01_任务归档 · 任务索引
 
-> 本目录是 G:\AIrenwu 的历史任务档案，共 **90** 个任务夹（截至 2026-11-26）。
+> 本目录是 G:\AIrenwu 的历史任务档案，共 **118** 个任务夹（截至 2026-11-30，实测枚举）。
 > 命名规矩：`YYYY-MM-DD_任务名`；标准内部分层 `01_报告 / 02_证据日志 / 03_工具脚本 / 04_产物`（空层可省略）。
-> 规矩出处：`2026-11-12_工作区整理`（首次定规）→ `2026-11-15_文件夹归类与大纲规矩`（升级为根目录 7 类铁律）。
+> 规矩出处：`2026-11-12_工作区整理`（首次定规）→ `2026-11-15_文件夹归类与大纲规矩`（升级为根目录分类铁律，2026-11-30 校准为 8 类）。
 > **历史证据快照（02_证据日志、各备份、盘点清单）不改写、不搬运内部内容。** 本索引只做导航，不动档案。
+> **禁止再用下划线开头的散目录**（如原 `_backup_idea_nodejs_20261128`，2026-11-30 已并入 `2026-11-28_IDEA里CCGUI节点路径修复`）；非规范名一律按日期+任务名归并进已有任务夹。
 
 ## 怎么用
 - 找某件事以前怎么做的：按下表定位任务夹 → 读它的「入口」文档 → 需要细节再进 02_证据日志。
@@ -18,6 +19,7 @@
 | `2026-10-10_桌面核心脚本\03_工具脚本\watch.py` | 计划任务 **WindowCenter** 常驻（`D:\PyCharm\Python\pythonw.exe`） | 移动/删除→窗口居中功能失效 |
 | `2026-11-25_电源按钮锁死休眠\脚本\` 与 `01_备份\` | 该夹 48 个 ps1 里有 32 处硬编码 `$root`、9 处 `Join-Path $root '01_备份'`、2 处 `$root '脚本\watch-power-buttons.ps1'`，且**无一处使用 `$PSScriptRoot`** | 改名/移动该夹 → 全部脚本路径失效 |
 | `2026-11-25_电源按钮锁死休眠\watch.log` `drift.log` `lock.log` | **写入者未查明**（每 4~5 分钟自动追加 `OK 11keys ok ...`，计划任务/进程/启动项/WMI 订阅均已排除） | 搬走会被原地重建，重新破坏根层；故登记为例外，保留在任务夹根层 |
+| `2026-11-27_瑞克莫蒂S01视频讲解准备\05_第一集精讲\clips\` 与 `cards\`（334 MB） | CapCut 草稿 `S01E01精讲_试播集全解_粗剪9分20` 的 16 个视频 + 7 张图片素材，路径写死在 `draft_content.json` 与 `draft_virtual_store.json` | 删/移 → 该草稿全部素材离线，9 分 59 秒的粗剪变空轨 |
 
 ## 任务索引（按日期）
 
@@ -113,8 +115,36 @@
 | 2026-11-26_两端仓库对齐与隐私清理 | 两端各7仓全公开+HEAD对齐+历史PII清零+技能迁移+删4仓 | 01_报告\2026-11-26_两端仓库对齐与隐私清理.md |
 | 2026-11-26_仓库清理优化与误删事故 | 删备份/清Git冗余/两文档优化+PII重做+污染修复+误删事故教训+补传40手册 | 01_报告\2026-11-26_仓库清理优化与误删事故.md |
 | 2026-11-26_远控部署与虚拟屏拓扑修正 | CrossDesk安装版无人值守+SnugWin装驱自启；克隆误报定因，v4两段式拓扑存库已验证双屏上线 | 01_报告\2026-11-26_远控部署与虚拟屏拓扑修正.md |
+| 2026-11-26_自建搜索服务审计优化 | 自建Everything搜索服务审计：修休眠+电池致每日刷新从未跑成(0x800710E0)、引擎单字面提速1.7~2.9倍、补看门狗5分钟自愈；同轮删净原版残留立卸载清快捷方式规则 | 01_报告\2026-11-26_自建搜索服务审计优化.md |
+| 2026-11-26_Harness配额耗尽排查 | Harness 429 真因是阿里云百炼 token-plan 月配额耗尽（12-12 恢复），换 codingplan 即恢复；代理跑该域名 TLS 失败属假故障 | 01_报告\2026-11-26_Harness配额耗尽排查.md |
+| 2026-11-26_梯子关闭断网检测 | 关梯子即断网真因是注册表 ProxyEnable=1 悬空指向已死的 127.0.0.1:7890（直连本身健康）；用常驻守卫+自动运行+订阅级 allow-lan 加固+防火墙开启四层兜住，强杀后约19秒国内自动恢复 | 01_报告\2026-11-26_梯子关闭断网检测.md |
+| 2026-11-27_CCSwitch横幅根因封堵 | 横幅反复弹的真源是计划任务 headroom-default-health 周期跑 ensure-headroom.ps1 → headroom apply_mutations() 在 scope=user 时把 manifest.base_env 全量写进 HKCU\Environment；根治=上游 URL 改由 proxy_args 的 --anthropic-api-url 承载，并从 base_env 与 mutations 两处删 env 记录（少删 mutations 会被按 previous="" 写回空值）；mtime 会被健康检查刷新，不能拿 mtime 判是否被改回 | 01_报告\2026-11-27_CCSwitch横幅根因封堵.md |
+| 2026-11-27_瑞克莫蒂S01视频讲解准备 | 《瑞克和莫蒂》S01 全 11 集（用户说 10 个，实为 11 集）字幕精读拆解 + NVENC 转码 10.1GB + 抽帧 218 张 + 逆向 CapCut 草稿结构批量生成 11 个可剪工程；含每集 7 节拆解文档（109 段/181 台词/185 片段/20.7 万字符）、59 个选题、全季制作总纲。**2026-11-27 追加第一集精讲**：21 个精华片段（334.4MB）+ 21 张金句卡 + 8 张全屏卡 + 三份精讲文档（12 精髓/8 价值观/9 分 20 秒执行单）+ CapCut 粗剪草稿 `S01E01精讲_试播集全解_粗剪9分20`（599 秒/4 轨/三重验收全过） | **2026-11-28 交付完整版 + 精简版成品**：完整版 v3.2 `S01E01精讲_成品_v3_字幕版.mp4`（628.21s/354.5MB/274 条字幕）+ 精简版 `S01E01精讲_精简版_字幕版.mp4`（324.63s/218.1MB/138 条字幕），均含 F5-TTS 克隆本人音色配音（10/15 条）、incompetech CC-BY BGM《Perspectives》（署名见 04_BGM署名与选型说明.md）、原片中文对白字幕（正片覆盖 84%）、12 项量化体检（爆音 0/电平跳变 0/C11 敏感段已打码+静音/字幕空档 0） | 01_报告\2026-11-27_瑞克莫蒂S01视频讲解准备.md<br>02_证据日志\第一集精讲交付核对表.md<br>05_第一集精讲\05_精简版制作记录.md<br>05_第一集精讲\06_敏感段处理与封面制作记录.md<br>05_第一集精讲\成品\ |<br>**2026-11-28 追加品牌版（片头片尾）**：账号「干饭光影日记 · 小影笔记」，片头 3.5035s（84 帧）/ 片尾 5.005s（120 帧），四件成品 `S01E01精讲_成品_v3_带片头片尾_字幕版.mp4`（636.76s/358.3MB/15266 帧）与 `S01E01精讲_精简版_带片头片尾_字幕版.mp4`（333.17s/220.9MB/7941 帧），体检爆音 0 / 电平跳变 0 / 字幕空档 0；同时修掉完整版 BGM 一直用旧曲 Cool_Vibes 的问题（改 Perspectives 后原 -70.6dB 死区消失）。品牌规范见 `05_第一集精讲\品牌\07_品牌规范与片头片尾说明.md`，第二集开工看 `05_第一集精讲\08_第二集交接文档.md`<br>**2026-11-28 成品迁到 H 盘（用户 m03336 新规）**：四件成片 + 三张封面 + 发布文案 → `H:\视频\成品\瑞克和莫蒂S01E01精讲\`（9 文件 1105.5MB，册内 `成片\`/`封面\`/`发布\`，4 个 mp4 逐个 MD5 与源比对一致；该目录由用户 2026-11-28 新建，要求「按内容单独成册、各册独立」）；原地删 D 盘两个输出目录 8 个 mp4 + G 盘成品目录 10 个 mp4，释放 D 2.14GB / G 2.65GB，只留 ass/srt/timeline/audit/封面/品牌模板/脚本。规则已写入 `D:\DevCache\.dsh\AGENTS.md` 第三节 + 全局记忆 `rule-video-editing-assets-and-outputs.md`
+| 2026-11-27_GitHub仓库分享给Gemini | Gemini 读 GitHub 只有 raw 链接有效且约 8000 字符封顶，「导入代码」只给文件清单读不到正文；给 7 仓各建 readable 分支把 2294 个超长文件切成 13539 段（原 main 未动），三层校验（本地逐字并集/匿名HTTP全200/Gemini实读9次全对）全通过 | 01_报告\2026-11-27_GitHub仓库分享给Gemini.md |
+| 2026-11-27_抖音群消息采集管道 | 绕开抖音聊天PC端加密本地库，用后台截图+RapidOCR+SQLite只追加去重实现两个群聊全自动采集；踩透启动链两真因(guard的persistent_mode+必须explorer当父进程)、CEF无UIA/后台滚轮失效等能力边界，并修掉假日期/水位线污染/三层去重等真bug | 01_报告\2026-11-27_抖音群消息采集管道.md |
+| 2026-11-27_虚拟机Java修复 | VMware 客户机 `java -version` 报 jvm.cfg 打不开，真因是机器 PATH 首位的 Oracle javapath 垫片指向早已删除的 jre1.8.0_202；改名垫片目录+清 PATH 死条目(保 REG_EXPAND_SZ)+设 JAVA_HOME 后恢复 1.8.0_202，附 VNC/共享目录远控客户机的可靠套路 | 01_报告\2026-11-27_虚拟机Java修复.md |
+| 2026-11-27_下载JDK小皮NginxRedis | JDK8u202+小皮v8.1+nginx1.30.8+Redis5.0.14.1 四条直链下到 H:\下载 并验 ZIP 条目/PE 版本；踩坑=小皮v8.1按钮是JS无href(须拼 CDN phpStudy_64.zip)、GitHub直链超时中断(须 -C - 续传)、ZIP 只看大小不够 | 01_报告\2026-11-27_下载JDK小皮NginxRedis.md |
+| 2026-11-27_虚拟机垃圾清理 | VMware 加密客户机 vmrun/SMB/端口全灭，改自写 RFB 客户端走 VM 自带 VNC 5901 做全量键鼠+共享文件夹传文件；三轮清理 C 盘 53.11→54.91GB(释放1.85GB)，坑=像素固定BGRX致满屏发黄、带Shift的keysym被静默丢弃、坐标须按2358/1600现截现算、加密VM关机后无口令起不来 | 01_报告\2026-11-27_虚拟机垃圾清理.md |
+| 2026-11-27_双碳系统数据库账号切换与启动验证 | 数据源 root/123456 改为 zhoumo 并补建 MySQL 账号授权；同版本驱动直连 + 按 IDEA classpath 整机启动(8.415s/HTTP 200)三层验证通过 | 01_报告\2026-11-27_双碳系统数据库账号切换与启动验证.md |
+| 2026-11-28_蓝牙适配器消失排查 | Win11 蓝牙开关消失真因=MT7922 蓝牙 USB 侧代码45幽灵态（11-27 15:02 被移除），重扫硬件+重启USB主控均无效，转冷启动断电处置（未验证） | 01_报告\2026-11-28_蓝牙适配器消失排查.md |
+| 2026-11-28_CodeWeave审计与记忆外迁 | CodeWeave 三端代码级只读审计出 83 项问题（B2/H16/M37/L28）并落成 6 份台账+16 份文档特注（全部纯追加 +N/-0）；同时把 MemSearch 插件写进仓库根的 `.memsearch/` 迁出到 DSH profile 内（项目外覆盖表，仓库 0 改动，check-layout 恢复 exit 0）。含四个可复用套路：多路只读子代理分工、同名记忆文件逐行判「互有独有内容」再按时间合并、向量库只重置单集合重建清旧路径、文档「只追加」用 git diff 行数自校验 | 01_报告\2026-11-28_CodeWeave审计与记忆外迁.md |
+| 2026-11-28_IDEA里CCGUI节点路径修复 | IDEA 右侧 CC GUI 报 `Saved Node.js path is not available: D:\Node.js\node.exe`：同一 node 路径在 IDE（`options\nodejs.xml`）与插件（`options\other.xml` 的 `claude.code.node.path`）各存一份，卸载 Node 24 后两份同时死链，只改一处仍报同一条；两份都改成 `D:\nodejs-current\node.exe` 并在面板点「保存」后 `idea.log` 三条正面证据齐（Saved manual Node.js path / Environment check passed for claude / Using configured Node.js path v26.13.1）。含四条可复用规则：junction 配置根别当两份改、改前 grep 确认无第三处、IDE 运行会回写须回读、验收只认日志正面行不认红字消失 | 01_报告\2026-11-28_IDEA里CCGUI节点路径修复.md |
+| 2026-11-28_鸿蒙歌单数据与ArkTS基础 | 截图+录屏还原黑马云音乐 16 条歌单数据（0–15 封面全 200、16.jpg 404 证边界）并讲清 interface/数组/this；wofuLe 页「接口通却全白」真因是 Text 传数组，附 ForEach+tip 修复版（未验证） | 01_报告\2026-11-28_鸿蒙歌单数据与ArkTS基础.md |
+| 2026-11-28_IDM自启关闭 | IDM 在任务管理器禁用后仍每次开机自启，真因是自身 `LaunchOnStart=1` 让 IDM 把禁用标记改回启用；置 0 + 删 `HKCU\...\Run` 的 `IDMan` 项 + 保留 03 禁用标志双保险，Run/LaunchOnStart/计划任务三项复查全过 | 01_报告\2026-11-28_IDM自启关闭.md |
+| 2026-11-28_Node24卸载与fnm双版本配置 | 卸载 MSI 版 Node 24，改用 fnm 装 v16.20.2 + v26.13.1（机器默认 26、项目内 .node-version 固定 16），解决 vue-cli4/webpack4 在 Node 17+ 报 `ERR_OSSL_EVP_UNSUPPORTED`（MD4 被 OpenSSL 3 禁用，对照实验实证）；连带修好卸载后 `D:\node-global` 六个 npm 包装器死链、`npm config get prefix` 回落导致的全局包"失踪"、User PATH 丢 `Roaming\npm`、计划任务硬编码 `D:\Node.js\node.exe`、残留空目录提权才可删；含 `Set-FnmOnLoad` 让 VSCode 直开项目终端也切 16 的关键一句 | 01_报告\2026-11-28_Node24卸载与fnm双版本配置.md |
+| 2026-11-28_双碳MES工厂建模404排查 | 「系统接口404异常」是 request.js 自拼文案，真因双叠加=后端9090未启动+后端缺 MesFactoryModelController（只有 Detail 版）；给出 Redis 必起、JDK25须换 corretto-1.8 编译、照抄六件套、前端仅改 index.vue 并新建 equipmentInfo.js、以「无 token 得 401」判路由通的完整教学方案，全程只读未改项目文件 | 01_报告\2026-11-28_双碳MES工厂建模404排查.md |
+| 2026-11-28_剪辑成品归H盘与磁盘分工 | 把「剪辑工具/素材放 D 盘、成品视频放 H 盘、原地只留可复用资产」落成硬规则；查清本机**没装剪映只有 CapCut 9.8.0.4213**（H 盘也没有叫「剪映」「成品」的目录，`E:\剪影\预存\JianyingPro Presets`、`JianyingHubMCP`、`pyJianYingDraft` 是三个假信号），靠既有导出习惯反推后由用户新建正式目录 `H:\视频\成品\`，按内容单独成册（册内 `成片\`/`封面\`/`发布\`）；四件成片 1105.5MB 逐件 MD5 双向核对后迁入，删 D 盘 8 个 + G 盘 10 个 mp4（含同集四代历史版本 2.7GB），D 盘 96.3→98.8GB、G 盘 62.1→64.7GB；另含清 `__pycache__` 后 venv 仍可用的实测验证 | 01_报告\2026-11-28_剪辑成品归H盘与磁盘分工.md |
+| 2026-11-28_VPN网络工具箱与Radmin改手动 | 把「一关 VPN 就全机断网」拆清并做成工具：真因是 FlClash 纯系统代理模式下退出不回写 `ProxyEnable=0`，开关悬空指死端口 7890 致所有尊重 WinINET 的程序 ECONNREFUSED（对照实验：重启开关=1 时 baidu/qq/bilibili 全拒，`--noproxy` 全通）。老脚本 `fix-network.bat`（48648B）有用逻辑并入 `D:\AI-Tool-State\net-tools\` 四脚本 + 新建共享库 `_lib.ps1`（25 函数），cmd 外壳丢弃，5 个老文件移入 `_已退役_20261128\`。同时把 Radmin VPN 从 Automatic+开机自启改为 **Stopped/Manual** 并删掉它注入的 metric 9256 默认路由。含 10 条可复用规则，重点四条：①开代理必须先验端口活才写开关、关代理必须先置 0 再停进程；②判端口死活只用真 TCP，`Get-NetTCPConnection` 的 `State` 本机有 `空/0` 伪行；③DHCP 下发的 DNS 即使探不通也不能自动清，只有手动填死的才清；④cmd 里的中文 `.ps1` 路径在 GBK 代码页必失败，一律 ASCII 名；⑤**`curl.exe` 完全不读 Windows 系统代理**，此前十几轮「用 curl 验代理是否生效」全部无效，正确做法是 .NET `WebRequest` **不赋值 Proxy**（`$req.Proxy=$null` 是「禁用代理」）并读 `Proxy.GetProxy()` 拿实际 `Via` | 01_报告\2026-11-28_VPN网络工具箱与Radmin改手动.md |
+| 2026-11-28_双碳MES缺Bean启动失败排错 | 启动报找不到 `IMesFactoryModelService` Bean 的真因不是扫描配置：ServiceImpl 调用 domain 上不存在的 `getMesFactoryModelDetailList()` 导致编译失败、`MesFactoryModelServiceImpl.class` 从未产出（实测 target/classes 里只有 Detail 版 Impl），修法=把明细集合字段补进 domain 并清掉误放到 controller 包的重复类；附带 devtools「class 文件不存在」竞态噪声辨析与 `selectMesFactoryModelVo` 残缺联表 SQL 的修正写法（SQL 未验证） | 01_报告\2026-11-28_双碳MES缺Bean启动失败排错.md |
+| 2026-11-29_DSH断流报错排查与重试策略 | 查清 DSH 反复报 upstream_stream_truncated 不在 DSH 本身：中转站 moyucccx.top 上游在 SSE 输出中途 EOF，billion-context 用 emitUpstreamTruncation 注入 in-band error（classification=no-terminal-seen cause=eof），而 DSH 默认只重试 5 次、退避 500ms→10s，8 秒内打完必落在同一断流窗口。直连中转站可复现，已排除 max_tokens(试到 384000)/请求体(试到 1.56MB)/并发(2-6) 与 llm-stream-repair 的覆盖范围；bili.log 全量 193 次截断集中在 2026-11-28T11-T20，11-29T08 仅 9 次后归零，属时段性抖动。修法=给 llm-pi-ai 的 provider 加 retryPolicy(normal, 12 次, 3000→60000ms, jitter 0.3)，三 profile 均已改并备份；附带查清合法重试码仅 9 个、pi-ai 把断流归为 TRANSPORT、上游只认 low/medium/high/xhigh/max（off/default/none/thinking.type=disabled 全 400），顺手补齐缺失的 medium 档 | 01_报告6-11-29_DSH断流报错排查与重试策略.md |
+| 2026-11-30_笔记本休眠自开机与蓝牙掉线 | 三个独立问题一次查清：①「休眠后自己开机」真因是计划任务 `\AI-Index-Refresh` 带 `WakeToRun=true` 每天 03:30 硬唤醒，非断电——判据须 `Kernel-Boot ID=27 BootType=0x2`（休眠恢复）vs `0x0`（冷启动）+ `Kernel-Power 41` + `EventLog 6008` 三者齐才算真掉电，修法=只置 `Settings.WakeToRun=$false` 并核验 `powercfg /waketimers` 为空；②「蓝牙又掉了」真因不是驱动、不是开关，是内置 USB Hub `USB\VID_05E3&PID_0608\6&11814C72&0&1` 在 AMD xHCI（`PCI\VEN_1022&DEV_15B8`）做一次 D3→D0 往返后未重枚举，Windows 判「总线上缺少」删整条子树，**同 Hub 的内置摄像头 `VID_04F2&PID_B85C` 一起消失、同芯片 Wi-Fi 走 PCIe 始终 1.2Gbps 正常**——这就是识别特征；毫秒级证据 `PCI ID=11 Device end stall on power state transition` → `Kernel-PnP ID=1010 已被意外删除`，60 天复发 7 次；软件 5 种手段（scan-devices / restart-device / 根集线器禁用启用 / 三个控制器逐个重启 / PCI 控制器真正断电 8 秒重上电）全部无效，**唯一解法 `shutdown /s /f /t 0` 完全关机冷启动，重启无效**；加固=USB 选择性挂起禁用 + PCIe 链接状态电源管理关闭 + `EnhancedPowerManagementEnabled=0`（下一手段 `DeviceHackFlags=0x400`，因待机功耗升高暂未启用）；③「睡 3 秒就醒」真因是**压根没睡下去**——`powercfg /a` 显示本机仅支持休眠、S1/S2/S3 全「固件不支持」、快速启动被策略禁用，故 42→107 只隔几秒是没睡成，`lastwake` 唤醒源计数=0 佐证；`powercfg /requests`（提权）抓到豆包 `[PROCESS] Doubao.exe  Aha active content` 持 EXECUTION 请求阻塞，修法=`powercfg /requestsoverride PROCESS Doubao.exe EXECUTION`；④顺带清杀豆包 21 个进程（19 `Doubao.exe`+1 `aha_doctor.exe`+1 `file_utils_host.exe`，约 2.9GB），遇 `aha_doctor --run-as-service` 守护重生，正确解=一次性 `Get-CimInstance Win32_Process` 快照、先杀根进程（父 PID 不在目标集者）再杀子、循环到快照为空；清 `HKCU\...\Run\doubao`、禁用 `\DoubaoMigrateGuard` 与 `\DoubaoUpdateTaskMachineUA`（三处均备份 XML/文本可回滚）；查清「豆包浏览器」非劫持（默认仍 `ChromeHTML`）而是自带内嵌 Chromium（`Doubao_browser_proxy.exe`/`Doubao_proxy.exe`/`local_webcontents`/`sbox`），另注册 `DoubaoHTM.*`/`DoubaoPDF.*`/`Doubao.Word`、`Doubao.Excel`、`Doubao.PPT`、`Doubao.Image`/协议 `doubao`/`doubaoapp` 但未抢默认程序 | 01_报告\2026-11-30_笔记本休眠自开机与蓝牙掉线.md |
+| 2026-11-30_CapCut预埋BUG修复与diff对照 | 双碳教学完成版与 `D:\AI-Tool-State\bugsrc\` 预埋 BUG 源逐文件 diff 对照（wms/cargoOwner 等前端页面），产物为整份 diff 文本 | 04_产物\预埋BUG源码_diff对照_T76.txt |
+| 2026-11-30_工作区规范化整理 | 把 G:\AIrenwu 从资料堆整成有规范的仓库：删 950MB 可重建构建产物、根目录 26 个临时件归位、补 .gitattributes/.editorconfig/8 个分类 README、修 01_任务归档 非规范目录与 4 条漏收索引、备份区 4 套严格子集快照压成 1 个 zip | 01_报告\2026-11-30_工作区规范化整理报告.md |
+| 2026-11-30_磁盘日报留存与定时调度 | 磁盘日报存档改为两个自然月滚动 + 基准保护，日/周/月三周期对比固化在同一快照序列；连续缺档真因是定时任务触发时本机离线，改钟点无效 | 01_报告\2026-11-30_磁盘日报留存与定时调度.md |
+| 2026-11-29_AI一键签到平台方案核查 | 对「AI 一键签到平台」方案做本机实测核查 + 双端补充 + v2.0/v2.1/v2.2 三轮定稿复核，输出 5 份核查报告 | 01_报告\2026-11-29_AI一键签到平台方案核查.md |
+| 2026-11-30_笔记本休眠自动开机排查 | 蓝牙掉线 + 睡眠抖动排查修复（与 `2026-11-30_笔记本休眠自开机与蓝牙掉线` 为同日两次跟进，前者查「为什么会自己开机/蓝牙掉线」的机制，后者已给完整根因） | 01_报告\2026-11-30_蓝牙掉线与睡眠抖动排查修复报告.md |
 
-## 索引说明（2026-11-26 重建）
+## 索引说明（2026-11-30 校准）
 
 - 本轮重建把此前**漏收的 36 个任务夹**全部补入，任务夹总数从自称的 50 更正为实测 **90**。
 - `2026-10-09_Jules应用端体检` 在 `01_任务归档` 下已不存在：它被 `2026-11-15_文件夹归类与大纲规矩` 归档进了
@@ -124,3 +154,5 @@
   产出为安装包 / 注册表备份 / 脚本散件。**2026-11-26 已把 623.97MB 安装包实体移出工作区**，
   落到 `H:\下载\安装包归档\2026-11-13_C盘环境更新\`（5 个文件逐个 SHA256 校验），本任务夹现只留备份与脚本。
 - `2026-11-25_电源按钮锁死休眠` 的 3 个 log 属登记例外（见上方活体依赖表），不计入「根层散文件」违规。
+- **2026-11-30 校准**：删掉下划线散目录 `_backup_idea_nodejs_20261128`（10 个文件按类型并入 `2026-11-28_IDEA里CCGUI节点路径修复` 的 02/03/04 层）；补收 4 个此前漏收的任务夹，实测总数 118。
+  同日工作区整理还把根目录 26 个临时件（`_tmp_*.py` 探针 ×18、`_tmp_days\` 按日导出文本 ×7、配置备份 ×2）分别归位到对应任务夹与 `03_备份\配置备份_20261126\`，根目录现已零散文件。

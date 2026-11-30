@@ -74,6 +74,39 @@ tags: [环境变量冲突, CC Switch, headroom, manifest, 横幅, 注册表, 重
 - 适用：CC Switch 4.x（任何「本地代理 + 供应商列表」形态的切换器）+ 前置 token 压缩代理（headroom 之类）的串联部署；Windows 用户级注册表环境变量污染。
 - 不适用：CC Switch 接第三方网关的四件套配置问题；密钥串栏问题（见关联记录）。
 
+## 2026-11-27 第二次复发与根治（已封堵自动复发源）
+
+> 上一次记录把根因判成「人工/会话一次性同步，暂无自动复发源」，**这个判断是错的**。11-27 早横幅再次出现，说明有程序在自动回写。
+
+### 复发证据链
+
+- 用户 11-26 23:15 截图再次弹「检测到系统环境变量冲突 / 发现 2 个环境变量」。实测 `HKCU:\Environment` 里 `ANTHROPIC_TARGET_API_URL`、`OPENAI_TARGET_API_URL` 又回来了，值与 11-24 完全相同。
+- `C:\Users\Admin\.headroom\deploy\default\manifest.json` 的 mtime = 11-26 21:49:47，`C:\Users\Admin\.headroom\deploy\default\runner.log` 同期有 `install agent ensure` 痕迹 ⇒ 计划任务 `headroom-default-health`（动作 `wscript.exe //B //Nologo "C:\Users\Admin\.headroom\deploy\default\ensure-headroom.vbs"`）周期跑 `ensure-headroom.ps1`。
+- 源码确认：`headroom/install/providers.py` L185-189 `apply_mutations()` 在 `manifest.scope in {user, system}` 时调 `_apply_windows_env_scope(manifest)`，而后者 L113-152 把 **`manifest.base_env` + `tool_envs` 合并后的全部键** 用 `[Environment]::SetEnvironmentVariable(...,'User')` 逐条写进 `HKCU\Environment`。`ensure-headroom.ps1` L8-9 把两个 `*_TARGET_API_URL` 导出为环境变量 → `install agent ensure` 检查部署不健康时 `_deactivate_deployment_mutations()` + `_activate_deployment_mutations()` 会**重新 apply 一遍**，两个变量就被写回注册表。
+- 结论：**只要 manifest 的 `scope=user` 且 `base_env` 里有这两个键，headroom 每次重启代理都会把横幅触发源写回注册表。** 不只是「人工同步一次」。
+
+### 根治（改 manifest，不动 headroom 源码）
+
+关键点：`--anthropic-api-url` / `--openai-api-url` 是 `headroom proxy` 的**命令行参数**（`headroom/cli/proxy.py` L1092-1101），优先级与环境变量相同，所以把上游 URL 搬到 `proxy_args` 就能既保留路由又不需要环境变量。
+
+1. 备份 manifest：`Copy-Item manifest.json G:\AIrenwu\_tmp\headroom-manifest-backup-<ts>.json`
+2. `proxy_args` 追加 `--anthropic-api-url http://127.0.0.1:15721`（`--openai-api-url .../v1` 原本就在）。
+3. 从 `base_env` 删除 `ANTHROPIC_TARGET_API_URL`、`OPENAI_TARGET_API_URL`（28 → 26 条）。
+4. **同时从 `mutations` 数组删掉这两条 `target=env` 记录**（28 → 26 条）。这一步不能省：`_remove_windows_env_scope()` 还原时读的是 `mutations[].data.previous`，旧记录里 `previous` 为空串，留着就会在 detach 时把它们写回成空值。
+5. 注册表删值 + 广播 `WM_SETTINGCHANGE` + 重启 CC Switch（同上一节步骤 2-5）。
+6. 复核：`8787/readyz` 返回 `"upstream":{"url":"http://127.0.0.1:15721","status":"healthy"}`——证明上游仍走 15721，没被搬到 `proxy_args` 这一步破坏。
+
+### 复核结论（11-27 08:32，跨 8 小时后仍在）
+
+- `HKCU:\Environment` 两个变量仍为空；manifest mtime 08:05:29（说明健康检查任务确实又跑过一轮），但 `base_env` 已不含这两个键、`proxy_args` 仍带 `--anthropic-api-url` ⇒ 自动复发链已断。
+- 注意：manifest 的 mtime 会持续被健康检查刷新，**不能拿 mtime 判「有没有被改回去」**，要读 `base_env`/`proxy_args`/`mutations` 三个字段的实际内容。
+
+### 新增可复用规则
+
+- **判「一次性人工同步」还是「程序自动回写」，看目标文件的 mtime 与哪个计划任务/常驻进程的活动时间对齐**；对齐了就是自动源，光删变量必然复发。
+- **给「代理链」类工具排除冲突变量时，要同时改三处**：启动脚本、部署 manifest 的 `base_env`、manifest 的 `mutations` 历史。少改 `mutations` 会在下次 detach/attach 时被写回空值。
+- **优先用命令行参数承载上游 URL，而不是全局环境变量**：`--anthropic-api-url` / `--openai-api-url` 这类 CLI 参数不经过注册表，不会污染其它客户端，也不会被第三方切换器扫描。
+
 ## 剩余风险
 
 - 注册表仍有 27 个 `HEADROOM_*`（含 `HEADROOM_OFFLINE=1`、`HEADROOM_SAVINGS_TARGET=0.50`）。它们不触发横幅（横幅只扫 ANTHROPIC/OPENAI/GEMINI/GOOGLE_GEMINI/XAI 前缀），但违反「只在 headroom 启动链注入」的约定；manifest 已含全量，删除理论安全，本次为降风险未动。

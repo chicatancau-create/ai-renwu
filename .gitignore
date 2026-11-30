@@ -7,9 +7,15 @@
 # 先忽略根目录所有条目
 /*
 
-# 放行仓库自身文件
+# 放行仓库自身文件（2026-11-30 补：AGENTS.md 是工作区规矩，此前漏放行导致从未入库）
 !/.gitignore
+!/.gitattributes
+!/.editorconfig
+!/.agents/
+!/.agents/rules/
+!/.agents/rules/language.md
 !/README.md
+!/AGENTS.md
 
 # 放行脚本库（2026-11-15 归类：根目录不再散放脚本，全部按分类入 脚本库/）
 !/脚本库/
@@ -56,3 +62,17 @@
 
 # 运行日志不入库（崩溃噪音 / 运行产物；结论已沉淀进手册）
 *.log
+*.bak
+*.bak-*
+*.tmp
+
+# 构建产物与依赖目录一律不入库（可重建，不进版本控制）
+node_modules/
+target/
+dist/
+build/
+__pycache__/
+*.pyc
+
+# 双碳教学：整个目录是学习资料 + 可重建工程，不入库（2026-11-30 明确）
+/双碳教学/

@@ -1,28 +1,48 @@
 # 03_备份 · 备份清单
 
-> 本目录是各类**原件/配置/数据库备份**，共 6 套。备份内部内容**不改写、不搬运**。
-> 命名惯例：`<对象>-原件备份-<日期>`；一次性废弃脚本归 `_已废弃脚本归档_<日期>`。
+> 本目录是各类**原件 / 配置 / 数据库 / 代码快照备份**，当前 **21 套**（2026-11-30 实测）。
+> 备份内部内容**不改写、不搬运**。
+> 命名惯例：`<对象>-原件备份-<日期>`、`<对象>_<版本或日期>`；一次性废弃脚本归 `_已废弃脚本归档_<日期>`。
+> **去重原则（2026-11-30 起）**：同一对象的连续快照若确认是「严格子集」关系（后者包含前者全部文件），只留最新一套，更旧的压成一个 zip 留档，不再平铺成 N 个目录。
 
 ## 🔴 最高危警告（递归删除前必看）
+
 - **`archived-cleanup-20261115\node_modules` 是一个 Junction，指向活体 `D:\DevCache\.dsh\profiles\desktop\node_modules`。**
   对本备份目录做「递归删除/清空」会**穿透 Junction 删掉正在使用的 DSH profile 依赖**。
   如需清理该备份，必须先单独移除 Junction（`rmdir` 只删链接不删目标），绝不能 `Remove-Item -Recurse` 整目录。
+- 同理：`Get-ChildItem -Recurse` 统计本目录体积时会跟随 Junction 卡住（实测超 2 分钟），统计时请对该目录手工跳过。
 
 ## ⚠ 禁跑
+
 - **`_已废弃脚本归档_20261115`** 内脚本含硬编码删除路径，曾致 WorkBuddy 79% 会话零字节事故。**不要再运行其中任何脚本。**
   详见其 `README_为什么归档.md`。活体替代：`D:\DSH-Guard\migrate_dir.py` + `migrate_guard.py`（计划任务 DoubaoMigrateGuard）。
 
-## 备份清单
+## 备份清单（按体积降序）
 
-| 备份套 | 内容 | 用途 / 回滚 |
-|---|---|---|
-| _backup | cc-switch 数据库快照 cc-switch-db-20261115-004737.db（13.2MB）+ headroom-wire\claude/codex 配置快照 + router-recovery\router-before-022606.py + script-pathfix\20261115-020344 三脚本 | 2026-11-15 环境修复期的配置/数据库恢复点 |
-| _已废弃脚本归档_20261115 | 41 个一次性 C 盘缓存迁移脚本（migrate/cleanup/revert/move 等）+ _脚本源码.zip | **禁跑**；见 README_为什么归档.md |
-| archived-cleanup-20261115 | 清理归档 7 文件 + 🔴 node_modules Junction（指向活体 DSH profile） | 清理留档；删除须先拆 Junction |
-| DeskBox-原件备份-20261003 | 57 件：15 分类快捷方式 .lnk + 重建清单.md + 待确认-5项.md | DeskBox 快捷方式重建基线 |
-| DeskBox-原件备份-20261106 | VPN\fix-network.v2.0.bat | DeskBox 网络修复脚本原件 |
-| 本地AI使用手册-原件备份-20261115 | 回滚说明.txt + 6 文件快照 | 改手册前快照；回滚说明已注明 #RRGGBB 改名不建议回滚（Obsidian 死链）、Motrix 记录降级收件箱 |
+| 备份套 | 文件数 | 体积 | 内容 | 用途 / 回滚 |
+|---|---|---|---|---|
+| dsh-better-sidebar_0.32.1_2026-11-30 | 545 | 19.96MB | 插件 0.32.1 完整快照 + package.json + pnpm-lock.yaml.bak | DSH 侧边栏插件升级前回滚点 |
+| _backup | 56 | 13.35MB | cc-switch 库快照 `cc-switch-db-20261115-004737.db`(13.2MB) + headroom-wire\claude/codex 配置 + router-recovery\router-before-022606.py + script-pathfix\20261115-020344 三脚本 | 2026-11-15 环境修复期配置/库恢复点 |
+| archived-cleanup-20261115 | 8 + Junction | 洞穿风险 | 清理归档 7 文件 + 🔴 node_modules Junction（指向活体 DSH profile） | 清理留档；删除须先拆 Junction |
+| douyin-group-collector_2026-11-29-opt2 | 36 | 0.28MB | 抖音群采集管道**最终快照**（含 AUDIT-2026-11-29.md） | 该管道唯一保留的活快照 |
+| douyin-group-collector_历史快照_2026-11-28至29-opt.zip | 129 条目 | 0.42MB | 2026-11-28 / 11-29 / 11-29-audit / 11-29-opt **四套已被后续快照完全包含**的中间态 | 2026-11-30 去重归档，解压可还原任一中间态 |
+| _已废弃脚本归档_20261115 | 41 | 0.17MB | 一次性 C 盘缓存迁移脚本（migrate/cleanup/revert/move 等）+ _脚本源码.zip | **禁跑**；见 README_为什么归档.md |
+| dsh-profile-desktop-20261122-203944 / -2112 | 各 5 | 各 0.14MB | cordis.yml / cordis.patch.yml / package.json / pnpm-lock.yaml / pnpm-workspace.yaml 两个时点 | DSH desktop profile 配置演进留档 |
+| dsh-profile-desktop-20261122-2303 | 3 | 0.14MB | 同上三件（配置收敛后） | 同上 |
+| DeskBox-原件备份-20261003 | 57 | 0.09MB | 15 分类快捷方式 .lnk + 重建清单.md + 待确认-5项.md | DeskBox 快捷方式重建基线 |
+| dsh-profile-desktop-20261122-2130 | 5 | 0.09MB | cordis.patch.before-conductor.yml / handbook-before-append.md / memsearch-client.js.bak / sync.mjs 等 | conductor 改造前快照 |
+| pluginfix-2026-11-30 | 2 | 0.07MB | agent-teams-web-routes.js、memsearch-index.js 修前原件 | 插件热修回滚点 |
+| dsh-post-upgrade-repatch-20261123 | 7 | 0.06MB | Repatch-DshProfile.ps1 / Run-Repatch.vbs / Watch-Repatch.ps1 / logs / README | DSH 升级后重打补丁工具链 |
+| 本地AI使用手册-原件备份-20261115 | 7 | 0.04MB | 回滚说明.txt + 6 文件快照 | 改手册前快照；回滚说明已注明 #RRGGBB 改名不建议回滚（Obsidian 死链）、Motrix 记录降级收件箱 |
+| DeskBox-原件备份-20261106 | 1 | 0.02MB | VPN\fix-network.v2.0.bat | DeskBox 网络修复脚本原件 |
+| 配置备份_20261126 | 2 | 0.01MB | env-backup-20261126_232727.json、headroom-manifest-backup-20261126_234559.json（原在根目录 `_tmp\`，2026-11-30 归位） | 环境变量与 headroom 清单一次性快照 |
+| dsh-profile-desktop-20261122-2334 | 1 | 0.01MB | conductor-roles.js.bak | conductor 角色配置改前原件 |
+| dsh-profile-desktop-20261122-2317 | 1 | 0.01MB | model-selection-settings.js.bak | 模型选择设置改前原件 |
+| dsh-headless-package-20261123 | 1 | <0.01MB | package.json.bak | headless 包描述改前原件 |
+| dsh-launch-chain-20261123 | 3 | <0.01MB | DSH-Repatch.lnk.bak、start_dsh_silent.vbs.bak、start_dsh.bat.bak | DSH 启动链改前原件 |
 
 ## 备注
+
 - 手册现用实体在 `G:\AIrenwu\本地AI使用手册`（2026-11-16 从 E 盘迁入）；本目录的手册备份是**迁入前**的旧快照，仅作回滚参考，不是活体。
-- 备份体积大头是 cc-switch 数据库（13.2MB）；其余多为文本/快捷方式。
+- 体积大头只有三处：better-sidebar 快照 19.96MB、_backup 13.35MB、其余全部 < 0.5MB。备份区总量约 **34MB**。
+- 2026-11-30 整理动作：抖音 4 套严格子集快照压成 1 个 zip 并删原目录（`03_备份` 由 25 项减到 21 项）；根目录 `_tmp\` 两个配置备份并入 `配置备份_20261126\`。

@@ -1,0 +1,57 @@
+# ============================================================
+# AIrenwu 工作区 · Git 属性规范
+# 目标：跨平台/跨工具读写时字节稳定，避免 CRLF↔LF 归一化把二进制弄坏。
+# 建立：2026-11-30 工作区整理（此前缺失，导致 79 个文件曾被误归一化）
+# ============================================================
+
+# 默认：由 Git 自动判定文本/二进制
+* text=auto
+
+# 本机是 Windows，且 AGENTS.md 明确规定：.ps1 必须 UTF-8 BOM + CRLF、.cmd/.bat 必须 GBK 无 BOM。
+# 这里只固定换行，不做编码转换（编码由写入方保证）。
+*.ps1   text eol=crlf
+*.psm1  text eol=crlf
+*.cmd   text eol=crlf
+*.bat   text eol=crlf
+*.txt   text eol=crlf
+*.csv   text eol=crlf
+
+*.md    text eol=lf
+*.json  text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.py    text eol=lf
+*.js    text eol=lf
+*.ts    text eol=lf
+*.vue   text eol=lf
+*.sh    text eol=lf
+
+# 二进制：禁止任何换行/文本处理
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.bmp   binary
+*.pdf   binary
+*.docx  binary
+*.xlsx  binary
+*.pptx  binary
+*.zip   binary
+*.7z    binary
+*.rar   binary
+*.mp4   binary
+*.mp3   binary
+*.wav   binary
+*.jar   binary
+*.exe   binary
+*.dll   binary
+*.db    binary
+*.sqlite binary
+
+# 压缩包/数据库等不参与 diff 与合并
+*.zip   -diff -merge
+*.7z    -diff -merge
+*.jar   -diff -merge
+*.db    -diff -merge

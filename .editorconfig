@@ -1,0 +1,45 @@
+# ============================================================
+# AIrenwu 工作区 · 编辑器统一规范
+# 建立：2026-11-30 工作区整理（此前缺失，导致各编辑器缩进/编码不一致）
+# ============================================================
+
+root = true
+
+# 通用默认：UTF-8、LF、4 空格、去行尾空格、文件末尾留空行
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+max_line_length = 120
+
+# Markdown：保留行尾空格（换行语义），不强制行长
+[*.md]
+trim_trailing_whitespace = false
+max_line_length = off
+
+# Python
+[*.py]
+indent_size = 4
+
+# 前端：2 空格
+[*.{js,ts,json,vue,scss,css,html}]
+indent_style = space
+indent_size = 2
+
+# PowerShell / 批处理：本机是 Windows，必须 CRLF
+# 注意：.ps1 需要 UTF-8 BOM、.cmd/.bat 需要 GBK 无 BOM —— 编码部分 EditorConfig 表达不了，
+# 由写入方（脚本或工具）保证，这里只固定换行符。
+[*.{ps1,psm1,cmd,bat}]
+end_of_line = crlf
+indent_size = 4
+
+# YAML
+[*.{yml,yaml}]
+indent_size = 2
+
+# 依赖锁文件：不参与格式检查
+[{package-lock.json,pnpm-lock.yaml,yarn.lock}]
+insert_final_newline = false
