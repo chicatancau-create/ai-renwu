@@ -1,0 +1,8 @@
+# 运行产物不入库
+logs/
+报告_*.md
+__pycache__/
+*.pyc
+
+# 本地临时改动
+config.local.json

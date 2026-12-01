@@ -1,7 +1,7 @@
 # 02_项目代码 · 项目索引
 
-> 本目录放**可复用/在用的工具项目源码**（区别于 01_任务归档 的一次性任务产出）。共 8 个目录。
-> 白名单入库：vslang-probe / preview-fixture / dsh-preset-switcher / gemini-pack（见根 `.gitignore`）；
+> 本目录放**可复用/在用的工具项目源码**（区别于 01_任务归档 的一次性任务产出）。共 9 个目录。
+> 白名单入库：vslang-probe / preview-fixture / dsh-preset-switcher / gemini-pack / ai-daily-checkin（见根 `.gitignore`）；
 > 其余项目默认不入库（含隐私配置或仍在演进），要入库需先过密钥扫描再改 `.gitignore`。
 
 ## ⚠ 活体依赖（搬动/删除前必查）
@@ -12,6 +12,7 @@
 | 项目 | 是什么 | 入口 / 关键件 | 状态 |
 |---|---|---|---|
 | dsh-preset-switcher ⚠ | DSH 插件：在已开始的会话里切换智能体预设（模式）。`@local/dsh-preset-switcher` v1.0.0 | package.json（exports index.js/client.js/locale/icon；dsh.bundle.patch=cordis.patch.yml；client web immediately） | 活体，被 desktop profile link: 引用；**已入库** |
+| ai-daily-checkin | AI 产品每日签到自动化：豆包 / Qoder 国际版 / WorkBuddy 中国版，走 CDP 驱动本机已登录客户端，签完自动关进程 | `一键签到.bat`（双击入口）+ `checkin.py`（主流程）+ `providers/`（一产品一文件，加产品不用改主程序）+ `cdp.py`（纯标准库 WebSocket/CDP）+ `launcher.py`（启停进程）+ `config.json` | 在演进；**已入库**；2026-12-01 从桌面迁入，全量实测 52 秒三端全绿 |
 | dsh-llm-stream-repair | DSH 断流报错重试策略修复插件 | `index.js` + `cordis.patch.yml` + `tools/` | 插件；未入库 |
 | dsh-session-json-fix | DSH 会话日志 `system/message` 段落 order 损坏的排查、修复与归档 | `Apply-DshSessionJsonFix.ps1` + `patches/` + `tools/` + `evidence/` + `README.md` | 工具；未入库 |
 | dsh-tools | DSH 杂项小工具合集 | `dsh_plugin_version_check.py`（插件版本检查） | 工具；未入库 |
@@ -24,3 +25,4 @@
 - KaihongOS 项目**尚未建**：安装镜像在 `H:\下载\KaihongOS桌面版（x86）6.1试用版安装镜像包\`，需要时再立项。
 - 本目录只放项目源码；项目相关的一次性报告/证据仍归 01_任务归档 对应任务夹。
 - 项目自身依赖（`node_modules/`）与构建产物**不入库、不备份**，需要时 `npm install` 重建。
+- `ai-daily-checkin` 的 `logs/`、`报告_*.md` 属运行产物，已被项目内 `.gitignore` 排除。

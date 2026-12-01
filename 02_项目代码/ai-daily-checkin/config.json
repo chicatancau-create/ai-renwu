@@ -1,0 +1,18 @@
+{
+  "_说明": "每个产品一个 key，enabled=false 就跳过不签。exe / port 留空表示用 providers 里写死的默认值；port 必须每个产品都不一样。",
+  "doubao": {
+    "enabled": true,
+    "exe": "D:\\Doubao\\app\\Doubao.exe",
+    "port": 25351
+  },
+  "workbuddy_cn": {
+    "enabled": true,
+    "exe": "D:\\WorkBuddyAI\\WorkBuddy.exe",
+    "port": 9444
+  },
+  "qoder": {
+    "enabled": true,
+    "exe": "C:\\Users\\Admin\\AppData\\Local\\Qoder\\Qoder Launcher\\Qoder Launcher.exe",
+    "port": 9555
+  }
+}
