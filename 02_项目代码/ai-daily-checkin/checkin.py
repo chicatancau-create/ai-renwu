@@ -155,9 +155,17 @@ def run_one(p, conf, log, dry_run=False):
         r.fail(f"异常：{e}")
         log("  ! 异常：\n" + traceback.format_exc())
     finally:
+        # 静默线程先停掉，避免它和后面的关闭动作抢窗口
+        hider = getattr(popen, "hider", None) if launched else None
+        if hider:
+            try:
+                hider.stop()
+            except Exception:
+                pass
         # 只关「我启动的」，用户自己开着的不动
         if launched and not getattr(p, "keep_alive", False) and not conf.get("keep_open", False):
-            killed, ok = launcher.kill(p.proc_names, exe_dir=os.path.dirname(p.exe))
+            killed, ok = launcher.kill(p.proc_names, exe_dir=os.path.dirname(p.exe),
+                                       port=p.port, log=log)
             log(f"  已关闭客户端：{len(killed)} 个进程（彻底={ok}）")
         elif not launched:
             if was_running:
@@ -165,7 +173,8 @@ def run_one(p, conf, log, dry_run=False):
             else:
                 # 主进程没在，但残留了孤儿子进程 —— 顺手清掉，别占内存
                 if launcher.is_running(p.proc_names) or launcher.list_pids_by_path(os.path.dirname(p.exe)):
-                    killed, ok = launcher.kill(p.proc_names, exe_dir=os.path.dirname(p.exe))
+                    killed, ok = launcher.kill(p.proc_names, exe_dir=os.path.dirname(p.exe),
+                                               port=p.port, log=log)
                     log(f"  清理残留子进程：{len(killed)} 个（彻底={ok}）")
                 log("  已关闭客户端")
 
@@ -244,7 +253,7 @@ def main():
             # 补杀既杀不干净，也会把「彻底关闭」这个结论搞成假的。
             if not launcher.is_running(p.alive_check):
                 continue
-            killed, ok = launcher.kill(p.proc_names)
+            killed, ok = launcher.kill(p.proc_names, port=p.port, log=log)
             if launcher.is_running(p.alive_check):
                 left.append(f"{p.name} {len(launcher.list_pids(p.alive_check))} 个")
             else:

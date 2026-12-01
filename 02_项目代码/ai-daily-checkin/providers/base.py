@@ -98,6 +98,7 @@ class Provider:
     start_timeout = 120     # 等程序起来 + 页面就绪的总超时（秒）
     keep_alive = False      # True = 签到后即使是我启动的也不关
     enabled = True          # 默认是否参与，config.json 里可以覆盖
+    silent = False          # True = 启动后立刻隐藏它的窗口（不抢前台、不弹浏览器壳子）
 
     # ---- 可选钩子（不实现也行） ----------------------------------------
     _port_locked = False    # 内部标记：resolve_port 已经定过端口，别再覆盖

@@ -7,9 +7,12 @@
   * 关闭时按进程名杀，并核对杀干净，不要留后台进程占内存。
 """
 
+import ctypes
+import ctypes.wintypes
 import os
 import shutil
 import subprocess
+import threading
 import time
 
 import cdp
@@ -104,6 +107,162 @@ def _kill_pids(pids):
         _run(["taskkill", "/PID", str(pid), "/T", "/F"], timeout=20)
 
 
+# --------------------------------------------------------------------------
+# 静默：把窗口藏起来（不抢前台）
+# --------------------------------------------------------------------------
+
+_user32 = ctypes.windll.user32 if os.name == "nt" else None
+_kernel32 = ctypes.windll.kernel32 if os.name == "nt" else None
+EnumWindowsProc = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
+
+PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+SW_HIDE = 0
+SWP_NOSIZE = 0x0001
+SWP_NOZORDER = 0x0004
+SWP_NOACTIVATE = 0x0010
+OFFSCREEN = -32000
+
+
+def _pid_image(pid):
+    """取进程的可执行文件全路径，取不到返回空串。"""
+    if not _kernel32:
+        return ""
+    h = _kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, int(pid))
+    if not h:
+        return ""
+    try:
+        buf = ctypes.create_unicode_buffer(1024)
+        size = ctypes.c_ulong(1024)
+        if _kernel32.QueryFullProcessImageNameW(h, 0, buf, ctypes.byref(size)):
+            return buf.value
+        return ""
+    finally:
+        _kernel32.CloseHandle(h)
+
+
+def list_visible_windows():
+    """[(hwnd, pid)]：当前所有可见的顶层窗口。"""
+    out = []
+
+    def _cb(hwnd, _lparam):
+        if _user32.IsWindowVisible(hwnd):
+            pid = ctypes.c_ulong(0)
+            _user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+            out.append((int(hwnd), int(pid.value)))
+        return True
+
+    _user32.EnumWindows(EnumWindowsProc(_cb), 0)
+    return out
+
+
+def _win_rect(hwnd):
+    try:
+        r = ctypes.wintypes.RECT()
+        _user32.GetWindowRect(hwnd, ctypes.byref(r))
+        return r.left, r.top, r.right - r.left, r.bottom - r.top
+    except Exception:
+        return 0, 0, 0, 0
+
+
+def hide_windows_once(exe_dir, done=None):
+    """把 exe_dir 目录下进程的可见顶层窗口藏起来，返回本次新处理的个数。
+
+    坑（2026-12-01 实测）：豆包是「AI 助手 + Chromium 浏览器」二合一，启动后
+    除了主窗口，还会冒出一个 52×52 的签到悬浮气泡（WS_POPUP）。
+      * 只隐藏标题为「豆包」的那个窗口不够，浮窗照样在屏幕右下角；
+      * **浮窗不能用 ShowWindow(SW_HIDE)**——程序发现它被隐藏会立刻再显示，
+        实测形成「隐藏→重现」每 2 秒一次的闪烁，比不藏还难受；
+      * 正确做法：主窗口 SW_HIDE，**小浮窗用 SetWindowPos 挪到屏幕外**，
+        实测挪走后程序不会把它挪回来，也不会闪。
+
+    done 是已处理过的 hwnd 集合，传进来就只处理新出现的窗口（避免日志刷屏）。
+    """
+    if not _user32 or not exe_dir:
+        return 0
+    prefix = os.path.normcase(os.path.abspath(exe_dir)) + os.sep
+    handled = 0
+    for hwnd, pid in list_visible_windows():
+        if done is not None and hwnd in done:
+            continue
+        img = _pid_image(pid)
+        if not img or not os.path.normcase(img).startswith(prefix):
+            continue
+        left, top, w, _h = _win_rect(hwnd)
+        if w and w < 200:
+            if left <= OFFSCREEN + 8 and top <= OFFSCREEN + 8:
+                continue          # 已经在屏幕外了，不用管
+            # 小浮窗：挪到屏幕外（不隐藏，避免被程序反复弹回来）
+            _user32.SetWindowPos(hwnd, 0, OFFSCREEN, OFFSCREEN, 0, 0,
+                                 SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE)
+        else:
+            _user32.ShowWindow(hwnd, SW_HIDE)
+        if done is not None:
+            done.add(hwnd)
+        handled += 1
+    return handled
+
+
+class WindowHider:
+    """后台线程：持续把某个目录下进程新冒出来的可见窗口藏起来。
+
+    客户端启动后窗口是陆陆续续冒出来的（浮窗会晚几秒），只隐藏一次会漏，
+    所以用轮询；已处理过的窗口记在集合里，不会重复折腾、不会刷日志。
+    stop() 之后就交还控制权，不再改动窗口。
+    """
+
+    def __init__(self, exe_dir, interval=0.2, log=None):
+        self.exe_dir = exe_dir
+        self.interval = interval
+        self.log = log
+        self._stop = threading.Event()
+        self._thread = None
+        self._done = set()
+        self.total = 0
+
+    def start(self):
+        if not _user32:
+            return self
+        self._thread = threading.Thread(target=self._loop, daemon=True)
+        self._thread.start()
+        return self
+
+    def _loop(self):
+        while not self._stop.is_set():
+            try:
+                n = hide_windows_once(self.exe_dir, self._done)
+                if n:
+                    self.total += n
+                    if self.log:
+                        self.log(f"  已收起 {n} 个窗口（累计 {self.total}）")
+            except Exception:
+                pass
+            self._stop.wait(self.interval)
+
+    def stop(self):
+        self._stop.set()
+        if self._thread:
+            self._thread.join(timeout=2)
+        return self.total
+
+
+def graceful_close(port, log=None):
+    """让 Chromium 内核自己优雅退出（写 exit_type=Normal）。
+
+    坑（2026-12-01 实测）：豆包是 Chromium 壳，被 taskkill /F 硬杀会把
+    User Data/Default/Preferences 里的 profile.exit_type 写成 "Crashed"，
+    下次启动就会弹「要恢复页面吗？」并额外打开一个浏览器窗口。
+    在 taskkill 之前先发一条 Browser.close，exit_type 会被写成 "Normal"，
+    再硬杀就不会留下崩溃痕迹。
+    """
+    try:
+        cdp.browser_call(port, "Browser.close", {}, timeout=10)
+        if log:
+            log("  已发出优雅关闭指令（Browser.close）")
+        return True
+    except Exception:
+        return False
+
+
 def _wait_gone(names, wait):
     deadline = time.time() + wait
     while time.time() < deadline:
@@ -113,15 +272,22 @@ def _wait_gone(names, wait):
     return not is_running(names)
 
 
-def kill(names, wait=8.0, exe_dir=""):
+def kill(names, wait=8.0, exe_dir="", port=None, log=None):
     """杀掉指定进程名，返回 (杀掉的PID列表, 是否彻底没了)。
 
-    两步走：
-      1. 先按进程名 taskkill /T /F（连带子进程树）—— 大多数情况这一步就干净了；
+    三步走：
+      0. 给了 port 且端口还开着 → 先发 Browser.close 优雅退出，把
+         exit_type 写成 Normal。等 2 秒让进程自己退，退不掉再往下杀；
+      1. 按进程名 taskkill /T /F（连带子进程树）—— 大多数情况这一步就干净了；
       2. **只有第 1 步没杀干净**、而且给了 exe_dir 时，才按 exe 所在目录反查
          残留进程补杀两轮。起 PowerShell 按路径扫一次要好几秒，所以不常态跑；
          它的价值是兜住「进程名不在 names 里」或「杀完又自己拉起来」的子进程。
     """
+    if port:
+        graceful_close(port, log=log)
+        if _wait_gone(names, 3.0):
+            return list_pids(names), True
+
     pids = list_pids(names)
     if pids:
         _kill_pids(pids)
@@ -154,13 +320,21 @@ def launch(provider, log=print):
 
     # 已在运行就先关掉——带着旧端口跑着的话，新端口不会生效
     if is_running(provider.proc_names):
-        killed, ok = kill(provider.proc_names, exe_dir=os.path.dirname(provider.exe))
+        killed, ok = kill(provider.proc_names, exe_dir=os.path.dirname(provider.exe),
+                          port=provider.port, log=log)
         log(f"  已关闭旧实例 {len(killed)} 个进程（彻底={ok}）")
         if not ok:
             log("  ! 旧实例没关干净，可能拿不到调试端口")
         time.sleep(1.5)
 
     cmd = [provider.exe] + list(provider.debug_args)
+    silent = getattr(provider, "silent", False)
+    startupinfo = None
+    if silent and _user32:
+        # 让进程一出生就是隐藏的，压掉主窗口那一下闪现（实测从 150ms 降到 0）
+        startupinfo = subprocess.STARTUPINFO()
+        startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+        startupinfo.wShowWindow = SW_HIDE
     try:
         p = subprocess.Popen(
             cmd,
@@ -169,12 +343,19 @@ def launch(provider, log=print):
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            startupinfo=startupinfo,
         )
     except Exception as e:
         log(f"  ! 启动失败：{e}")
         return None
 
     log(f"  已启动 {os.path.basename(provider.exe)} (PID {p.pid}, 端口 {provider.port})")
+
+    # 静默：把窗口藏起来，不抢前台。
+    # 只对声明了 silent=True 的产品做，其它产品（用户可能要看着用的）不动。
+    if silent:
+        p.hider = WindowHider(os.path.dirname(provider.exe), interval=0.02, log=log).start()
+        log("  已进入静默模式（窗口一律不出现在前台）")
     return p
 
 

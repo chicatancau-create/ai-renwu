@@ -155,6 +155,7 @@ class Doubao(Provider):
     proc_names = ("Doubao", "Doubao_proxy")
     main_proc = "Doubao"
     start_timeout = 150
+    silent = True   # 启动后隐藏所有窗口（含 52×52 签到浮窗），不抢前台
 
     # ------------------------------------------------------------------
     def prepare(self, ctx):
@@ -247,24 +248,52 @@ class Doubao(Provider):
         return card
 
     def _open_agent_page(self, ctx, tgt):
-        """走「账号按钮 → 免费用豆包工作」打开签到页。"""
-        with cdp.CDP.attach(tgt) as c:
-            acc = c.eval_json(JS_ACCOUNT_BTN)
-            if not acc.get("ok"):
-                ctx.log(f"  ! {acc.get('err')}")
-                return None
-            ctx.log(f"  点左下角账号按钮「{acc.get('text', '')[:24]}」")
-            c.click(acc["x"], acc["y"])
-            time.sleep(2.0)
+        """走「账号按钮 → 免费用豆包工作」打开签到页。
 
-            mi = c.eval_json(JS_MENU_ITEM)
-            if not mi.get("ok"):
-                ctx.log(f"  ! {mi.get('err')}")
-                return None
-            ctx.log("  点菜单「免费用豆包工作」")
-            c.click(mi["x"], mi["y"])
+        坑（2026-12-01 实测）：菜单不是立刻渲染出来的，固定等 2 秒偶尔会碰上
+        还没出来就去找，报「菜单里没有免费用豆包工作」。这里改成轮询等待
+        （最多 10 秒），失败再点一次账号按钮重来，最多 3 轮。
+        """
+        for attempt in range(3):
+            if attempt:
+                ctx.log(f"  菜单没出来，第 {attempt + 1} 次重试")
+            with cdp.CDP.attach(tgt) as c:
+                # 上一轮可能把菜单留下了，先按 Esc 收起来，避免点到别处
+                if attempt:
+                    try:
+                        c.eval("document.body.click()")
+                        time.sleep(0.8)
+                    except Exception:
+                        pass
+                acc = c.eval_json(JS_ACCOUNT_BTN)
+                if not acc.get("ok"):
+                    ctx.log(f"  ! {acc.get('err')}")
+                    time.sleep(1.5)
+                    continue
+                ctx.log(f"  点左下角账号按钮「{acc.get('text', '')[:24]}」")
+                c.click(acc["x"], acc["y"])
 
-        return cdp.wait_target(self.port, "agent-explore", timeout=45)
+                mi = None
+                deadline = time.time() + 10
+                while time.time() < deadline:
+                    time.sleep(0.5)
+                    try:
+                        mi = c.eval_json(JS_MENU_ITEM)
+                    except Exception:
+                        mi = None
+                    if mi and mi.get("ok"):
+                        break
+                if not mi or not mi.get("ok"):
+                    time.sleep(1.0)
+                    continue
+
+                ctx.log("  点菜单「免费用豆包工作」")
+                c.click(mi["x"], mi["y"])
+
+            t = cdp.wait_target(self.port, "agent-explore", timeout=45)
+            if t:
+                return t
+        return None
 
     # ------------------------------------------------------------------
     def run(self, ctx):

@@ -14,5 +14,10 @@
     "enabled": true,
     "exe": "C:\\Users\\Admin\\AppData\\Local\\Qoder\\Qoder Launcher\\Qoder Launcher.exe",
     "port": 9555
+  },
+  "trae_cn": {
+    "enabled": true,
+    "exe": "D:\\Trae CN\\Trae CN.exe",
+    "port": 9777
   }
 }

@@ -1,10 +1,13 @@
 # 每日签到脚本
 
-一个把「豆包 / WorkBuddy 中国版 / Qoder 国际版」每天签一遍的小工具。
+一个把「豆包 / WorkBuddy 中国版 / Qoder 国际版 / TRAE CN」每天签一遍的小工具。
 双击 **`一键签到.bat`** 就行，签完自动把客户端关掉（不占内存）。
 
+**全程静默**：豆包和 TRAE CN 启动后窗口一律不出现在前台，不会抢走你正在打字的窗口，
+豆包也不会再冒出浏览器标签或「要恢复页面吗？」的提示。
+
 > 位置：`G:\AIrenwu\02_项目代码\ai-daily-checkin\`（2026-12-01 从桌面迁入，独立成项目）
-> 一次性全量实测：52 秒跑完三端，退出码 0。
+> 一次性全量实测：68 秒跑完四端，退出码 0。
 
 ---
 
@@ -12,7 +15,7 @@
 
 | 想干什么 | 怎么做 |
 |---|---|
-| 三个一起签 | 双击 `一键签到.bat` |
+| 四个一起签 | 双击 `一键签到.bat` |
 | 只签一个 | `一键签到.bat --only doubao` |
 | 只签几个 | `一键签到.bat --only qoder,workbuddy_cn` |
 | 看看有哪些产品 | `一键签到.bat --list` |
@@ -37,6 +40,7 @@
 | `doubao` | 豆包（本地客户端） | `D:\Doubao\app\Doubao.exe` | 25351 | 首页左下角气泡「立即签到」；气泡不在就进「免费用豆包工作」看签到卡片 |
 | `workbuddy_cn` | WorkBuddy **中国版** | `D:\WorkBuddyAI\WorkBuddy.exe` | 9444 | 直接调客户端自带的 `window.wb.http.post('/billing/meter/daily-checkin')` |
 | `qoder` | Qoder **国际版** | `C:\Users\Admin\AppData\Local\Qoder\Qoder Launcher\Qoder Launcher.exe` | 9555 | 走界面：账号菜单 →「权益中心」→ 活动弹窗点「领取」 |
+| `trae_cn` | TRAE **CN** | `D:\Trae CN\Trae CN.exe` | 9777 | 直接调渲染进程的 IPC：`vscode:sandbox::main-invoke-fetchCheckinCreditsStatus` / `claimCheckinCredits` |
 
 ⚠️ **两个容易搞错的地方**
 
@@ -111,7 +115,6 @@ PROVIDER = Kimi()      # ← 这一行必须有，程序靠它自动发现
 ```
 
 ### 第 2 步：`config.json` 里加一节（可选）
-
 不写也能跑，写了可以临时关掉或改路径：
 
 ```json
@@ -140,6 +143,7 @@ PROVIDER = Kimi()      # ← 这一行必须有，程序靠它自动发现
 | `main_proc` | | 主窗口进程名，默认为 `proc_names[0]`。有常驻子进程的一定要填 |
 | `args` | | 额外启动参数（调试端口是自动加的） |
 | `start_timeout` | | 启动 + 就绪总超时，默认 120 秒 |
+| `silent` | | `True` = 启动后把窗口全部藏起来，不抢前台（默认 `False`） |
 | `keep_alive` | | `True` = 签完也不关它 |
 | `enabled` | | 默认是否参与，可被 config.json 覆盖 |
 
@@ -161,7 +165,29 @@ PROVIDER = Kimi()      # ← 这一行必须有，程序靠它自动发现
 
 ---
 
-## 五、常见问题
+## 五、静默模式（不抢前台）
+
+给 provider 写一行 `silent = True`，启动这个客户端时就会全程藏窗口。豆包和 TRAE CN 已经开着了。
+
+原理（`launcher.py`）：
+
+1. **启动瞬间**：`subprocess.STARTUPINFO` + `wShowWindow = SW_HIDE`，让进程一出生就是隐藏的，
+   主窗口那一帧闪现直接压到 0。`--start-minimized`、`--window-position=-32000,-32000`、
+   `SW_SHOWMINNOACTIVE` 这三种常规做法对豆包**实测全部无效**，别再用。
+2. **启动之后**：`WindowHider` 线程每 20 毫秒扫一遍这个 exe 目录下所有进程的可见顶层窗口：
+   - 宽度 ≥ 200 的**大窗口** → `ShowWindow(hwnd, SW_HIDE)` 直接隐藏；
+   - 宽度 < 200 的**小浮窗**（豆包左下角那个 52×52 的签到气泡）→ `SetWindowPos` 挪到 `-32000,-32000`。
+     小浮窗**不能用 SW_HIDE**：豆包会立刻把它再显示出来，变成每 2 秒闪一次；挪到屏幕外它就不会回来。
+3. **关闭前**：先发一次 CDP `Browser.close`（把 `profile.exit_type` 从 `Crashed` 写成 `Normal`），
+   等 3 秒让它自己退，退不掉才 `taskkill`。少了这一步，下次启动豆包就会弹
+   「要恢复页面吗？豆包浏览器未正确关闭」并多开一个 `doubao://new-tab-page` 浏览器窗口。
+
+窗口隐藏**不影响签到**：`document.visibilityState` 会变成 `hidden`，但 DOM 照样能读能点，
+CDP 点击用的还是完整尺寸的布局（实测 `innerWidth=1411 / innerHeight=829` 不变）。
+
+---
+
+## 六、常见问题
 
 **Q：提示「调试端口 N 秒内没起来」**
 A：客户端可能被它自己的启动器接管了（启动器不认调试参数）。去
@@ -186,7 +212,7 @@ A：**是正常的，不用管。** 它是 Chrome 扩展的原生消息宿主
 
 ---
 
-## 六、文件结构
+## 七、文件结构
 
 ```
 ai-daily-checkin\
@@ -200,6 +226,7 @@ ai-daily-checkin\
 │   ├─ base.py           基类 + 结果对象
 │   ├─ doubao.py
 │   ├─ workbuddy_cn.py
+│   ├─ trae_cn.py
 │   └─ qoder.py
 ├─ logs\日期.log         运行日志（不入库）
 └─ 报告_日期.md          签到结果（不入库）
@@ -207,9 +234,11 @@ ai-daily-checkin\
 
 ---
 
-## 七、已知限制
+## 八、已知限制
 
 - **只支持本机已登录的账号**：脚本不碰密码/验证码，靠的是你事先在客户端里登录好的状态。登录过期就得先手动登一次。
 - **`Qoder Browser Connector.exe` 杀不掉**：见上面 FAQ，属设计如此。
+- **静默模式只藏窗口，不藏进程**：任务管理器/Alt+Tab 里还能看到它们在后台跑（这是签到需要）。
+- **`silent=True` 的产品关得快**：窗口被藏起来后你看不到它在干什么，出问题时把 `logs\日期.log` 打开看。
 - **窗口要有地方显示**：CDP 点击依赖真实渲染，远程桌面断开/锁屏时坐标可能失效。
 - **加产品要写代码**：`providers/` 下一产品一文件，模板见第三节，抄完跑 `--only 新产品key` 验证。
