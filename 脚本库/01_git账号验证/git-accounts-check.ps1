@@ -50,13 +50,14 @@ Section 'git credential-manager version + github account list'
 git credential-manager --version 2>&1
 git credential-manager github list 2>&1
 
-Section 'workspace root repo check (G:\AIrenwu)'
-if (Test-Path 'G:\AIrenwu\.git') {
-  git -C 'G:\AIrenwu' config --local --list 2>&1 | Select-String -Pattern 'user\.|remote\.|credential'
-} else { Write-Output 'G:\AIrenwu itself is not a git repo' }
+$ws = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+Section "workspace root repo check ($ws)"
+if (Test-Path (Join-Path $ws '.git')) {
+  git -C $ws config --local --list 2>&1 | Select-String -Pattern 'user\.|remote\.|credential'
+} else { Write-Output "$ws itself is not a git repo" }
 
 Section 'workspace subrepos (depth 1)'
-Get-ChildItem 'G:\AIrenwu' -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+Get-ChildItem $ws -Directory -ErrorAction SilentlyContinue | ForEach-Object {
   $g = Join-Path $_.FullName '.git'
   if (Test-Path $g) {
     Write-Output ('--- ' + $_.FullName)

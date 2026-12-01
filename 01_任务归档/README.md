@@ -1,7 +1,7 @@
 # 01_任务归档 · 任务索引
 
-> 本目录是 G:\AIrenwu 的历史任务档案，共 **118** 个任务夹（截至 2026-11-30，实测枚举）。
-> 命名规矩：`YYYY-MM-DD_任务名`；标准内部分层 `01_报告 / 02_证据日志 / 03_工具脚本 / 04_产物`（空层可省略）。
+> 本目录是 G:\AIrenwu 的历史任务档案，共 **126** 个任务夹（截至 2026-12-01，实测枚举）。
+> 命名规矩：`YYYY-MM-DD_任务名`；标准内部分层 `01_报告 / 02_证据日志 / 03_工具脚本 / 04_产物 / 05_原件备份(可选，2026-12-01 增)`（空层不建）。完整规范见 [`.agents/rules/workspace.md`](../.agents/rules/workspace.md) 第 2、3 节。
 > 规矩出处：`2026-11-12_工作区整理`（首次定规）→ `2026-11-15_文件夹归类与大纲规矩`（升级为根目录分类铁律，2026-11-30 校准为 8 类）。
 > **历史证据快照（02_证据日志、各备份、盘点清单）不改写、不搬运内部内容。** 本索引只做导航，不动档案。
 > **禁止再用下划线开头的散目录**（如原 `_backup_idea_nodejs_20261128`，2026-11-30 已并入 `2026-11-28_IDEA里CCGUI节点路径修复`）；非规范名一律按日期+任务名归并进已有任务夹。
@@ -57,7 +57,7 @@
 | 2026-11-13_C盘环境更新 | C 盘开发环境更新（winlibs/dotnet/Temurin/gh 安装包+PATH/注册表备份） | —（安装包/备份散件） |
 | 2026-11-13_IDEA启动修复 | IDEA 启动修复（vmoptions 备份） | —（vmoptions 备份散件） |
 | 2026-11-13_OpenRevo插件优化 | OpenRevo 插件优化（provider/诊断/修复脚本+已禁用插件归档） | —（脚本/备份散件） |
-| 2026-11-13_Python升级修复 | Python 3.15.2 升级修复（安装包+注册表/PATH 备份+3.14.2 残留） | —（安装包/备份散件） |
+| 2026-11-13_Python升级修复 | Python 3.15.2 升级修复（注册表/PATH 备份+3.14.2 残留；安装包 2026-12-01 已移出到 H 盘） | 04_产物\已移出说明.md |
 | 2026-11-14_OpenRevo快捷键插件 | OpenRevo hotkey-binder 快捷键绑定插件交付 | 01_报告\说明.md |
 | 2026-11-15_会话抢救 | 数据损坏事故查清+会话抢救+25 个 AI 数据目录迁 D 盘+npm 去重+防回归 | 01_报告\00_总览.md |
 | 2026-11-15_国产数据库安装 | UOS 国产数据库学习环境（VMware） | 01_报告\国产数据库学习环境说明.md |
@@ -136,19 +136,21 @@
 | 2026-11-28_剪辑成品归H盘与磁盘分工 | 把「剪辑工具/素材放 D 盘、成品视频放 H 盘、原地只留可复用资产」落成硬规则；查清本机**没装剪映只有 CapCut 9.8.0.4213**（H 盘也没有叫「剪映」「成品」的目录，`E:\剪影\预存\JianyingPro Presets`、`JianyingHubMCP`、`pyJianYingDraft` 是三个假信号），靠既有导出习惯反推后由用户新建正式目录 `H:\视频\成品\`，按内容单独成册（册内 `成片\`/`封面\`/`发布\`）；四件成片 1105.5MB 逐件 MD5 双向核对后迁入，删 D 盘 8 个 + G 盘 10 个 mp4（含同集四代历史版本 2.7GB），D 盘 96.3→98.8GB、G 盘 62.1→64.7GB；另含清 `__pycache__` 后 venv 仍可用的实测验证 | 01_报告\2026-11-28_剪辑成品归H盘与磁盘分工.md |
 | 2026-11-28_VPN网络工具箱与Radmin改手动 | 把「一关 VPN 就全机断网」拆清并做成工具：真因是 FlClash 纯系统代理模式下退出不回写 `ProxyEnable=0`，开关悬空指死端口 7890 致所有尊重 WinINET 的程序 ECONNREFUSED（对照实验：重启开关=1 时 baidu/qq/bilibili 全拒，`--noproxy` 全通）。老脚本 `fix-network.bat`（48648B）有用逻辑并入 `D:\AI-Tool-State\net-tools\` 四脚本 + 新建共享库 `_lib.ps1`（25 函数），cmd 外壳丢弃，5 个老文件移入 `_已退役_20261128\`。同时把 Radmin VPN 从 Automatic+开机自启改为 **Stopped/Manual** 并删掉它注入的 metric 9256 默认路由。含 10 条可复用规则，重点四条：①开代理必须先验端口活才写开关、关代理必须先置 0 再停进程；②判端口死活只用真 TCP，`Get-NetTCPConnection` 的 `State` 本机有 `空/0` 伪行；③DHCP 下发的 DNS 即使探不通也不能自动清，只有手动填死的才清；④cmd 里的中文 `.ps1` 路径在 GBK 代码页必失败，一律 ASCII 名；⑤**`curl.exe` 完全不读 Windows 系统代理**，此前十几轮「用 curl 验代理是否生效」全部无效，正确做法是 .NET `WebRequest` **不赋值 Proxy**（`$req.Proxy=$null` 是「禁用代理」）并读 `Proxy.GetProxy()` 拿实际 `Via` | 01_报告\2026-11-28_VPN网络工具箱与Radmin改手动.md |
 | 2026-11-28_双碳MES缺Bean启动失败排错 | 启动报找不到 `IMesFactoryModelService` Bean 的真因不是扫描配置：ServiceImpl 调用 domain 上不存在的 `getMesFactoryModelDetailList()` 导致编译失败、`MesFactoryModelServiceImpl.class` 从未产出（实测 target/classes 里只有 Detail 版 Impl），修法=把明细集合字段补进 domain 并清掉误放到 controller 包的重复类；附带 devtools「class 文件不存在」竞态噪声辨析与 `selectMesFactoryModelVo` 残缺联表 SQL 的修正写法（SQL 未验证） | 01_报告\2026-11-28_双碳MES缺Bean启动失败排错.md |
-| 2026-11-29_DSH断流报错排查与重试策略 | 查清 DSH 反复报 upstream_stream_truncated 不在 DSH 本身：中转站 moyucccx.top 上游在 SSE 输出中途 EOF，billion-context 用 emitUpstreamTruncation 注入 in-band error（classification=no-terminal-seen cause=eof），而 DSH 默认只重试 5 次、退避 500ms→10s，8 秒内打完必落在同一断流窗口。直连中转站可复现，已排除 max_tokens(试到 384000)/请求体(试到 1.56MB)/并发(2-6) 与 llm-stream-repair 的覆盖范围；bili.log 全量 193 次截断集中在 2026-11-28T11-T20，11-29T08 仅 9 次后归零，属时段性抖动。修法=给 llm-pi-ai 的 provider 加 retryPolicy(normal, 12 次, 3000→60000ms, jitter 0.3)，三 profile 均已改并备份；附带查清合法重试码仅 9 个、pi-ai 把断流归为 TRANSPORT、上游只认 low/medium/high/xhigh/max（off/default/none/thinking.type=disabled 全 400），顺手补齐缺失的 medium 档 | 01_报告6-11-29_DSH断流报错排查与重试策略.md |
+| 2026-11-29_DSH断流报错排查与重试策略 | 查清 DSH 反复报 upstream_stream_truncated 不在 DSH 本身：中转站 moyucccx.top 上游在 SSE 输出中途 EOF，billion-context 用 emitUpstreamTruncation 注入 in-band error（classification=no-terminal-seen cause=eof），而 DSH 默认只重试 5 次、退避 500ms→10s，8 秒内打完必落在同一断流窗口。直连中转站可复现，已排除 max_tokens(试到 384000)/请求体(试到 1.56MB)/并发(2-6) 与 llm-stream-repair 的覆盖范围；bili.log 全量 193 次截断集中在 2026-11-28T11-T20，11-29T08 仅 9 次后归零，属时段性抖动。修法=给 llm-pi-ai 的 provider 加 retryPolicy(normal, 12 次, 3000→60000ms, jitter 0.3)，三 profile 均已改并备份；附带查清合法重试码仅 9 个、pi-ai 把断流归为 TRANSPORT、上游只认 low/medium/high/xhigh/max（off/default/none/thinking.type=disabled 全 400），顺手补齐缺失的 medium 档 | 01_报告\2026-11-29_DSH断流报错排查与重试策略.md |
 | 2026-11-30_笔记本休眠自开机与蓝牙掉线 | 三个独立问题一次查清：①「休眠后自己开机」真因是计划任务 `\AI-Index-Refresh` 带 `WakeToRun=true` 每天 03:30 硬唤醒，非断电——判据须 `Kernel-Boot ID=27 BootType=0x2`（休眠恢复）vs `0x0`（冷启动）+ `Kernel-Power 41` + `EventLog 6008` 三者齐才算真掉电，修法=只置 `Settings.WakeToRun=$false` 并核验 `powercfg /waketimers` 为空；②「蓝牙又掉了」真因不是驱动、不是开关，是内置 USB Hub `USB\VID_05E3&PID_0608\6&11814C72&0&1` 在 AMD xHCI（`PCI\VEN_1022&DEV_15B8`）做一次 D3→D0 往返后未重枚举，Windows 判「总线上缺少」删整条子树，**同 Hub 的内置摄像头 `VID_04F2&PID_B85C` 一起消失、同芯片 Wi-Fi 走 PCIe 始终 1.2Gbps 正常**——这就是识别特征；毫秒级证据 `PCI ID=11 Device end stall on power state transition` → `Kernel-PnP ID=1010 已被意外删除`，60 天复发 7 次；软件 5 种手段（scan-devices / restart-device / 根集线器禁用启用 / 三个控制器逐个重启 / PCI 控制器真正断电 8 秒重上电）全部无效，**唯一解法 `shutdown /s /f /t 0` 完全关机冷启动，重启无效**；加固=USB 选择性挂起禁用 + PCIe 链接状态电源管理关闭 + `EnhancedPowerManagementEnabled=0`（下一手段 `DeviceHackFlags=0x400`，因待机功耗升高暂未启用）；③「睡 3 秒就醒」真因是**压根没睡下去**——`powercfg /a` 显示本机仅支持休眠、S1/S2/S3 全「固件不支持」、快速启动被策略禁用，故 42→107 只隔几秒是没睡成，`lastwake` 唤醒源计数=0 佐证；`powercfg /requests`（提权）抓到豆包 `[PROCESS] Doubao.exe  Aha active content` 持 EXECUTION 请求阻塞，修法=`powercfg /requestsoverride PROCESS Doubao.exe EXECUTION`；④顺带清杀豆包 21 个进程（19 `Doubao.exe`+1 `aha_doctor.exe`+1 `file_utils_host.exe`，约 2.9GB），遇 `aha_doctor --run-as-service` 守护重生，正确解=一次性 `Get-CimInstance Win32_Process` 快照、先杀根进程（父 PID 不在目标集者）再杀子、循环到快照为空；清 `HKCU\...\Run\doubao`、禁用 `\DoubaoMigrateGuard` 与 `\DoubaoUpdateTaskMachineUA`（三处均备份 XML/文本可回滚）；查清「豆包浏览器」非劫持（默认仍 `ChromeHTML`）而是自带内嵌 Chromium（`Doubao_browser_proxy.exe`/`Doubao_proxy.exe`/`local_webcontents`/`sbox`），另注册 `DoubaoHTM.*`/`DoubaoPDF.*`/`Doubao.Word`、`Doubao.Excel`、`Doubao.PPT`、`Doubao.Image`/协议 `doubao`/`doubaoapp` 但未抢默认程序 | 01_报告\2026-11-30_笔记本休眠自开机与蓝牙掉线.md |
 | 2026-11-30_CapCut预埋BUG修复与diff对照 | 双碳教学完成版与 `D:\AI-Tool-State\bugsrc\` 预埋 BUG 源逐文件 diff 对照（wms/cargoOwner 等前端页面），产物为整份 diff 文本 | 04_产物\预埋BUG源码_diff对照_T76.txt |
 | 2026-11-30_工作区规范化整理 | 把 G:\AIrenwu 从资料堆整成有规范的仓库：删 950MB 可重建构建产物、根目录 26 个临时件归位、补 .gitattributes/.editorconfig/8 个分类 README、修 01_任务归档 非规范目录与 4 条漏收索引、备份区 4 套严格子集快照压成 1 个 zip | 01_报告\2026-11-30_工作区规范化整理报告.md |
 | 2026-11-30_磁盘日报留存与定时调度 | 磁盘日报存档改为两个自然月滚动 + 基准保护，日/周/月三周期对比固化在同一快照序列；连续缺档真因是定时任务触发时本机离线，改钟点无效 | 01_报告\2026-11-30_磁盘日报留存与定时调度.md |
-| 2026-11-29_AI一键签到平台方案核查 | 对「AI 一键签到平台」方案做本机实测核查 + 双端补充 + v2.0/v2.1/v2.2 三轮定稿复核，输出 5 份核查报告 | 01_报告\2026-11-29_AI一键签到平台方案核查.md |
+| 2026-11-29_AI一键签到平台方案核查 | 对「AI 一键签到平台」方案做本机实测核查 + 双端补充 + v2.0/v2.1/v2.2 三轮定稿复核，输出 5 份核查报告（2026-12-01 从任务根层归位到 01_报告） | 01_报告\本机实测核查报告.md |
 | 2026-11-30_笔记本休眠自动开机排查 | 蓝牙掉线 + 睡眠抖动排查修复（与 `2026-11-30_笔记本休眠自开机与蓝牙掉线` 为同日两次跟进，前者查「为什么会自己开机/蓝牙掉线」的机制，后者已给完整根因） | 01_报告\2026-11-30_蓝牙掉线与睡眠抖动排查修复报告.md |
 | 2026-12-01_会话结束自动整理关机 | 做出一套「竞赛会话停了就自动整理工作区并关机」的计划任务并实测成功：核心是把判据从不可靠的文件修改时间换成 DSH 会话 zstd 里的 `turn/start` 与 `turn/end` 计数（`start>end`=回合进行中），并用 40 分钟无写入兜底僵尸回合；踩坑六条——①`session.v4.jsonl.zstd` 是 7000+ 个 zstd 帧追加而成，`decompress()` 只解第一帧（189 字节、永远 0 0），必须 `stream_reader().read()` 才拿到 13769 行/48 回合；②`-RepetitionDuration MaxValue` 序列化成 `P99999999D` 被任务计划程序拒收，改用 2 天 + 单独设 `EndBoundary`；③本机无全局 git 身份，`git commit` 报 `Author identity unknown` exit 128 且被 `Out-Null` 吞掉，改 `git -c user.name= -c user.email= commit`；④推送重定向文件写在同目录占住句柄致 finalize 删不掉监控目录，全移到 `$env:TEMP`；⑤DryRun 下重扫循环把同一批空目录累加成 696 个，加 `if ($DryRun) { break }`；⑥空目录清理最初命中 18 个「只读备份」里的脚手架原始目录，加保护正则后降到 40 个。防护=单实例锁+state.json 状态闸+`IgnoreNew` 三层防重复关机；2026-12-01 00:48 实测触发，提交 4 文件双推成功、注销任务、删脚本、关机，全程无人干预 | 01_报告\2026-12-01_会话结束自动整理关机.md |
 | 2026-12-01_cc-switch报错排查 | AruHub 测试 502 是上游临时故障、`[1m]` 后缀稳定 503；Antigravity 未登录须交互 `agy acp --login`；Claude Official 同模型实测 200 可临时切换 | 01_报告\2026-12-01_cc-switch报错排查.md |
 | 2026-12-01_鸿蒙商城首页改网络请求 | 把 Harmony/ShoppingMallApp 首页「爆款推荐」的写死本地数组改为 `@kit.NetworkKit` http 请求 + 循环渲染（与参考项目 heimayeyue 同款写法），只动 3 个文件：新建 `model/ResponseModel.ets`、改 `pages/home/Index.ets`（补 `SERVER_URL` 常量与 `getImageUrl()` 拼图路径、`aboutToAppear()` 发 `/api/products/featured?limit=8`）、补 `module.json5` 的 `ohos.permission.INTERNET`；跨夜踩坑一条——写死局域网 IP `10.149.175.18` 在电脑换网络后失效（DHCP 改为 `192.168.113.52`），表现为商品与图片全空白且无报错、hvigor 仍 BUILD SUCCESSFUL，改用 `127.0.0.1` 对照定位；验证到接口 200/8 条数据/8 张图 200 与 hap 内 `.abc` 字节码含新 IP 不含旧 IP，模拟器画面因本机无签名证书未验 | 01_报告\2026-12-01_鸿蒙商城首页改网络请求.md |
-| 2026-12-01_签到静默与TRAE接入 | 让每日签到全程静默不抢前台：启动用 STARTUPINFO SW_HIDE 压掉主窗口闪现、后台 20ms 线程分流处理（大窗口 ShowWindow 隐藏，豆包 52×52 签到浮窗用 SetWindowPos 挪到屏幕外，因为 SW_HIDE 会被程序反复弹回来）、关闭前先发 CDP Browser.close 把 profile.exit_type 从 Crashed 写成 Normal（消掉「要恢复页面吗」和多余浏览器窗口）；同时新增 TRAE CN provider，直接 invoke 渲染进程的 vscode:sandbox::main-invoke-fetchCheckinCreditsStatus / claimCheckinCredits 两个 IPC 通道，不点 UI 天然静默；另外修掉豆包账号菜单固定等 2 秒导致的偶发菜单找不到；四端全量 68 秒退出码 0，豆包主窗口零闪现、浮窗在屏约 0.05 秒 | 01_报告\\2026-12-01_签到静默与TRAE接入.md |
+| 2026-11-30_三个模型每日签到 | 豆包 / Qoder / WorkBuddy 中国版三端每日签到的手工实测证据（截图 4 张 + 领取接口 JSON 2 个，2026-12-01 从任务根层归位到 02_证据日志）；后续自动化见 `02_项目代码\ai-daily-checkin` | 02_证据日志\qoder_claim.json |
+| 2026-12-01_签到静默与TRAE接入 | 让每日签到全程静默不抢前台：启动用 STARTUPINFO SW_HIDE 压掉主窗口闪现、后台 20ms 线程分流处理（大窗口 ShowWindow 隐藏，豆包 52×52 签到浮窗用 SetWindowPos 挪到屏幕外，因为 SW_HIDE 会被程序反复弹回来）、关闭前先发 CDP Browser.close 把 profile.exit_type 从 Crashed 写成 Normal（消掉「要恢复页面吗」和多余浏览器窗口）；同时新增 TRAE CN provider，直接 invoke 渲染进程的 vscode:sandbox::main-invoke-fetchCheckinCreditsStatus / claimCheckinCredits 两个 IPC 通道，不点 UI 天然静默；另外修掉豆包账号菜单固定等 2 秒导致的偶发菜单找不到；四端全量 68 秒退出码 0，豆包主窗口零闪现、浮窗在屏约 0.05 秒 | 01_报告\2026-12-01_签到静默与TRAE接入.md |
 | 2026-12-01_抖音群采集锁屏阻塞与UI就绪修复 | 采集器「跑完却 0 条」的真因是三类竞态：①客户端刚拉起还在「私信加载中」骨架屏，`find_main()` 有句柄但左栏无文字，排第一的群必然点空（用 `rail_rows()` 能否解析出带时间会话行当 UI 就绪信号，修后 `ui ready after 5.3s`）；②`man = dict(prev_man)` 继承了上轮「已采到图」标记，本轮 0 图却误触发 `quit_client` 把刚启动的客户端关掉；③解锁窗口只有十几秒，看门狗 `settle=45s` 正好跨过（改 8s + 失败重试 + 用 `parsed` 而非 `new` 判定）。另修接缝判据（整图 sha 与逐字节 `crop_fp` 双双证伪，MAD 4.5→13.0 无断层，改用内容级 `page_known_ratio`，并补 `k>=5 且 t-k<=1` 防小样本误判）、`gap_risk` 与 `historical_gap` 语义分离、`DGC_FORCE` 被 opportunistic 分支挡住、锁屏中途中止护栏、prune dry-run 的 `deleted` 恒为 0 致 7 天清理从未执行、pin 谓词过宽（598→52 条）| 01_报告\2026-12-01_抖音群采集锁屏阻塞与UI就绪修复.md |
 | 2026-12-01_双碳教学任务解答卡全量审查 | 对 77 张任务解答卡做全量事实审查：建成 8 项一键体检脚本（文件完整性/路径/行号/表名/接口/条数/端口）并全部归零；修掉端口与前端路由系统性错误 130+ 处（三前端 8088/8081/8080、后端 9090；前端路由按 sys_menu 全层 path 拼接，如 `/scm/table/bill`、`/qms/inspector`、`/wms/transport/distribution`；hash 模式只对 procurement_vue 生效）、18 张卡的 1.1 原文整块重贴为 `_work\tasks\T##.md` 逐字原文并连带修 19 处条款号越界、5 类事实性硬错（T06 数据中心演示入口、T76 两个不存在表名、T21 计划排产错位、T51 速查卡串成 T52），另修 155 处「同上」单元格、12 处表格裸 `|`、18 张速查卡缺字段 | 01_报告\2026-12-01_双碳教学任务解答卡全量审查.md |
+| 2026-12-01_工作区整体优化 | 工作区整体优化：写出多智能体工作区规范 `.agents/rules/workspace.md`（接入 AGENTS.md / 根 README）与只读自检 `脚本库\04_规则审计\check-workspace.ps1`；4 处无引用的非标准层归位、15 个历史例外登记；新增根 `.ignore` 让 Grep 搜得到各任务报告（01_任务归档 可搜文件 1→167）；根 README 232→128 行（逐脚本明细迁入 脚本库/README.md）；修手册 6 处断链、5 个常用脚本改相对路径；Python 安装包 36MB 移出到 H 盘 | 01_报告\2026-12-01_工作区整体优化.md |
 
 ## 索引说明（2026-11-30 校准）
 
@@ -162,3 +164,30 @@
 - `2026-11-25_电源按钮锁死休眠` 的 3 个 log 属登记例外（见上方活体依赖表），不计入「根层散文件」违规。
 - **2026-11-30 校准**：删掉下划线散目录 `_backup_idea_nodejs_20261128`（10 个文件按类型并入 `2026-11-28_IDEA里CCGUI节点路径修复` 的 02/03/04 层）；补收 4 个此前漏收的任务夹，实测总数 118。
   同日工作区整理还把根目录 26 个临时件（`_tmp_*.py` 探针 ×18、`_tmp_days\` 按日导出文本 ×7、配置备份 ×2）分别归位到对应任务夹与 `03_备份\配置备份_20261126\`，根目录现已零散文件。
+- **2026-12-01 校准**（工作区优化轮）：实测总数 122，补收 `2026-11-30_三个模型每日签到`；4 处无引用的非标准层归位——
+  `2026-11-15_整理与快捷方式修复\02_证据` → `02_证据日志`、`2026-11-30_笔记本休眠自动开机排查\脚本` → `03_工具脚本`、
+  `2026-11-30_三个模型每日签到` 根层 6 个散件 → `02_证据日志`、`2026-11-29_AI一键签到平台方案核查` 根层 5 份报告 → `01_报告`（两份报告里的旧路径文字同步改了）；
+  `python-3.15.2-amd64.exe`（36 MB）移到 `H:\下载\安装包归档\2026-11-13_Python升级修复\`（SHA256 一致后删源，见该任务 `04_产物\已移出说明.md`）。
+
+## 历史非标准子目录登记（2026-12-01，保持原样）
+
+下列任务夹里的子目录 / 根层文件不符合五层分层，但**不再移动**：它们是回滚备份、草稿素材或被报告/脚本/手册按原路径引用，改名即断。
+新任务不得再这样建（`check-workspace.ps1` 对 2026-12-02 及以后的任务夹按 FAIL 处理，以前的只报 WARN）。
+
+| 任务夹 | 非标准项 | 保持原因 |
+|---|---|---|
+| 2026-10-10_桌面核心脚本 ⚠ | `04_工程档案\` `tmp\` | 活体任务夹（WindowCenter），整夹不动 |
+| 2026-10-12_重启进BIOS脚本 | `_recover\` | 历史恢复件 |
+| 2026-10-19_存储结构盘点 | `raw\` | 原始盘点数据（盘点清单不搬运） |
+| 2026-10-20_五人智能体团队部署 | `三人版_2026-11-03\` `粘贴包\` | 交付变体与粘贴包 |
+| 2026-10-30_android-ad-cleaner部署 | `04_手机还原快照\` | 手机还原用快照（回滚件） |
+| 2026-11-04_影视飓风账号分析 | `ppt\` | PPT 制作素材 |
+| 2026-11-11_DeepSeek崩溃修复 | `isolated-rc1\` `node_modules_at-deepseek-ai_完整备份\`（约 103 MB） | 修复前完整备份与隔离复现环境（回滚件） |
+| 2026-11-13_OpenRevo插件优化 | `tests\` `备份_20261113_171233\` `备份_ccswitch_20261113_200326\` `已禁用插件\` | 回滚备份与已禁用插件归档 |
+| 2026-11-13_Python升级修复 | `Python_3.14.2残留备份\` | 回滚件 |
+| 2026-11-15_环境修复 | `iconpark-源文件\` | 素材源文件 |
+| 2026-11-25_环境变量体检与整理 | `02_备份\` | 环境变量回滚备份 |
+| 2026-11-25_电源按钮锁死休眠 ⚠ | `脚本\` `01_备份\` 与根层 3 个 log | 见上方活体依赖表（脚本写死 `$root`） |
+| 2026-11-26_梯子关闭断网检测 | `04_升级备份\`（约 207 MB） | `01_报告\检测报告.md` 的回退步骤按此路径写 |
+| 2026-11-27_GitHub仓库分享给Gemini | 根层 3 份 md | 手册 3 处按原路径引用 |
+| 2026-11-27_瑞克莫蒂S01视频讲解准备 ⚠ | `05_第一集精讲\` | 见上方活体依赖表（CapCut 草稿写死素材路径） |

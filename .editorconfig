@@ -32,9 +32,17 @@ indent_size = 2
 # PowerShell / 批处理：本机是 Windows，必须 CRLF
 # 注意：.ps1 需要 UTF-8 BOM、.cmd/.bat 需要 GBK 无 BOM —— 编码部分 EditorConfig 表达不了，
 # 由写入方（脚本或工具）保证，这里只固定换行符。
+# 2026-12-01：.ps1/.psm1 明确声明 utf-8-bom，支持 EditorConfig 的编辑器会自动带 BOM。
 [*.{ps1,psm1,cmd,bat}]
 end_of_line = crlf
 indent_size = 4
+
+[*.{ps1,psm1}]
+charset = utf-8-bom
+
+# .cmd/.bat 需 GBK，EditorConfig 无此取值，取消 utf-8 默认，交由写入方保证
+[*.{cmd,bat}]
+charset = unset
 
 # YAML
 [*.{yml,yaml}]

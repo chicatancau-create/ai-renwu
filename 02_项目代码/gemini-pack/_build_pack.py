@@ -3,7 +3,7 @@
 校验两份报告字节级完整嵌入。只读源报告，只写 00 产物。"""
 import os, sys
 sys.stdout.reconfigure(encoding='utf-8')
-PACK = r'G:\AIrenwu\02_项目代码\gemini-pack'
+PACK = os.path.dirname(os.path.abspath(__file__))
 
 def rd(name):
     with open(os.path.join(PACK, name), 'r', encoding='utf-8') as f:
@@ -14,9 +14,9 @@ a = rd('01-CodeWeave-快照.md')
 b = rd('02-资料库-快照.md')
 
 sep_a = ('\n\n---\n\n# 第一部分（§A）：CodeWeave 仓库快照（全文嵌入）\n\n'
-         '> 扫描员报告原文，未删改。源文件：G:\\AIrenwu\\gemini-pack\\01-CodeWeave-快照.md（69,412 字节 / 1,178 行）\n\n')
+         '> 扫描员报告原文，未删改。源文件：02_项目代码\\gemini-pack\\01-CodeWeave-快照.md（69,412 字节 / 1,178 行）\n\n')
 sep_b = ('\n\n---\n\n# 第二部分（§B）：全栈工程师学习资料库 仓库快照（全文嵌入）\n\n'
-         '> 扫描员报告原文，未删改。源文件：G:\\AIrenwu\\gemini-pack\\02-资料库-快照.md（79,764 字节 / 1,563 行）\n\n')
+         '> 扫描员报告原文，未删改。源文件：02_项目代码\\gemini-pack\\02-资料库-快照.md（79,764 字节 / 1,563 行）\n\n')
 
 out = header + sep_a + a + sep_b + b
 dst = os.path.join(PACK, '00-上传Gemini-双仓数据包.md')

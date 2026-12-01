@@ -70,5 +70,5 @@ Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*',
 
 - 全局记忆：`rule-video-editing-assets-and-outputs.md`、`reference-capcut-not-jianying-paths.md`
 - 用户级规则：`D:\DevCache\.dsh\AGENTS.md` 第三节「剪辑项目的磁盘分工」
-- 相关：[[工作区不留视频-交付即清中间产物]]、[[AI模型统一存放D盘Models目录]]、[[踩坑-CapCut草稿素材路径迁移与CEF无法截图验证]]
+- 相关：[[规则-工作区不留视频-交付即清中间产物]]、[[规则-AI模型统一存放D盘Models目录]]、[[踩坑-CapCut草稿素材路径迁移与CEF无法截图验证]]
 - 项目记录：`G:\AIrenwu\01_任务归档\2026-11-27_瑞克莫蒂S01视频讲解准备\02_证据日志\第一集成品交付核对表_精简版.md` 第十二节

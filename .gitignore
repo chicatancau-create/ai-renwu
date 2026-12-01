@@ -11,9 +11,11 @@
 !/.gitignore
 !/.gitattributes
 !/.editorconfig
+!/.ignore
 !/.agents/
 !/.agents/rules/
 !/.agents/rules/language.md
+!/.agents/rules/workspace.md
 !/README.md
 !/AGENTS.md
 

@@ -80,5 +80,5 @@ tags: [CrossDesk, 远程桌面, unattended, 便携版, 服务, CLI, 控制台, �
 
 ## 关联
 
-- 相关记录：[[03-通用/03-调试与验证/踩坑-SnugWin建屏安全中止实为克隆到达误报-CCD数据库记扩展拓扑化解|SnugWin 建屏安全中止误报]]（同日同机另一远控组件）。
+- 相关记录：[[03-通用/03-调试与验证/踩坑-SnugWin加手机屏安全中止实为克隆到达误报-扩展拓扑存库修复|SnugWin 建屏安全中止误报]]（同日同机另一远控组件）。
 - 相关代码、命令或文档：源码本地备份 `G:\数据备份\CrossDesk-portable-20261126\src\`；部署脚本与日志同目录 `setup9.ps1`、`setup10` 输出；上游仓库 github.com/kunkundi/crossdesk tag v1.7.7-20261124。

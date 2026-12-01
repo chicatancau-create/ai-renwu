@@ -19,7 +19,8 @@
 # http.proxy override only select the LOCAL EGRESS - no address is substituted and the
 # global git config is never modified.
 $ErrorActionPreference = 'Continue'
-Set-Location G:\AIrenwu
+# repo root = two levels above this script (<scripts-dir>\<category>\)
+Set-Location (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 
 # A stale session HTTPS_PROXY can outlive a git config override; clear both.
 $env:HTTP_PROXY = ''; $env:HTTPS_PROXY = ''; $env:ALL_PROXY = ''

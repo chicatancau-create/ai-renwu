@@ -1,6 +1,6 @@
 # 03_备份 · 备份清单
 
-> 本目录是各类**原件 / 配置 / 数据库 / 代码快照备份**，当前 **21 套**（2026-11-30 实测）。
+> 本目录是各类**原件 / 配置 / 数据库 / 代码快照备份**，当前 **21 套**（2026-12-01 实测，含当日新增的 douyin-group-collector_2026-12-01）。
 > 备份内部内容**不改写、不搬运**。
 > 命名惯例：`<对象>-原件备份-<日期>`、`<对象>_<版本或日期>`；一次性废弃脚本归 `_已废弃脚本归档_<日期>`。
 > **去重原则（2026-11-30 起）**：同一对象的连续快照若确认是「严格子集」关系（后者包含前者全部文件），只留最新一套，更旧的压成一个 zip 留档，不再平铺成 N 个目录。
@@ -25,9 +25,10 @@
 | _backup | 56 | 13.35MB | cc-switch 库快照 `cc-switch-db-20261115-004737.db`(13.2MB) + headroom-wire\claude/codex 配置 + router-recovery\router-before-022606.py + script-pathfix\20261115-020344 三脚本 | 2026-11-15 环境修复期配置/库恢复点 |
 | archived-cleanup-20261115 | 8 + Junction | 洞穿风险 | 清理归档 7 文件 + 🔴 node_modules Junction（指向活体 DSH profile） | 清理留档；删除须先拆 Junction |
 | douyin-group-collector_2026-11-29-opt2 | 36 | 0.28MB | 抖音群采集管道**最终快照**（含 AUDIT-2026-11-29.md） | 该管道唯一保留的活快照 |
+| douyin-group-collector_2026-12-01 | 2 | 0.05MB | `sweep.py`（空闲门控翻页取证 + 抓图）与 `wait_unlock_then_collect.py`（锁屏等解锁后自动采集的临时看门狗）改前/改中副本 | 2026-12-01 采集会话的单文件回滚点；**可能仍有并行会话在写**，勿动（2026-12-01 补登记） |
 | douyin-group-collector_历史快照_2026-11-28至29-opt.zip | 129 条目 | 0.42MB | 2026-11-28 / 11-29 / 11-29-audit / 11-29-opt **四套已被后续快照完全包含**的中间态 | 2026-11-30 去重归档，解压可还原任一中间态 |
 | _已废弃脚本归档_20261115 | 41 | 0.17MB | 一次性 C 盘缓存迁移脚本（migrate/cleanup/revert/move 等）+ _脚本源码.zip | **禁跑**；见 README_为什么归档.md |
-| dsh-profile-desktop-20261122-203944 / -2112 | 各 5 | 各 0.14MB | cordis.yml / cordis.patch.yml / package.json / pnpm-lock.yaml / pnpm-workspace.yaml 两个时点 | DSH desktop profile 配置演进留档 |
+| dsh-profile-desktop-20261122-203944 / dsh-profile-desktop-20261122-2112 | 各 5 | 各 0.14MB | cordis.yml / cordis.patch.yml / package.json / pnpm-lock.yaml / pnpm-workspace.yaml 两个时点 | DSH desktop profile 配置演进留档 |
 | dsh-profile-desktop-20261122-2303 | 3 | 0.14MB | 同上三件（配置收敛后） | 同上 |
 | DeskBox-原件备份-20261003 | 57 | 0.09MB | 15 分类快捷方式 .lnk + 重建清单.md + 待确认-5项.md | DeskBox 快捷方式重建基线 |
 | dsh-profile-desktop-20261122-2130 | 5 | 0.09MB | cordis.patch.before-conductor.yml / handbook-before-append.md / memsearch-client.js.bak / sync.mjs 等 | conductor 改造前快照 |

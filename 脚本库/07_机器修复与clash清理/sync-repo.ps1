@@ -1,4 +1,4 @@
-﻿# sync-repo.ps1 - generic incremental commit + dual-push for G:\AIrenwu, with guardrails.
+﻿# sync-repo.ps1 - generic incremental commit + dual-push for this workspace repo, with guardrails.
 # Guardrails: nothing staged -> abort; private/runtime paths staged -> abort; >5MB -> abort.
 # Remotes are taken from the repo's real git config (gitcode direct, origin via the
 # machine's 7890 egress from git global http.https://github.com.proxy). No URL rewriting.
@@ -6,10 +6,12 @@
 # selection only - global config untouched, no address substituted). Verification is
 # delegated to verify-remote-heads.ps1 (bounded/retried reads, three-state verdict).
 # ASCII-only. Run:
-#   powershell -NoProfile -ExecutionPolicy Bypass -File G:\AIrenwu\脚本库\07_机器修复与clash清理\sync-repo.ps1 -MsgFile G:\AIrenwu\msg-xxx.txt
+#   powershell -NoProfile -ExecutionPolicy Bypass -File .\脚本库\07_机器修复与clash清理\sync-repo.ps1 -MsgFile <msg file>
+#   (repo root is derived from $PSScriptRoot, so the workspace can be moved without editing this file)
 param([string]$MsgFile = (Join-Path $PSScriptRoot 'msg-repo-update.txt'))
 $ErrorActionPreference = 'Continue'
-Set-Location 'G:\AIrenwu'
+$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+Set-Location $repoRoot
 if (-not (Test-Path -LiteralPath $MsgFile)) { Write-Output ('ABORT: msg file missing: ' + $MsgFile); exit 1 }
 
 git add -A
@@ -21,7 +23,7 @@ $forbidden = '^\.memsearch|^\.workbuddy|^\.agent-teams|^2026-|\.log$'
 $sum = 0
 foreach ($f in $staged) {
   if ($f -match $forbidden) { Write-Output ('ABORT: forbidden path staged: ' + $f); exit 1 }
-  $it = Get-Item -LiteralPath (Join-Path 'G:\AIrenwu' $f) -ErrorAction SilentlyContinue
+  $it = Get-Item -LiteralPath (Join-Path $repoRoot $f) -ErrorAction SilentlyContinue
   if ($it) { $sum += $it.Length }
   Write-Output ('  ' + $f)
 }

@@ -1,15 +1,16 @@
 # -*- coding: utf-8 -*-
-r"""全量盘点 G:\AIrenwu：树状清单 + 统计 + 异常候选。只读，不改动任何文件。
+r"""全量盘点工作区：树状清单 + 统计 + 异常候选。只读，不改动任何文件。
 输出 tree.txt / filelist.csv / summary.txt / anomalies.txt 到 OUTDIR。
 用法: <python绝对路径> -X utf8 inventory.py [ROOT] [OUTDIR]
-  ROOT 默认 G:\AIrenwu；OUTDIR 默认 当前目录\inventory_out。
+  ROOT 默认 本脚本所在仓库根（脚本库\03_工作区扫描 的上两级）；OUTDIR 默认 当前目录\inventory_out。
   先跑本脚本生成 filelist.csv，再跑 structure_review.py [OUTDIR] 做结构审查。
 """
 import os, sys, io, csv, hashlib, time
 from datetime import datetime
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
-ROOT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else r"G:\AIrenwu"
+DEFAULT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_ROOT
 OUT = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else os.path.join(os.getcwd(), "inventory_out")
 LONG = "\\\\?\\" + ROOT
 os.makedirs(OUT, exist_ok=True)
