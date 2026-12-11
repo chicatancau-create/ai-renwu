@@ -9,6 +9,8 @@ stack: [深色主题, WCAG, 设计令牌]
 tags: [对比度, WCAG, 可读性, 深色面板, 配色]
 ---
 
+> 【项目报废注记】本文源自 **cc-hud** 项目；该项目已于 2026-12-11 整体报废，本地 `G:\cc-hud` 与远端仓（github.com/chicatancau-create/cc-hud、gitcode.com/zhoumoyukuai/cc-hud）均已删除，本文仅作历史经验保留，示例中的仓库/路径不可复现。
+
 # 问题：深色仪表盘的"次级文字"在深底上发糊
 
 ## 一句话结论

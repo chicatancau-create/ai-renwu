@@ -9,6 +9,8 @@ stack: [Python, ctypes, Win32]
 tags: [WndProc, CreateWindowExW, 托盘, 静默失败]
 ---
 
+> 【项目报废注记】本文源自 **cc-hud** 项目；该项目已于 2026-12-11 整体报废，本地 `G:\cc-hud` 与远端仓（github.com/chicatancau-create/cc-hud、gitcode.com/zhoumoyukuai/cc-hud）均已删除，本文仅作历史经验保留，示例中的仓库/路径不可复现。
+
 # 问题：ctypes 窗口过程在 CreateWindowExW 内同步回调，字段未初始化致静默 NULL
 
 > 2026-11-15 回写。事件发生在 2026-11-11 的 cc-hud 托盘改造（G:\cc-hud\cchud_next\tray.py）。

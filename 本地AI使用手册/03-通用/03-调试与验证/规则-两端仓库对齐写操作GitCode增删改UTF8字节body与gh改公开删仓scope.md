@@ -9,6 +9,8 @@ stack: [Git, GitCode, AtomGit, GitHub, gh CLI, PowerShell, Windows]
 tags: [仓库对齐, API, 可见性, 删仓, 代理, 编码, 多分支]
 ---
 
+> 【项目报废注记】本文源自 **cc-hud** 项目；该项目已于 2026-12-11 整体报废，本地 `G:\cc-hud` 与远端仓（github.com/chicatancau-create/cc-hud、gitcode.com/zhoumoyukuai/cc-hud）均已删除，本文仅作历史经验保留，示例中的仓库/路径不可复现。
+
 # 问题：把 GitHub 与 GitCode 两端仓库清理对齐（建仓/改简介/改公开/删仓/双推）时的一系列写操作坑
 
 > 本条是 [[踩坑-GitCode合并AtomGit后repos接口要private-token头且直连超时走7890]] 的写操作续篇：那条讲「读清单」，本条讲「增删改 + 可见性 + 双推对齐」。

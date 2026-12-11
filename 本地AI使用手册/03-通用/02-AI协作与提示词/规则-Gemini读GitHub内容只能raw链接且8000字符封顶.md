@@ -9,6 +9,8 @@ stack: [Gemini, GitHub, Chrome, UIAutomation]
 tags: [Gemini, GitHub, raw链接, 导入代码, 字符上限, 链接分享, 已验证]
 ---
 
+> 【项目报废注记】本文源自 **cc-hud** 项目；该项目已于 2026-12-11 整体报废，本地 `G:\cc-hud` 与远端仓（github.com/chicatancau-create/cc-hud、gitcode.com/zhoumoyukuai/cc-hud）均已删除，本文仅作历史经验保留，示例中的仓库/路径不可复现。
+
 # 问题：想把 GitHub 仓库里的内容发给 Gemini 让它读懂，该发什么链接
 
 ## 一句话结论

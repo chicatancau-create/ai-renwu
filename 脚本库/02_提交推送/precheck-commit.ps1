@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Continue'
 $OutputEncoding = [System.Text.Encoding]::UTF8
 $env:GIT_TERMINAL_PROMPT = '0'
 
-$repos = @('E:\fullstack-code','G:\cc-hud','G:\CodeWeave')
+$repos = @('E:\fullstack-code','G:\CodeWeave')
 foreach ($r in $repos) {
   Write-Output ("===== " + $r + " =====")
   Write-Output ("branch=" + (git -C $r branch --show-current))

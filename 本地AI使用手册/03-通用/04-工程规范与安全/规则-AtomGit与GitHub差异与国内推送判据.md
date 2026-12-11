@@ -9,6 +9,8 @@ stack: [Git, AtomGit, GitHub, Windows]
 tags: [代码托管, Git, 网络, 认证, 交付流程]
 ---
 
+> 【项目报废注记】本文源自 **cc-hud** 项目；该项目已于 2026-12-11 整体报废，本地 `G:\cc-hud` 与远端仓（github.com/chicatancau-create/cc-hud、gitcode.com/zhoumoyukuai/cc-hud）均已删除，本文仅作历史经验保留，示例中的仓库/路径不可复现。
+
 # 问题：仓库托管在 AtomGit 上，和 GitHub 有什么不一样、推送时该按哪套判据
 
 ## 一句话结论

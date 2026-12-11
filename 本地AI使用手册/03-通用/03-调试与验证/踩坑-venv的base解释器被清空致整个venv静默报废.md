@@ -9,6 +9,8 @@ stack: [Python, venv, Windows]
 tags: [venv, pyvenv.cfg, 解释器, 静默失败]
 ---
 
+> 【项目报废注记】本文源自 **cc-hud** 项目；该项目已于 2026-12-11 整体报废，本地 `G:\cc-hud` 与远端仓（github.com/chicatancau-create/cc-hud、gitcode.com/zhoumoyukuai/cc-hud）均已删除，本文仅作历史经验保留，示例中的仓库/路径不可复现。
+
 # 问题：venv 的 base 解释器目录被清空，致整个 venv 静默报废
 
 > 2026-11-15 回写（当时诊断完成、修复未执行）。**2026-11-16 复核升级 verified**：环境已于 11-13 13:07 被另一会话重建，本轮补齐 dev 依赖并全量验证，见文末「复核与修复」节。

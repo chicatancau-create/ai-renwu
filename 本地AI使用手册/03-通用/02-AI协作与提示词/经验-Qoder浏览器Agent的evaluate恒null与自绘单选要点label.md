@@ -9,6 +9,8 @@ stack: [Qoder, browser-use, Playwright, AtomGit]
 tags: [浏览器自动化, 工具调用, 取证]
 ---
 
+> 【项目报废注记】本文源自 **cc-hud** 项目；该项目已于 2026-12-11 整体报废，本地 `G:\cc-hud` 与远端仓（github.com/chicatancau-create/cc-hud、gitcode.com/zhoumoyukuai/cc-hud）均已删除，本文仅作历史经验保留，示例中的仓库/路径不可复现。
+
 # 问题：用 Qoder 浏览器 Agent 改 AtomGit 仓库可见性，语义树和 evaluate 都不可靠
 
 ## 一句话结论

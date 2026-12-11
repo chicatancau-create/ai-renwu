@@ -73,8 +73,4 @@ Write-Output '--- code-editor.tsx + sha256.json + native README diffs'
 git -C $cw -c core.quotepath=false diff -- '网页端/项目/src/components/code-editor.tsx' '应用端/工程文件/验收证据/Phase41-split-comparison-20261111/sha256.json' '应用端/项目/native/README.md' 2>&1 | ForEach-Object { "$_" }
 
 Write-Output ''
-Write-Output '===== G. cc-hud unpushed commit stat ====='
-git -C G:\cc-hud show --stat --oneline 9efba67 2>&1 | Select-Object -First 25 | ForEach-Object { "$_" }
-
-Write-Output ''
 Write-Output '===== DONE ====='

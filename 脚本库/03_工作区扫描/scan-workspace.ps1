@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Continue'
-$repos = @('E:\fullstack-code','G:\cc-hud','G:\CodeWeave')
+$repos = @('E:\fullstack-code','G:\CodeWeave')
 foreach ($p in $repos) {
   Write-Output ''
   Write-Output ('################ REPO ' + $p)

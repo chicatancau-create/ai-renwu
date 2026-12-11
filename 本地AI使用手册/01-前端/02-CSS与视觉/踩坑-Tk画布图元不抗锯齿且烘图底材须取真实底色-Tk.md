@@ -9,6 +9,8 @@ stack: [Python, tkinter, Pillow]
 tags: [抗锯齿, 超采样, 位图合成, 深色面板, 视觉瑕疵]
 ---
 
+> 【项目报废注记】本文源自 **cc-hud** 项目；该项目已于 2026-12-11 整体报废，本地 `G:\cc-hud` 与远端仓（github.com/chicatancau-create/cc-hud、gitcode.com/zhoumoyukuai/cc-hud）均已删除，本文仅作历史经验保留，示例中的仓库/路径不可复现。
+
 # 问题：Tk 自绘面板的两类"看起来像阴影"的视觉瑕疵
 
 ## 一句话结论

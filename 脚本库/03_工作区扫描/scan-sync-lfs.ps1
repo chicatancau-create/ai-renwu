@@ -1,9 +1,9 @@
-# scan-sync-lfs.ps1 - read-only: sync state of the other two repos + LFS usage check. No push, no commit.
+# scan-sync-lfs.ps1 - read-only: sync state of the other repo + LFS usage check. No push, no commit.
 $ErrorActionPreference = 'Continue'
 try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch {}
 $env:GIT_TERMINAL_PROMPT = '0'
 
-foreach ($repo in 'G:\cc-hud', 'G:\CodeWeave') {
+foreach ($repo in 'G:\CodeWeave') {
   Write-Output ''
   Write-Output ('===== ' + $repo + ' =====')
   $branch = git -C $repo rev-parse --abbrev-ref HEAD 2>&1
@@ -20,7 +20,7 @@ foreach ($repo in 'G:\cc-hud', 'G:\CodeWeave') {
 
 Write-Output ''
 Write-Output '===== LFS usage: tracked .gitattributes containing filter=lfs ====='
-foreach ($repo in 'E:\fullstack-code', 'G:\cc-hud', 'G:\CodeWeave') {
+foreach ($repo in 'E:\fullstack-code', 'G:\CodeWeave') {
   Write-Output ('--- ' + $repo)
   git -C $repo grep -n 'filter=lfs' -- '*.gitattributes' 2>&1
   Write-Output ('rc=' + $LASTEXITCODE + '  (rc=1 means no match)')

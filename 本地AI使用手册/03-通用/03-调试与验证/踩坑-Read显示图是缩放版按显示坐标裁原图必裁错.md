@@ -9,6 +9,8 @@ stack: [Qoder, PIL, Windows]
 tags: [截图, 取证, 坐标, 像素扫描]
 ---
 
+> 【项目报废注记】本文源自 **cc-hud** 项目；该项目已于 2026-12-11 整体报废，本地 `G:\cc-hud` 与远端仓（github.com/chicatancau-create/cc-hud、gitcode.com/zhoumoyukuai/cc-hud）均已删除，本文仅作历史经验保留，示例中的仓库/路径不可复现。
+
 # 问题：Read 显示图是缩放版，按显示坐标裁原图必裁错
 
 > 2026-11-15 回写。事件发生在 2026-11-13 的 cc-hud 会话（定位用户红圈标注的悬浮元素）。

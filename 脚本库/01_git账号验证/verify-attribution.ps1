@@ -17,7 +17,4 @@ gh api 'repos/chicatancau-create/fullstack-code/commits?per_page=1' -X GET --jq 
 Write-Output ("rc=" + $LASTEXITCODE)
 
 Write-Output ''
-Write-Output '=== GitHub attribution: cc-hud latest commit ==='
-gh api 'repos/chicatancau-create/cc-hud/commits?per_page=1' -X GET --jq '.[0] | .author.login, .commit.author.email' 2>&1 | ForEach-Object { "$_" }
-Write-Output ("rc=" + $LASTEXITCODE)
 Write-Output '=== DONE ==='

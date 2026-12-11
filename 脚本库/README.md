@@ -18,6 +18,7 @@
 | 08 | `08_实验与预览/` | 临时实验与预览，长期不用可清理 |
 | 09 | `09_机器体检与垃圾扫描/` | 机器体检、垃圾/大文件扫描 |
 | 10 | `10_清理与空间回收/` | 磁盘清理、空间回收（**含硬编码删除路径的脚本一律先读再跑**） |
+| 11 | `11_电源与游戏模式/` | 高性能场景自动切电源计划 + GPU 限频；`信标.ps1` 负责按软件名维护规则 |
 
 ## 使用约定
 
@@ -29,7 +30,7 @@
 
 ## 现状
 
-10 个分类目录 + 105 个脚本文件（2026-12-01 实测，含新增 `04_规则审计/check-workspace.ps1`）。新增脚本请归入最贴近的现有分类；确实没有合适分类再新建编号目录，并在本表补一行。完整放置与命名规则见 [工作区规范](../.agents/rules/workspace.md)。
+11 个分类目录 + 107 个脚本文件（2026-12-06 实测，新增 `11_电源与游戏模式/`：`游戏模式自动切换.ps1`、`信标.ps1`）。新增脚本请归入最贴近的现有分类；确实没有合适分类再新建编号目录，并在本表补一行。完整放置与命名规则见 [工作区规范](../.agents/rules/workspace.md)。
 
 ## 逐脚本明细（2026-12-01 从根 README「脚本索引」原样迁入）
 
@@ -55,7 +56,6 @@
 | `precheck-commit.ps1` | 提交前预检（远端/进程/并行会话） |
 | `commit-fullstack.ps1` | fullstack-code 分 5 次提交 |
 | `commit-codeweave.ps1` | CodeWeave 提交 + 推送 |
-| `push-cchud.ps1` | cc-hud 双推 |
 | `push-cw-chunked.ps1` | CodeWeave 67 提交分块推送（大包被重置的解法） |
 | `msg-cw.txt` / `msg-fs-1..5.txt` / `msg-20261115-cleanup-scripts.txt` | 对应提交信息 |
 
@@ -143,3 +143,19 @@
 系统目录仍未清（非管理员），改用 `run-system-cleanup.cmd` 双击提权处理，脚本已 DryRun 验证：`Windows\Logs` 可删 221 个 / 27.3 MB。
 **坑**：`Get-ChildItem -LiteralPath ... -Recurse -Include *.log` 的 `-Include` **不过滤**（PowerShell 已知行为），
 必须改成 `Where-Object { $_.Extension -in '.log', '.etl' }`，否则会连 `.json/.xml` 一起删。
+
+
+### 11_电源与游戏模式 — 高性能场景自动切电源计划
+
+`游戏模式自动切换.ps1`（SYSTEM 计划任务 `GameModeAutoSwitch` 常驻）：办公时「办公静音」+ GPU 锁 210~1500MHz；
+三层触发任一命中即切「游戏性能」并解除 GPU 限频——① 进程名白名单 51 项；② 游戏库路径白名单 3 项
+（两个 Steam 库 + `D:\DaVinci`，今后 Steam 新装的游戏自动覆盖）；③ GPU≥50% 或 CPU≥70% 连续 4 次采样兜底。
+退出需三条同时不满足并持续 15 次采样（约 75 秒）。另设 25 个常驻进程排除名单，防止「一开机就高性能」。
+
+`信标.ps1`（规则维护工具）：`-Add "软件名"` 自动定位 exe → 查重 → 写入脚本的信标追加区 → 备份 → 重启任务 → 立即切高性能；
+`-Scan` 全盘自检（Steam 库 + 注册表 + 各盘大体积 exe，自动过滤组件噪音）；`-List` 列出规则；`-Status` 查当前状态。
+桌面说明书：`C:\Users\Admin\Desktop\高性能信标.md`。
+
+实测（2026-12-06）：路径级触发 21:01:26 生效、自动回落 21:03:14；单次匹配开销 26 ms。
+**坑**：本机 PowerShell 7.6.4 不接受数组尾随逗号（`@('a', 'b',)` 报 `Missing expression after ','`）；
+`$status` 与脚本参数 `[switch]$Status` 同名，PowerShell 变量名不区分大小写，会把字符串强转成 SwitchParameter 而报错。
