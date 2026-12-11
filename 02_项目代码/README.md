@@ -1,6 +1,6 @@
 # 02_项目代码 · 项目索引
 
-> 本目录放**可复用/在用的工具项目源码**（区别于 01_任务归档 的一次性任务产出）。共 9 个目录。
+> 本目录放**可复用/在用的工具项目源码**（区别于 01_任务归档 的一次性任务产出）。共 **11** 个目录（2026-12-11 实测校准）。
 > 白名单入库：vslang-probe / preview-fixture / dsh-preset-switcher / gemini-pack / ai-daily-checkin（见根 `.gitignore`）；
 > 其余项目默认不入库（含隐私配置或仍在演进），要入库需先过密钥扫描再改 `.gitignore`。
 
@@ -20,6 +20,9 @@
 | gemini-pack | Gemini 双仓库数据包构建器 | `_build_pack.py`（构建入口）；00/01/02-*.md 为派生快照（gitignore 排除） | 工具；**已入库** |
 | preview-fixture | ppt-master svg_editor 的预览夹具 | `svg_output\slide_01.svg`；配套 `脚本库\08_实验与预览\preview-fixture-test.ps1`（端口 8765，server 在 D:\QoderToolkit\ppt-master\scripts\svg_editor\server.py） | 夹具；**已入库**；测试脚本解释器 D:\PyCharm\Python\python.exe 已消失，下次用需换解释器 |
 | vslang-probe | VSLANG 1033 是否把 MSVC 诊断切成英文的 A/B 实验 | bad.cpp / varA.bat / varB.bat / logA.txt / logB.txt | 实验夹具；**已入库**；结论见手册 `03-通用\03-调试与验证\踩坑-VSLANG1033未把MSVC诊断切成英文.md` |
+| ai-checkin-platform | AI 一键签到平台（RFC v2.3）：FastAPI + 暗色 React 面板 + 三引擎（desktop_cdp 接管 4 个客户端 / http / browser_flow）+ AI 生成配方与自愈；DeskBox「AI每日签到」一键启动，关窗全部退出 | `scripts\launcher.pyw`（一键启动）+ `backendpp\`（服务）+ `frontend\`（面板）；venv 必须在 `D:\AI-Tool-Statei-checkin-platform\.venv`（本目录带 Low 完整性标签） | 2026-12-01 新建；未入库（.gitignore 白名单未放行） |
+
+| midnight-palette | Chrome 自动护眼柔光插件 v1.1.3 | Manifest V3；跟随系统处理白色、高亮和荧光色；墨绿灰/暖灰；深色页面局部柔化；只改颜色不改布局；转换完成即停止写入 DOM；悬停/动态面板走优先队列；读写分离 + 时间预算 6ms/帧 + 分帧认领整页，长任务与页面基线持平 | 2026-12-05；完整源码、图标、20 项单测、14 项 Chrome 端到端验收；运行目录 `D:\Browser-Extensions\midnight-palette`；**本地插件，未入库** |
 
 ## 备注
 - KaihongOS 项目**尚未建**：安装镜像在 `H:\下载\KaihongOS桌面版（x86）6.1试用版安装镜像包\`，需要时再立项。

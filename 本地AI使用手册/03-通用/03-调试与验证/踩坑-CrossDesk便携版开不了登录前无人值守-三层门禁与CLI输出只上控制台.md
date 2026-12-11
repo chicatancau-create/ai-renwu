@@ -32,7 +32,7 @@ tags: [CrossDesk, 远程桌面, unattended, 便携版, 服务, CLI, 控制台, �
 
 ## 证据
 
-- 源码（tag v1.7.7-20261124，本地副本备份 `G:\数据备份\CrossDesk-portable-20261126\src\`）：
+- 源码（tag v1.7.7-20261124，本地副本备份 `G:\数据库\CrossDesk-portable-20261126\src\`）：
   - `autostart_task.h:10-15`：`#if !defined(CROSSDESK_DEBUG) && (!defined(CROSSDESK_PORTABLE) || !CROSSDESK_PORTABLE)` → `kAutostartRequiresElevation=true`，否则 false；便携版=false → 报 "Unattended startup requires the installed Release build"。
   - `main.cpp` `EnsureConsoleForCli`：`AttachConsole` + `freopen("CONOUT$")` → CLI 的 cout/cerr 只写控制台屏幕缓冲，**任何重定向都拿不到**；失败原因字符串（如 "Enable boot startup from the running GUI settings, or close the GUI first"）因此看不见。
   - `autostart_control.cpp` `SetServiceAutostart` 门禁顺序：SupportsServiceAutostart → 管理员 → kServiceCli 租约 → service/session_helper 文件存在 → **GuiPresent 则要求走 GUI 设置，否则抢 kClient 租约（运行中 GUI 持有该租约）** → 服务注册查询 → `SharedHostIdentity::Prepare` → 装服务+启动+自启任务。
@@ -81,4 +81,4 @@ tags: [CrossDesk, 远程桌面, unattended, 便携版, 服务, CLI, 控制台, �
 ## 关联
 
 - 相关记录：[[03-通用/03-调试与验证/踩坑-SnugWin加手机屏安全中止实为克隆到达误报-扩展拓扑存库修复|SnugWin 建屏安全中止误报]]（同日同机另一远控组件）。
-- 相关代码、命令或文档：源码本地备份 `G:\数据备份\CrossDesk-portable-20261126\src\`；部署脚本与日志同目录 `setup9.ps1`、`setup10` 输出；上游仓库 github.com/kunkundi/crossdesk tag v1.7.7-20261124。
+- 相关代码、命令或文档：源码本地备份 `G:\数据库\CrossDesk-portable-20261126\src\`；部署脚本与日志同目录 `setup9.ps1`、`setup10` 输出；上游仓库 github.com/kunkundi/crossdesk tag v1.7.7-20261124。

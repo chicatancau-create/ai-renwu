@@ -31,7 +31,7 @@ GUI 日志 `C:\Users\Admin\AppData\Local\CrossDesk\logs\crossdesk.log`：
 - `[13:39:04.690] privacy_band_guard.cpp:253 Privacy high-band broker ready` + `privacy_backend_win.cpp:462 reconciled local cover` —— 本地黑罩其实已建好，但随即被控制器撤掉（手机侧因此报异常、按钮灰）。
 - 服务日志 `C:\ProgramData\CrossDeskUnattended\logs\` 同见 `state=0 Privacy screen requires the unlocked Default desktop` 与 `state=1 High-band privacy screen available` 随锁/解振荡。
 
-# 根因（源码行号，副本在 G:\数据备份\CrossDesk-portable-20261126\src\）
+# 根因（源码行号，副本在 G:\数据库\CrossDesk-portable-20261126\src\）
 
 - `privacy_controller.cpp:171-181` `CaptureChanged(bool running)`：`!running` 且不在 `waiting_for_initial_capture` → `FailLocked("Capture changed; privacy screen is being turned off")`。
 - `privacy_controller.cpp:136-150`：`SuspendForDesktop` 置 `resume_after_unlock_`；`ResumeAfterDesktopRecovery` 在 `capture_running_` 时重新 `EnableOnConnection`。
@@ -40,7 +40,7 @@ GUI 日志 `C:\Users\Admin\AppData\Local\CrossDesk\logs\crossdesk.log`：
 
 # 最小修复（已执行 13:47）
 
-1. 备份：`G:\数据备份\crossdesk-config-backup-20261126\{config.ini,shared-identity.json}`。
+1. 备份：`G:\数据库\crossdesk-config-backup-20261126\{config.ini,shared-identity.json}`。
 2. 提权：`taskkill /IM CrossDesk.exe /F` → `CrossDesk.exe --service-stop`。
 3. 两文件字符串替换 `lock_on_disconnect = true` → `false`：
    - GUI：`C:\Users\Admin\AppData\Local\CrossDesk\cache\config.ini`；

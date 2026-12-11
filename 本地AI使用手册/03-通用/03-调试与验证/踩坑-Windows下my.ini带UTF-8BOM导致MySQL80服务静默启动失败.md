@@ -134,4 +134,4 @@ Start-Service MySQL80
 
 - 同源踩坑（同一次操作）：`踩坑-MySQL8的ONLY_FULL_GROUP_BY让GROUP BY非聚合列查询报500且连接池不刷新全局sql_mode.md`
 - 本机执行环境陷阱汇总：`踩坑-本机执行环境六个静默陷阱-PS反引号wmic缺失pythonw无stdout.md`
-- 数据备份：`my.ini.bak-20261128`（含 BOM 的旧版）已删除，正确内容可从 `C:\Program Files\MySQL\MySQL Server 8.0\` 安装包重新生成
+- 数据库：`my.ini.bak-20261128`（含 BOM 的旧版）已删除，正确内容可从 `C:\Program Files\MySQL\MySQL Server 8.0\` 安装包重新生成

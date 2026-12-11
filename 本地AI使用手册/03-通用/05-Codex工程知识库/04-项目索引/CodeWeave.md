@@ -44,7 +44,7 @@ tags: [project-index]
 
 - **框架文档与实现存在矛盾，动手前必读实况台账**：①应用端总工程「无端口/不要求 Node」vs `launch-app.ps1` 无条件拉统一服务（无用户开关）；②`应用端后端工程.md:332`「facade 不含文件路径写入」已被多处违反（有意设计，文档未同步）；③移动端文档自称「骨架/未编 APK」，实际已是可运行 MVP 且 11-25 出过 APK。
 - 已知环境依赖（移动构建不可复现）：需 JDK17（PATH 的 java 是 Temurin 25，Gradle 8.9 不支持）＋android-35 platform（仅在 `C:\Program Files (x86)\Android\android-sdk`）＋emulator（仅在 `C:\Users\Admin\AppData\Local\Android\Sdk`，只有 android-37）＋`GRADLE_USER_HOME=D:\DevCache\CodeWeave-Gradle`；两套 SDK 各缺一半，仓库内零记录。
-- 不应执行的破坏性操作：不 `git add -A`/目录级提交（多会话共用索引）；不重建用户删过的目录；C 盘不放下载实体；`工作区/data` 真实账户数据（含手机号/scrypt 哈希，gitignore 未入库）勿删勿提交；备份归 `G:\数据备份\`，不在仓库内堆历史副本。
+- 不应执行的破坏性操作：不 `git add -A`/目录级提交（多会话共用索引）；不重建用户删过的目录；C 盘不放下载实体；`工作区/data` 真实账户数据（含手机号/scrypt 哈希，gitignore 未入库）勿删勿提交；备份归 `G:\数据库\`，不在仓库内堆历史副本。
 - 当前红灯：~~根 `.memsearch`~~ **已于 2026-11-27 从项目外解决，11-28 重启 DSH 后实测生效**（B2 关闭）。做法：不改仓库、不改门禁白名单，改 DSH profile 侧覆盖表 `D:\DevCache\.dsh\profiles\desktop\memsearch-dir-overrides.json`，把 `G:/CodeWeave` 的记忆目录重定向到 `D:\DevCache\.dsh\profiles\desktop\project-memory\G--CodeWeave`；仓库内 0 文件新增，`check-layout` 实测 exit 0。重启后新会话记忆已落在项目外（`2026-11-28.md` @08:01）。若某次又在根看到 `.memsearch/`，是未重启 DSH 的旧插件进程写的残留，删掉即可。可复现经验见 `02-错误复盘` 的 memsearch 条目。
 
 - **「7 天后必卡死」指的是移动端 H5/H6，不是 MemSearch**（常见误解，先分清）：`/api/auth/me` 无会话时返回 200 `{"data":null}`，而 `移动端/项目/mobile-app/src/main/java/com/codeweave/mobile/UnifiedContent.kt:27` 的 `getJSONObject("data")` 会抛 `JSONException`（非 `ServiceError`），`MainActivity.kt:79-86` 据此判不出「会话过期」→ 用户看到英文报错、刷新永远失败、只能手动退出。会话 TTL 是 7 天，所以**到期后必然触发**。同批还有 H6：`MainActivity.kt:81` 把 403 的 `vault_private`/`owner_vault_mismatch` 当成过期，会顺手删掉该账户全部离线缓存。两处同批修才算闭合。

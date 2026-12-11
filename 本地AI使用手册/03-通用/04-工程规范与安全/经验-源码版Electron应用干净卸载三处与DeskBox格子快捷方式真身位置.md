@@ -22,7 +22,7 @@ tags: [卸载, 源码版, Electron, DeskBox, 桌面整理, 快捷方式, git bun
 
 # 最小修复（2026-11-26 实测顺序）
 
-1. 备份到 `G:\数据备份\superProductivity-backup-20261126\`：
+1. 备份到 `G:\数据库\superProductivity-backup-20261126\`：
    - `userdata\`：robocopy `%APPDATA%\superProductivity` /E，/XD 纯缓存（Cache、Code Cache、GPUCache、DawnGraphiteCache、DawnWebGPUCache、blob_storage）；任务数据在 IndexedDB/Local Storage/WebStorage，必须留。
    - `repo.bundle`：`git bundle create … --all`（166907794 字节）；删前先查 `git status --short` 与 `git log @{u}..HEAD`，本例与 origin 同步无未推送提交仍 bundle 兜底。
    - lnk 副本 + `README.txt`（origin/upstream URL、commit、运行方式、恢复步骤）。
@@ -40,7 +40,7 @@ tags: [卸载, 源码版, Electron, DeskBox, 桌面整理, 快捷方式, git bun
 
 # 剩余风险与恢复
 
-- 恢复：代码可从 origin 重 clone（chicatancau-create/super-productivity，master b19163c32，fork 提交已推送）；**本地备份目录 `G:\数据备份\superProductivity-backup-20261126`（含 userdata 与 repo.bundle）已于 2026-11-26 16:2x 应用户「把备份也清干净」要求整目录删除**，任务数据本机不可恢复；格子图标恢复＝重建指向启动入口的 lnk 放回 `E:\DESKBOX\<格子名>\`。本条目备份步骤是通用纪律，不代表本例备份仍存在。
+- 恢复：代码可从 origin 重 clone（chicatancau-create/super-productivity，master b19163c32，fork 提交已推送）；**本地备份目录 `G:\数据库\superProductivity-backup-20261126`（含 userdata 与 repo.bundle）已于 2026-11-26 16:2x 应用户「把备份也清干净」要求整目录删除**，任务数据本机不可恢复；格子图标恢复＝重建指向启动入口的 lnk 放回 `E:\DESKBOX\<格子名>\`。本条目备份步骤是通用纪律，不代表本例备份仍存在。
 - 若应用曾在运行，先结束进程再删目录，否则 rmdir 报占用。
 
 # 关联

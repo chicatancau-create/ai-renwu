@@ -1,6 +1,6 @@
 # 03_备份 · 备份清单
 
-> 本目录是各类**原件 / 配置 / 数据库 / 代码快照备份**，当前 **21 套**（2026-12-01 实测，含当日新增的 douyin-group-collector_2026-12-01）。
+> 本目录是各类**原件 / 配置 / 数据库 / 代码快照备份**，当前 **26** 套（2026-12-11 实测校准；新增 `注册表备份\` 进清单表）。
 > 备份内部内容**不改写、不搬运**。
 > 命名惯例：`<对象>-原件备份-<日期>`、`<对象>_<版本或日期>`；一次性废弃脚本归 `_已废弃脚本归档_<日期>`。
 > **去重原则（2026-11-30 起）**：同一对象的连续快照若确认是「严格子集」关系（后者包含前者全部文件），只留最新一套，更旧的压成一个 zip 留档，不再平铺成 N 个目录。
@@ -41,9 +41,17 @@
 | dsh-profile-desktop-20261122-2317 | 1 | 0.01MB | model-selection-settings.js.bak | 模型选择设置改前原件 |
 | dsh-headless-package-20261123 | 1 | <0.01MB | package.json.bak | headless 包描述改前原件 |
 | dsh-launch-chain-20261123 | 3 | <0.01MB | DSH-Repatch.lnk.bak、start_dsh_silent.vbs.bak、start_dsh.bat.bak | DSH 启动链改前原件 |
+| AI每日签到快捷方式_20261201 | 1 | <0.01MB | `E:\DeskBox\编程工具\AI每日签到.lnk` 改前原件（指向旧 `ai-daily-checkin\一键签到.bat`，图标 shell32.dll,258） | 快捷方式改指新平台 launcher.pyw 前的回滚点：拷回原位即还原 |
+| Folia设置_20261202 | 4 | <0.01MB | Folia 0.7.18 升级与调优前的 `config.json`、`Preferences`、`Local State`、`localstorage.json` | 升级 0.8.2 或调整设置前的回滚点 |
+| Folia低功耗交接修复前_20261202 | 1 | 63.1MB | 交接链 5 个源码/测试文件＋修复前候选 `app.asar` 的 ZIP | 切歌交接低功耗修复前的回滚点；ZIP SHA256 `c9b4cb536052f0dec8cf9d8554ccc6842d6ca325485af2588dadae66061744a5` |
+| Folia官方用户档案_20261202 | 4112 | 248.9MB | 官方 Folia 0.8.2 用户档案完整副本 | 候选版档案继承前的官方原件回滚点；树哈希 `7aa58d45a6757effaacc04e9590076716d6e187492464e9e8a58b5d6a98f9ce1` |
+| cs2_调优_20261206_201517 | 4 | 0.02MB | 电源计划_原值.txt、cs2_machine_convars.vcfg、cs2_user_convars_0_slot0.vcfg、cs2_video.txt | CS2 帧率与视频设置调优前的回滚点：拷回原路径即还原 convar 与视频配置，电源方案原值可供 powercfg 回退 |
+| 注册表备份 | 1 + README | <0.01MB | `HKCU_Run_backup_20261206.reg`（用户自启项完整备份） | 回滚电源/自启调优用（2026-12-06）；2026-12-11 补登记入表 |
 
 ## 备注
 
 - 手册现用实体在 `G:\AIrenwu\本地AI使用手册`（2026-11-16 从 E 盘迁入）；本目录的手册备份是**迁入前**的旧快照，仅作回滚参考，不是活体。
-- 体积大头只有三处：better-sidebar 快照 19.96MB、_backup 13.35MB、其余全部 < 0.5MB。备份区总量约 **34MB**。
+- 体积大头：`Folia官方用户档案_20261202` 248.9MB、`Folia低功耗交接修复前_20261202` 63.1MB、better-sidebar 快照 19.96MB、`_backup` 13.35MB；其余多数 < 0.5MB。因 `archived-cleanup-20261115\node_modules` 是 Junction，统计全目录体积会穿透活体依赖，**不再给单一总量**。
+- 2026-12-02 续作：新增 `Folia低功耗交接修复前_20261202`（63.1MB）与 `Folia官方用户档案_20261202`（248.9MB，4112 文件）；后者是候选版档案继承前的官方原件回滚点。
 - 2026-11-30 整理动作：抖音 4 套严格子集快照压成 1 个 zip 并删原目录（`03_备份` 由 25 项减到 21 项）；根目录 `_tmp\` 两个配置备份并入 `配置备份_20261126\`。
+- 2026-12-06 新增：`注册表备份\HKCU_Run_backup_20261206.reg`（用户自启项完整备份，回滚电源/自启调优用）、`WallpaperEngine_config_20261206.json`（壁纸画质调整前的原配置，复制回 `F:\SteamLibrary\steamapps\common\wallpaper_engine\config.json` 即还原）。
