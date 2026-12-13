@@ -77,7 +77,7 @@ G:\AIrenwu（AI 任务工作区）的版本化备份，**双平台私有仓库**
 | `D:\Skills\` | 技能库（62 技能）+ 全局记忆（`global-memory/`） | 经 skill-router 按需取用，不直接按名加载；全局记忆**只追加**不改写。详见上文四库分治表 ②③ |
 | `D:\DevCache\` | 各应用状态与历史快照（codex/dsh/qoder-cli 等的会话归档、全局状态、插件缓存） | **只读**，不改写、不删除；这些是过去状态的快照，改了等于篡改历史 |
 | `D:\AI-Tool-State\` | 自建工具运行态（`fullindex/` 全盘索引、`net-tools/` 网络工具、`DSH-Guard/` 防回归守护等） | 活体依赖，见上方「活体依赖与危险点」表 |
-| `H:\下载\安装包归档\` | >10MB 安装包/视频移出后的归档位置 | 按 workspace.md 第 7 节，先复制比 SHA256 再删源，并留 `已移出说明.md` |
+| `H:\_归档\安装包归档\` | >10MB 安装包/视频移出后的归档位置（2026-12-12 整机整理后统一到 `H:\_归档\`；旧文档的 `H:\下载\安装包归档` 按此理解） | 按 workspace.md 第 7 节，先复制比 SHA256 再删源，并留 `已移出说明.md` |
 
 **调用链（任何工程任务）**：动手前 → AGENTS.md 第〇节查手册 + 第〇节之二扫全局记忆索引 → skill-router 判定用哪个技能 → 干活 → 完工回写手册（已授权）。
 - 全局记忆刷新（单向导入 Qoder 新增，no-clobber）：`C:\Users\Admin\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe -X utf8 D:\Skills\global-memory\sync_from_qoder.py`。

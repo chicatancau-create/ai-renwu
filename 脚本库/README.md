@@ -64,7 +64,8 @@
 `audit_skills_quality.py`（D:\Skills 逐技能质量审计：frontmatter/触发词/死路径/搬迁前旧引用，只读）、
 `regen_docs.py`（重生成 D:\Skills\README.md + THIRD_PARTY.md 来源/许可登记，未知来源记 unknown 不臆造）、
 `inventory.py`（全量盘点：树状清单+统计+异常候选+Junction/重复检测；`[ROOT] [OUTDIR]` 参数化，2026-11-19 沉淀）、
-`structure_review.py`（结构审查：浅层树+任务归档四目录合规+手册全树；读 inventory.py 的 filelist.csv，`[OUTDIR]` 参数化，2026-11-19 沉淀）
+`structure_review.py`（结构审查：浅层树+任务归档四目录合规+手册全树；读 inventory.py 的 filelist.csv，`[OUTDIR]` 参数化，2026-11-19 沉淀）、
+`workspace-slim.ps1`（膨胀体检：只读列出 node_modules/构建产物/缓存/临时 profile/日志等可清理项、>200MB 任务夹、>10MB 大文件，输出 Markdown/CSV；`-Apply -Categories` 才按白名单类别删，2026-12-13 沉淀）
 
 ### 04_规则审计
 `audit-snapshot.ps1`、`audit-probe2.ps1` … `audit-probe8.ps1`（规则审计探针）、

@@ -17,7 +17,7 @@ function Out-Result([string]$level, [string]$msg) {
 function Read-Utf8([string]$path) { [IO.File]::ReadAllText($path, [Text.Encoding]::UTF8) }
 
 # ---------- 1. 根目录只允许白名单条目 ----------
-$allowedRoot = @('01_任务归档', '02_项目代码', '03_备份', '04_磁盘与系统', '05_取证扫描', '脚本库', '本地AI使用手册', '双碳教学',
+$allowedRoot = @('01_任务归档', '02_项目代码', '03_备份', '04_磁盘与系统', '05_取证扫描', '脚本库', '本地AI使用手册', '工程师教学方案',
     'README.md', 'AGENTS.md', '.gitignore', '.gitattributes', '.editorconfig', '.ignore', '.agents', '.git',
     '.memsearch', '.workbuddy', '.workbuddy-ai', '.agent-teams')
 $extra = @(Get-ChildItem -LiteralPath $root -Force | Where-Object { $allowedRoot -notcontains $_.Name })
@@ -26,12 +26,13 @@ else { foreach ($e in $extra) { Out-Result 'FAIL' ("根目录出现规范外条�
 
 # ---------- 2. 任务夹命名、分层、索引 ----------
 $archive = Join-Path $root '01_任务归档'
-$tasks = @(Get-ChildItem -LiteralPath $archive -Directory)
+# 任务夹 = 以日期开头的目录；_索引 等下划线开头目录是索引/元数据，不计入任务夹
+$tasks = @(Get-ChildItem -LiteralPath $archive -Directory | Where-Object { $_.Name -match '^\d{4}-\d{2}-\d{2}_' })
 $badName = @($tasks | Where-Object { $_.Name -notmatch '^\d{4}-\d{2}-\d{2}_[^\s_][^\s]*$' })
 if ($badName.Count -eq 0) { Out-Result 'PASS' ("{0} 个任务夹命名均为 YYYY-MM-DD_任务名" -f $tasks.Count) }
 else { foreach ($t in $badName) { Out-Result 'FAIL' ("任务夹命名不合规：{0}" -f $t.Name) } }
 
-$layers = @('01_报告', '02_证据日志', '03_工具脚本', '04_产物', '05_原件备份', 'README.md')
+$layers = @('01_报告', '02_证据日志', '03_工具脚本', '04_产物', '05_原件备份', 'README.md', '已移出说明.md')
 $legacy = 0
 foreach ($t in $tasks) {
     $odd = @(Get-ChildItem -LiteralPath $t.FullName -Force | Where-Object { $layers -notcontains $_.Name } | ForEach-Object { $_.Name })
@@ -42,12 +43,26 @@ foreach ($t in $tasks) {
 if ($legacy -gt 0) { Out-Result 'WARN' ("{0} 个历史任务夹含非标准子目录/散件（已在 01_任务归档\README.md「历史非标准子目录登记」，保持原样）" -f $legacy) }
 
 $idx = Read-Utf8 (Join-Path $archive 'README.md')
+# 2026-12-13 起任务索引按月拆分到 _索引\YYYY-MM.md，合并主 README 与各月索引一起判定
+$idxDir = Join-Path $archive '_索引'
+$idxAll = $idx
+if (Test-Path -LiteralPath $idxDir) {
+    foreach ($mf in Get-ChildItem -LiteralPath $idxDir -Filter '*.md' -File) { $idxAll += "`n" + (Read-Utf8 $mf.FullName) }
+}
 $looseTop = @(Get-ChildItem -LiteralPath $archive -File | Where-Object { $_.Name -ne 'README.md' })
 foreach ($l in $looseTop) { Out-Result 'WARN' ("01_任务归档 顶层有散文件：{0}（可能是其他会话的临时件，勿动，汇报即可）" -f $l.Name) }
-$missing = @($tasks | Where-Object { -not $idx.Contains($_.Name) })
-if ($missing.Count -eq 0) { Out-Result 'PASS' '01_任务归档\README.md 已索引全部任务夹' }
+$missing = @($tasks | Where-Object { -not $idxAll.Contains($_.Name) })
+if ($missing.Count -eq 0) { Out-Result 'PASS' '01_任务归档 索引（主 README + _索引\*.md）已覆盖全部任务夹' }
 else { foreach ($m in $missing) { Out-Result 'FAIL' ("任务夹未进索引：{0}" -f $m.Name) } }
-if ($idx -match '共 \*\*(\d+)\*\* 个任务夹') {
+# 体积提示（只提示不阻断）：单任务夹 >200MB 或 _索引 目录缺失时提醒
+$bigTasks = @()
+foreach ($t in $tasks) {
+    $sz = (Get-ChildItem -LiteralPath $t.FullName -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum
+    if ($sz -gt 200MB) { $bigTasks += ("{0}({1}MB)" -f $t.Name, [math]::Round($sz/1MB)) }
+}
+if ($bigTasks.Count -gt 0) { Out-Result 'WARN' ("单任务夹 >200MB，建议按 workspace.md 第7节把大素材移 H:\_归档\：{0}" -f ($bigTasks -join '; ')) }
+if (-not (Test-Path -LiteralPath $idxDir)) { Out-Result 'WARN' '缺少 01_任务归档\_索引\ 按月索引目录（2026-12-13 起应有）' }
+if ($idx -match '(?:共|现存) \*\*(\d+)\*\* 个任务夹') {
     if ([int]$Matches[1] -eq $tasks.Count) { Out-Result 'PASS' ("索引声明的任务夹数 {0} 与实测一致" -f $tasks.Count) }
     else { Out-Result 'WARN' ("索引声明 {0} 个任务夹，实测 {1} 个，请更新头部计数" -f $Matches[1], $tasks.Count) }
 }
