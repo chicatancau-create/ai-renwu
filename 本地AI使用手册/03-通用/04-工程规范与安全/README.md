@@ -4,6 +4,7 @@
 
 ## 记录
 
+- [[工作区整理提示词]]（90-模板，2026-12-13）— 用户说「整理」就按此模板全套整理：预检→只读体检（check/slim/index）→分类处置（可重建件免确认直接清、大件先问、不为瘦身打包）→分级动手→收尾自检；入口挂根 `AGENTS.md`「工作区整理入口」
 - [[规则-交付zip平铺打包与四步自检]]（verified，2026-12-12）— `Compress-Archive -Path "$dir\*"` 有把父目录卷进包的风险（解压套两层，赛题直接 0 分）；改用逐文件 `zipfile.write(full, relpath)` 保证顶层平铺。四步自检：①`namelist()` 顶层无目录前缀；②`testzip()` 返 None；③从 zip 内读 docx 确认 `author` 已清；④解压核 `Get-ChildItem -Recurse` 无嵌套
 - [[踩坑-PowerShell5.1读无BOM的UTF8脚本中文变乱码]]（verified，2026-10-10；2026-10-14 补双 BOM 形态）— Windows 上给 PowerShell 的 .ps1 固定 utf-8-sig + CRLF；加 BOM 只走 encoding 一条通道，正文里别手写 `﻿`
 - [[踩坑-cmd入口脚本判管理员与choice默认键取值]]（verified，2026-10-12）— 自我提权 + 不可逆命令的 .cmd 判据：fltmc 而非 net session、choice 默认档必须落在取消
