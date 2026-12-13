@@ -18,13 +18,15 @@ import re
 import sys
 
 sys.stdout.reconfigure(errors="replace")
+from pathlib import Path as _P
+_WS = _P(__file__).resolve().parents[2]
 LIB = r"D:\Skills"
 QODER = r"D:\QoderToolkit"
 
 STALE = [
     r"D:\_整理\03-项目源码",
-    r"G:\AIrenwu\_scan",
-    r"G:\AIrenwu\_backup",
+    str(_WS / '_scan'),
+    str(_WS / '_backup'),
     r"D:\Skills-disabled\local-ai-handbook-wbai",
     r"E:\XD\_tools",
 ]
@@ -220,6 +222,6 @@ for name, p, sm in collect(QODER):
     print("  %-38s name=%-32s files=%5d bytes=%9d desc=%d" %
           (name, fm.get("name", "?"), n, b, len(fm.get("description", ""))))
 
-out = r"G:\AIrenwu\_audit\skill_audit.json"
+out = str(_WS / '_audit' / 'skill_audit.json')
 json.dump(issues, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("\nwrote", out)

@@ -10,8 +10,9 @@ import sys
 import time
 
 sys.stdout.reconfigure(errors="replace")
+from pathlib import Path
 GIT = r"D:\Git\cmd\git.exe"
-SCRATCH = r"G:\AIrenwu\_audit\restore-test"
+SCRATCH = str(Path(__file__).resolve().parents[2] / '_audit' / 'restore-test')
 env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
 CASES = [
     ("ai-skills", r"D:\Skills",

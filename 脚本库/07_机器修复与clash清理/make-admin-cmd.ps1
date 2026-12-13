@@ -5,7 +5,7 @@
 # fix-admin-items.cmd produced by make-admin-cmd-v2.ps1 and reintroduce that logic.
 # Kept below for history only; the guard makes it inert.
 Write-Output 'RETIRED: make-admin-cmd.ps1 (v1) is disabled - it would regenerate the unsafe auto-delete .cmd.'
-Write-Output 'Use instead: powershell -NoProfile -ExecutionPolicy Bypass -File G:\AIrenwu\脚本库\07_机器修复与clash清理\make-admin-cmd-v2.ps1'
+Write-Output 'Use instead: powershell -NoProfile -ExecutionPolicy Bypass -File <workspace-root>\脚本库\07_机器修复与clash清理\make-admin-cmd-v2.ps1'
 exit 0
 
 $ErrorActionPreference = 'Stop'

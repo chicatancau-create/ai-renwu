@@ -4,7 +4,7 @@
 # 2026-11-13 v2: the first version matched COMMENT text and reported two false
 # failures (the retirement notes themselves quote "Remove-Item"). Code lines only
 # are counted now; comment-only mentions are reported separately for transparency.
-# ASCII-only. Run: powershell -NoProfile -ExecutionPolicy Bypass -File G:\AIrenwu\脚本库\07_机器修复与clash清理\verify-optimizations.ps1
+# ASCII-only. Run: powershell -NoProfile -ExecutionPolicy Bypass -File <workspace-root>\脚本库\07_机器修复与clash清理\verify-optimizations.ps1
 $ErrorActionPreference = 'Continue'
 $root = $PSScriptRoot
 $bad = 0

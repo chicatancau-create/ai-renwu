@@ -1,5 +1,5 @@
 ﻿# run-clash-cleanup.ps1 - launcher: UAC-elevate the worker, poll its log, print results.
-# ASCII-only. Run: powershell -NoProfile -ExecutionPolicy Bypass -File G:\AIrenwu\脚本库\07_机器修复与clash清理\run-clash-cleanup.ps1
+# ASCII-only. Run: powershell -NoProfile -ExecutionPolicy Bypass -File <workspace-root>\脚本库\07_机器修复与clash清理\run-clash-cleanup.ps1
 $log = Join-Path $PSScriptRoot 'clash-cleanup-result.log'
 if (Test-Path -LiteralPath $log) { Remove-Item -LiteralPath $log -Force }
 Write-Output 'Launching elevated worker - CLICK YES on the UAC prompt...'

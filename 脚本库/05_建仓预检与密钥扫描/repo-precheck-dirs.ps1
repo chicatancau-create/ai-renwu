@@ -1,7 +1,7 @@
-# repo-precheck-dirs.ps1 - ASCII only. Secret-pattern scan of candidate tool dirs.
+﻿# repo-precheck-dirs.ps1 - ASCII only. Secret-pattern scan of candidate tool dirs.
 # Prints file:line:pattern only, NEVER matched values.
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$root = 'G:\AIrenwu'
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $targets = @('dsh-preset-switcher', 'gemini-pack')
 $patterns = @(
     'gho_', 'github_pat_', 'glpat-', 'xoxb-', 'sk-[A-Za-z0-9]{8}',

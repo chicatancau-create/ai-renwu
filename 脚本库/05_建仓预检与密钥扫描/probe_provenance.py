@@ -52,7 +52,8 @@ for n in sorted(os.listdir(LIB)):
 
 print("\n=== 4. cc-switch skills table repo provenance ===")
 src = r"C:\Users\Admin\.cc-switch\cc-switch.db"
-dst = r"G:\AIrenwu\_audit\ccswitch_prov.db"
+import pathlib
+dst = str(pathlib.Path(__file__).resolve().parents[2] / '_audit' / 'ccswitch_prov.db')
 try:
     shutil.copy2(src, dst)
     con = sqlite3.connect(dst)

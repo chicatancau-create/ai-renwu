@@ -5,7 +5,7 @@
 # has a BLANK State column, so ANY State filter (cmdlet -State or client-side Where-Object) drops it.
 # Query by -LocalPort only (entries + OwningProcess), or better: real TCP connect. Handbook record:
 # cai-keng-sha-ruan-duan-wang...StateListen (2026-11-13 re-confirmed on FlClash 7890).
-# ASCII-only. Results -> G:\AIrenwu\clash-cleanup-result.log
+# ASCII-only. Results -> <workspace-root>\clash-cleanup-result.log
 $log = Join-Path $PSScriptRoot 'clash-cleanup-result.log'
 $dir = 'C:\ProgramData\clash-verge-service'
 function Log([string]$m) { Add-Content -LiteralPath $log -Value $m -Encoding UTF8 }

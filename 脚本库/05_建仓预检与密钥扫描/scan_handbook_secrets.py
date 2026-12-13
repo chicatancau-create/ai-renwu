@@ -1,6 +1,7 @@
 import os, re, json, sys
+from pathlib import Path
 
-ROOT = r"G:\AIrenwu\本地AI使用手册"
+ROOT = str(Path(__file__).resolve().parents[2] / '本地AI使用手册')
 
 PATTERNS = [
     ("AWS_AKID",        re.compile(r"AKIA[0-9A-Z]{16}")),

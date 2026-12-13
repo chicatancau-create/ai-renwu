@@ -14,7 +14,7 @@ Get-ChildItem $msvcRoot -Directory | ForEach-Object {
     if (Test-Path $cl) { Write-Output ('  cl.exe version=' + (Get-Item $cl).VersionInfo.FileVersion) }
   }
 }
-$log = 'G:\AIrenwu\02_项目代码\vslang-probe\logA.txt'
+$log = Join-Path (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path '02_项目代码\vslang-probe\logA.txt'
 if (Test-Path $log) {
   $bytes = [System.IO.File]::ReadAllBytes($log)
   $utf8 = [System.Text.Encoding]::UTF8.GetString($bytes)

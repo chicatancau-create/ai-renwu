@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 sys.stdout.reconfigure(errors="replace")
 LIB = r"D:\Skills"
@@ -336,7 +337,7 @@ for rel, text in (("THIRD_PARTY.md", tp_text), ("README.md", rd_text)):
                                      len(old.encode()), len(text.encode())))
     if APPLY:
         if os.path.isfile(p):
-            bk = r"G:\AIrenwu\_audit\optimize-backup-20261115-023537"
+            bk = str(Path(__file__).resolve().parents[2] / '_audit' / 'optimize-backup-20261115-023537')
             os.makedirs(bk, exist_ok=True)
             import shutil
             shutil.copy2(p, os.path.join(bk, rel))

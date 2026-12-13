@@ -4,13 +4,15 @@
 体积护栏: <=80KB, 超限按 trim 级别砍 6/8 节样本, 保 1/2/3/4/5/7。
 """
 import os, sys, re, json, datetime, subprocess, collections
+from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _lib_scan as S
 
 ROOT = S.ROOT
-OUT = r"G:\AIrenwu\02_项目代码\gemini-pack\02-资料库-快照.md"
+WS = Path(__file__).resolve().parents[2]  # 工作区根
+OUT = str(WS / '02_项目代码' / 'gemini-pack' / '02-资料库-快照.md')
 LIMIT = 80_000  # 任务「≤80KB」按更严格的 80,000 字节口径执行
 SEP = os.sep
 

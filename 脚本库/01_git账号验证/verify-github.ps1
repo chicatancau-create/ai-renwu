@@ -9,7 +9,7 @@
 #      "accepts 1 arg(s), received 2". Use plain paths such as --jq .login.
 #   3) probes pass -X GET explicitly. gh api switches to POST when -f/-F is present,
 #      which once produced a 404 that looked like "the repo was deleted".
-# ASCII-only. Run: powershell -NoProfile -ExecutionPolicy Bypass -File G:\AIrenwu\脚本库\01_git账号验证\verify-github.ps1
+# ASCII-only. Run: powershell -NoProfile -ExecutionPolicy Bypass -File <workspace-root>\脚本库\01_git账号验证\verify-github.ps1
 $ErrorActionPreference = 'Continue'
 try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch {}
 function Section([string]$t) { Write-Output ''; Write-Output ('===== ' + $t + ' =====') }

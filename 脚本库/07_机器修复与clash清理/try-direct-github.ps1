@@ -3,9 +3,9 @@
 # using a PER-COMMAND proxy override. The global git config is NOT modified, and no
 # URL is substituted: origin stays https://github.com/chicatancau-create/ai-renwu.git.
 # Safety: ls-remote is a pure fetch (never triggers credential reject); no --dry-run.
-# ASCII-only. Run: powershell -NoProfile -ExecutionPolicy Bypass -File G:\AIrenwu\脚本库\07_机器修复与clash清理\try-direct-github.ps1
+# ASCII-only. Run: powershell -NoProfile -ExecutionPolicy Bypass -File <workspace-root>\脚本库\07_机器修复与clash清理\try-direct-github.ps1
 $ErrorActionPreference = 'Continue'
-Set-Location 'G:\AIrenwu'
+Set-Location (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 Remove-Item Env:\HTTPS_PROXY -ErrorAction SilentlyContinue
 Remove-Item Env:\HTTP_PROXY -ErrorAction SilentlyContinue
 $env:GIT_TERMINAL_PROMPT = '0'

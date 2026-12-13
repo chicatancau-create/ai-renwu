@@ -1,7 +1,7 @@
-# repo-precheck.ps1 - ASCII only. Inventory non-task dirs + secret-pattern scan of root files.
+﻿# repo-precheck.ps1 - ASCII only. Inventory non-task dirs + secret-pattern scan of root files.
 # Prints file:line:pattern only, NEVER matched values (handbook rule: no secret echo).
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$root = 'G:\AIrenwu'
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 
 Write-Output '=== SECTION 1: non-task dirs inventory ==='
 $skip = @('.memsearch', '.workbuddy', '.workbuddy-ai', '.agent-teams')

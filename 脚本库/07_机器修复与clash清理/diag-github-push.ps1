@@ -3,9 +3,9 @@
 # credential reject; NEVER use push --dry-run for probing (it can delete credentials).
 # URLs come from the repo's real git remote config; 127.0.0.1:7890 is the LOCAL
 # EGRESS only (gh still talks to api.github.com) - no address substitution.
-# ASCII-only. Run: powershell -NoProfile -ExecutionPolicy Bypass -File G:\AIrenwu\脚本库\07_机器修复与clash清理\diag-github-push.ps1
+# ASCII-only. Run: powershell -NoProfile -ExecutionPolicy Bypass -File <workspace-root>\脚本库\07_机器修复与clash清理\diag-github-push.ps1
 $ErrorActionPreference = 'Continue'
-Set-Location 'G:\AIrenwu'
+Set-Location (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 
 Write-Output '=== 1. proxy port 7890 real TCP handshake (gold standard) ==='
 $t = Test-NetConnection -ComputerName 127.0.0.1 -Port 7890 -WarningAction SilentlyContinue

@@ -2,7 +2,7 @@
 # Changes vs v1: clash residual dir was DELETED 2026-11-13 after full enumeration + reference checks.
 # Section 2 now ONLY reports existence. The old "recursive count==0 then delete" logic is retired:
 # -ErrorAction SilentlyContinue swallows ACL denials -> false 0 -> the exact handbook pitfall.
-# ASCII-only. Run: powershell -NoProfile -ExecutionPolicy Bypass -File G:\AIrenwu\脚本库\07_机器修复与clash清理\make-admin-cmd-v2.ps1
+# ASCII-only. Run: powershell -NoProfile -ExecutionPolicy Bypass -File <workspace-root>\脚本库\07_机器修复与clash清理\make-admin-cmd-v2.ps1
 $lines = @(
   '@echo off',
   'setlocal',

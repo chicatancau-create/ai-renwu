@@ -1,8 +1,8 @@
-$ErrorActionPreference = 'Continue'
+﻿$ErrorActionPreference = 'Continue'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 '=== 1. desktop core scripts dir content ==='
-$dirs = Get-ChildItem 'G:\AIrenwu' -Directory -Filter '2026-10-10_*'
+$dirs = Get-ChildItem (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path -Directory -Filter '2026-10-10_*'
 foreach ($d in $dirs) {
   'DIR ' + $d.FullName
   Get-ChildItem -LiteralPath $d.FullName -Recurse -File -ErrorAction SilentlyContinue |

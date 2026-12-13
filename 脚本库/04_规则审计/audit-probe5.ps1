@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Continue'
+﻿$ErrorActionPreference = 'Continue'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 function TP($p) {
@@ -32,7 +32,7 @@ if ($left) { $left | ForEach-Object { 'FOUND ' + $_.FullName } } else { 'NONE (a
 TP 'C:\Users\Admin\.dsh\.credentials.yaml'
 
 '=== 4. project dir rename (drift #12), dynamic enumeration, no CJK literals ==='
-Get-ChildItem 'G:\AIrenwu' -Directory -Filter '2026-10-10_*' | ForEach-Object {
+Get-ChildItem (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path -Directory -Filter '2026-10-10_*' | ForEach-Object {
   $root = $_.FullName
   'DIR ' + $root
   Get-ChildItem -Path (Join-Path $root '*') -Recurse -Depth 3 -Include 'watch.py','session_end.py','measure.py','register.ps1' -File -ErrorAction SilentlyContinue | ForEach-Object { '  FILE ' + $_.FullName }

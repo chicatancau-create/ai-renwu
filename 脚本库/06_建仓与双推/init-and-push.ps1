@@ -1,7 +1,7 @@
-﻿# init-and-push.ps1 - ASCII only. Init repo at G:\AIrenwu, commit whitelisted scripts, dual-push.
+﻿# init-and-push.ps1 - ASCII only. Init repo at workspace root, commit whitelisted scripts, dual-push.
 $ErrorActionPreference = 'Continue'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$repo = 'G:\AIrenwu'
+$repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 Set-Location $repo
 $env:GIT_TERMINAL_PROMPT = '0'
 

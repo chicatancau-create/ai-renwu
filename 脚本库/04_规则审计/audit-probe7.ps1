@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Continue'
+﻿$ErrorActionPreference = 'Continue'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 Write-Output '=== 1. WorkBuddy Run key ==='
@@ -57,7 +57,7 @@ if ($fnr) { Write-Output ('Find-NetRoute localIP=' + $fnr[0].IPAddress + ' ifInd
 
 Write-Output '=== 7. ppt-master project / server ==='
 Write-Output ('server.py exists: ' + (Test-Path 'D:\QoderToolkit\ppt-master\scripts\svg_editor\server.py'))
-Get-ChildItem 'G:\AIrenwu' -Directory | Where-Object { $_.Name -like '2026-11-04*' } | ForEach-Object { Write-Output ('project dir: ' + $_.FullName) }
+Get-ChildItem (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path -Directory | Where-Object { $_.Name -like '2026-11-04*' } | ForEach-Object { Write-Output ('project dir: ' + $_.FullName) }
 
 Write-Output '=== 8. H drive jars ==='
 Get-ChildItem 'H:\' -Directory -ErrorAction SilentlyContinue | ForEach-Object {

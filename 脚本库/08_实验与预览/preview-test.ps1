@@ -1,6 +1,6 @@
 ﻿$ErrorActionPreference = 'Continue'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$proj = Get-ChildItem 'G:\AIrenwu' -Directory | Where-Object { $_.Name -like '2026-11-04_*' } | Select-Object -First 1
+$proj = Get-ChildItem (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path -Directory | Where-Object { $_.Name -like '2026-11-04_*' } | Select-Object -First 1
 if (-not $proj) { Write-Output 'ABORT: project dir not found'; exit 1 }
 Write-Output ('project: ' + $proj.FullName)
 $server = 'D:\QoderToolkit\ppt-master\scripts\svg_editor\server.py'
