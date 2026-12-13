@@ -100,22 +100,22 @@ window.__ModuleLoader__.load({
     }
 
     /**
-     * 浮层底色。
+     * 浮层底色（需要传入 dark 状态，避免重复检测）。
      * 这里刻意不读主题令牌：菜单可能被 portal 到 document.body，
      * 令牌在那个作用域上会解析成偏浅的兜底色（实测 #5F666E），
      * 与界面的深色表面完全不搭。直接用出厂浮层实测色，最确定。
      */
-    function overlayColor() {
-      return prefersDark() ? '#2C2E34' : '#FFFFFF'
+    function overlayColor(dark) {
+      return dark ? '#2C2E34' : '#FFFFFF'
     }
 
     /** 浮层描边色：与出厂浮层同一档，不依赖令牌作用域。 */
-    function overlayBorder() {
-      return prefersDark() ? 'rgba(255, 255, 255, .10)' : 'rgba(0, 0, 0, .08)'
+    function overlayBorder(dark) {
+      return dark ? 'rgba(255, 255, 255, .10)' : 'rgba(0, 0, 0, .08)'
     }
 
     /** 菜单容器：出厂浮层配色 + 贴住按钮的 fixed 定位，绝不被裁剪。 */
-    function menuStyle(anchor) {
+    function menuStyle(anchor, dark) {
       const style = {
         position: 'fixed',
         zIndex: 2147483000,
@@ -124,9 +124,9 @@ window.__ModuleLoader__.load({
         maxHeight: 420,
         overflowY: 'auto',
         padding: 6,
-        border: '1px solid ' + overlayBorder(),
+        border: '1px solid ' + overlayBorder(dark),
         borderRadius: 12,
-        background: overlayColor(),
+        background: overlayColor(dark),
         boxShadow: '0 12px 32px rgba(0, 0, 0, .32)',
       }
       if (anchor !== undefined) {
@@ -144,8 +144,7 @@ window.__ModuleLoader__.load({
     }
 
     /** 菜单项样式。 */
-    function itemStyle(active) {
-      const dark = prefersDark()
+    function itemStyle(active, dark) {
       return {
         display: 'flex',
         flexDirection: 'column',
@@ -163,19 +162,23 @@ window.__ModuleLoader__.load({
       }
     }
 
-    /** 菜单项里的描述行：比名称更淡一档。 */
-    const itemDescStyle = {
-      color: prefersDark() ? 'rgba(237, 237, 237, .62)' : 'rgba(26, 26, 26, .6)',
-      fontSize: 12,
-      lineHeight: '16px',
-      whiteSpace: 'normal',
+    /** 菜单项里的描述行：比名称更淡一档（需要传入 dark 状态）。 */
+    function itemDescStyle(dark) {
+      return {
+        color: dark ? 'rgba(237, 237, 237, .62)' : 'rgba(26, 26, 26, .6)',
+        fontSize: 12,
+        lineHeight: '16px',
+        whiteSpace: 'normal',
+      }
     }
 
-    /** 菜单项里的名称行。 */
-    const itemNameStyle = {
-      color: prefersDark() ? '#EDEDED' : '#1A1A1A',
-      fontSize: 13,
-      lineHeight: '20px',
+    /** 菜单项里的名称行（需要传入 dark 状态）。 */
+    function itemNameStyle(dark) {
+      return {
+        color: dark ? '#EDEDED' : '#1A1A1A',
+        fontSize: 13,
+        lineHeight: '20px',
+      }
     }
 
     function apply(ctx) {
@@ -205,6 +208,7 @@ window.__ModuleLoader__.load({
         const [anchor, setAnchor] = React.useState(undefined)
         const [busy, setBusy] = React.useState(false)
         const [refusal, setRefusal] = React.useState(null)
+        const [darkMode, setDarkMode] = React.useState(prefersDark())
         /**
          * 同步的「正在切换」锁。
          *
@@ -213,6 +217,33 @@ window.__ModuleLoader__.load({
          * 第二次还可能把预设切回去。ref 在赋值瞬间就生效，能真正挡住重入。
          */
         const busyRef = React.useRef(false)
+
+        // 初始化时检测深色模式，并监听系统主题变化。
+        React.useEffect(() => {
+          setDarkMode(prefersDark())
+
+          if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+            return
+          }
+
+          try {
+            const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
+            const handleChange = (e) => {
+              setDarkMode(e.matches)
+            }
+
+            // 现代浏览器用 addEventListener，旧版本用 addListener。
+            if (mediaQuery.addEventListener !== undefined) {
+              mediaQuery.addEventListener('change', handleChange)
+              return () => mediaQuery.removeEventListener('change', handleChange)
+            } else if (mediaQuery.addListener !== undefined) {
+              mediaQuery.addListener(handleChange)
+              return () => mediaQuery.removeListener(handleChange)
+            }
+          } catch {
+            // 兜底：如果监听失败就跳过
+          }
+        }, [])
 
         React.useEffect(() => {
           let alive = true
@@ -395,7 +426,7 @@ window.__ModuleLoader__.load({
 
         const menuBody = h(
           'div',
-          { style: menuStyle(anchor), role: 'menu', 'data-preset-switcher-menu': '' },
+          { style: menuStyle(anchor, darkMode), role: 'menu', 'data-preset-switcher-menu': '' },
           options.map((entry) => {
             const active = entry.id === current
             const text = displayText(entry)
@@ -409,11 +440,11 @@ window.__ModuleLoader__.load({
                 disabled: busy,
                 // 供 document 捕获阶段的原生监听器识别，不依赖 React 合成事件。
                 'data-preset-id': entry.id,
-                style: itemStyle(active),
+                style: itemStyle(active, darkMode),
                 onClick: () => pick(entry.id),
               },
-              h('span', { key: 'n', style: itemNameStyle }, text.name),
-              h('span', { key: 'd', style: itemDescStyle }, text.description ?? '暂无描述。'),
+              h('span', { key: 'n', style: itemNameStyle(darkMode) }, text.name),
+              h('span', { key: 'd', style: itemDescStyle(darkMode) }, text.description ?? '暂无描述。'),
             )
           }),
         )
@@ -445,19 +476,19 @@ window.__ModuleLoader__.load({
                     maxWidth: 520,
                     padding: '10px 14px',
                     borderRadius: 10,
-                    border: '1px solid ' + overlayBorder(),
+                    border: '1px solid ' + overlayBorder(darkMode),
                     background: refusalIsError
-                      ? prefersDark()
+                      ? darkMode
                         ? '#3A2224'
                         : '#FFF1F0'
-                      : prefersDark()
+                      : darkMode
                         ? '#2C2E34'
                         : '#FFFFFF',
                     color: refusalIsError
-                      ? prefersDark()
+                      ? darkMode
                         ? '#FFB4B4'
                         : '#A8071A'
-                      : prefersDark()
+                      : darkMode
                         ? '#E6E6E6'
                         : '#1F2329',
                     fontSize: 13,
