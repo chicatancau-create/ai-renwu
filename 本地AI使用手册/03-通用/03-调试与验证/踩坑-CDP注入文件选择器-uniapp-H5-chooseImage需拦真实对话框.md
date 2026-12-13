@@ -41,5 +41,5 @@ tags: [CDP, setFileInputFiles, chooseImage, 文件选择器, 取证, HMR]
 
 ## 关联
 
-- 档案：G:\AIrenwu\01_任务归档\2026-11-15_课程作业档案\01_报告\跨平台应用开发-档案.md（项14）
+- 档案：【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-15_课程作业档案\01_报告\跨平台应用开发-档案.md（项14（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回））
 - 证据：C:\Users\Admin\iconpark-render\verify13-full.json / verify13-guest.json

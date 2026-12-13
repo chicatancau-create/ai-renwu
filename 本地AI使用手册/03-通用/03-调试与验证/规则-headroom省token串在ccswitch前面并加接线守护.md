@@ -4,12 +4,16 @@ date: 2026-11-15
 domain: common
 category: 03-通用/03-调试与验证
 status: verified
+superseded_by: 规则-headroom串在cc-haha与magpie前面并去ccswitch守护
 severity: high
 stack: [headroom-ai, cc-switch, Claude Code, Codex, Windows]
 tags: [省token, 代理链路, BASE_URL, 守护, 计划任务]
 ---
 
 # 规则：headroom 串在 cc-switch 前面，且必须有守护把被改回的 BASE_URL 纠正回来
+
+> ⚠️ 本条已于 2026-12-13 过时：客户端改用 cc-haha + magpie，cc-switch 与 15721 已弃用，
+> 守护里的 cc-switch 逻辑已删。现行规则见 [[规则-headroom串在cc-haha与magpie前面并去ccswitch守护]]。以下为历史记录，勿照做。
 
 ## 一句话结论
 

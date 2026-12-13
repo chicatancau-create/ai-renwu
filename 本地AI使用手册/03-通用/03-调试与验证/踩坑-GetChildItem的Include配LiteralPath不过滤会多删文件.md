@@ -113,4 +113,4 @@ $targets = @(Get-ChildItem -LiteralPath $p -Recurse -Force -File -ErrorAction Si
   [[踩坑-Bash内联传参吞PowerShell变量与反斜杠]]（同属"命令看起来对、实际被静默改写"家族）
 - 相关分类：[[03-通用/03-调试与验证/README|调试与验证]]、[[03-通用/04-工程规范与安全/README|工程规范与安全]]
 - 相关代码、命令或文档：`G:\AIrenwu\脚本库\10_清理与空间回收\system_cleanup_worker.ps1`、
-  `G:\AIrenwu\01_任务归档\2026-11-15_清理归档\01_报告\清理与归档报告.md`（12.3 节）
+  `【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-15_清理归档\01_报告\清理与归档报告.md`（12.3（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回） 节）

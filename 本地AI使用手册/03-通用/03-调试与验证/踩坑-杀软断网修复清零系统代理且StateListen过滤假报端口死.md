@@ -78,7 +78,7 @@ tags: [系统代理, ProxyEnable, 端口监听, 断网修复, WLAN, 唤醒, NDIS
 
 1. `HKCU\...\Internet Settings\ProxyEnable = 1`，并广播 `WM_SETTINGCHANGE`（否则已开着的程序不会重读）。
 2. 交付**无需管理员权限**的一键自检修复件（纯新增，未动任何配置）：
-   - `G:\AIrenwu\01_任务归档\2026-11-03_后台进程盘点\03_工具脚本\网络一键修复.ps1` + 同名 `.bat`（GBK+CRLF）
+   - `【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-03_后台进程盘点\03_工具脚本\网络一键修复.ps1`（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回） + 同名 `.bat`（GBK+CRLF）
    - 桌面快捷方式 `网络一键修复.lnk`
    逻辑：查 `ProxyEnable` → 查 7897（**不带 `-State`**）→ 端口死才拉起服务与 GUI 并轮询 → 只在需要时改注册表并广播 → `curl` 双路（走代理 github / 直连 baidu）自证。
    实测（健康态）：全路径 4 秒，幂等，输出"网络已恢复"。
@@ -117,7 +117,7 @@ tags: [系统代理, ProxyEnable, 端口监听, 断网修复, WLAN, 唤醒, NDIS
 - 待你决定的两项预防（都改网卡配置，我没动）：
   MT7922 高级属性 `LowPowerEnable=Auto`、`RoamIndicateTh=5.中高` 可改成节能关闭 / 漫游门槛最低，
   代价是**笔记本耗电增加**；小米手机 USB 共享上网（`VID_2717&PID_FF88`）的 RNDIS 适配器今日本已重置 10 次。
-- 脚本与日志：`G:\AIrenwu\01_任务归档\2026-11-03_后台进程盘点\03_工具脚本\{网络一键修复.ps1,.bat,net_stability_readonly.ps1,net_stability_readonly2.ps1,restore_system_proxy.ps1}`、
+- 脚本与日志：`【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-03_后台进程盘点\03_工具脚本\{网络一键修复.ps1,.bat,net_stability_readonly.ps1,net_stability_readonly2.ps1,restore_system_proxy.ps1}`、（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回）
   `02_证据日志\{恢复系统代理开关.txt,网络稳定性体检-只读.txt,网络稳定性体检2-只读.txt,网络一键修复.txt}`。
 - `03_工具脚本\verge_recover.ps1` 本轮**未执行**（服务模式判据通过，不需要）。
 

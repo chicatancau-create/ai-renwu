@@ -10,3 +10,10 @@
 - [[踩坑-npm-install不跑electron-postinstall且改主进程须重启-Electron]]（verified，2026-11-15）— `npm install` 退出码 0 也可能**根本没下 electron 二进制**（唯一判据是 `dist/electron.exe` + `path.txt` 在不在）；补法 `ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ node node_modules/electron/install.js`，并且要把它写成启动脚本里的 `if not exist` 自愈判断，**不要**只写进文档——写进文档的那次一定被跳过。主进程/preload 改动 Vite HMR 接不住，验收前先确认进程是新起的。
 
 - [[踩坑-Node17以上跑vue-cli4报ERR_OSSL_EVP_UNSUPPORTED-用fnm双版本并在项目内固化16]]（verified，2026-11-27）— `ERR_OSSL_EVP_UNSUPPORTED` 是 Node 17+ 的 OpenSSL 3 不再默认加载 MD4、而 webpack 4 / vue-cli 4 仍调 md4，不是项目代码问题；判据一行 `node -e "require('crypto').createHash('md4')"`。修法＝fnm 双版本共存 + 项目内 `.node-version` + `.vscode/settings.json` 的 `terminal.integrated.env.windows` 前置 16 的 PATH；**单纯写 `.node-version` 不够**，因为 VSCode 集成终端是以项目目录为 cwd 直接启动、不执行 `cd`，fnm 的 use-on-cd 不触发，必须让 profile 额外调 `Set-FnmOnLoad`。机器级默认版本仍留 26（本机 DSH 插件要求 engines≥20 且带原生模块）。
+
+- [[踩坑-PATH设Node16无效须绝对值直跑vue-cli-service且老项目加legacy-peer-deps]]（verified，2026-12-12）— 前一条讲「为什么」，本条讲「怎么稳」：**`export PATH=<node16>:$PATH` 常无效**，`npm run build:prod` 仍走默认 Node26（看报错里的 `Node.js vXX` 行确认），改用 Node16 的 `node.exe` 绝对路径直跑 `node_modules/@vue/cli-service/bin/vue-cli-service.js build` 即稳；老 vue-cli4 项目 `npm install` 报 ERESOLVE 时加 `--legacy-peer-deps`，`@vue/` 目录为空是「被高版本 node 装成残缺」的典型，须删 node_modules 重装。
+
+- [[经验-Vite必须设strictPort防止端口被占时自动跳端口]]（verified，2026-12-12）— 多前端并行时 `strictPort: true`，被占直接失败，不再出现「8081 打开却是大屏」这类错位
+
+- [[踩坑-vite构建报esbuild临时文件Access-is-denied-改terser加双esnext|vite build 报 esbuild 临时文件 Access is denied：改 terser + 双 target esnext]]（verified，2026-12-12）— Windows 本机 esbuild transform 服务在 Temp 写删临时文件被拒致构建中断；`build.minify:'terser'` + `build.target:'esnext'` + `esbuild.target:'esnext'` 三处同设 + `npm i -D terser`，只改 minify 不够。
+

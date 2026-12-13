@@ -4,11 +4,13 @@
 # 由主入口 workspace.ps1 archive 调用，也可单独运行。
 #   -Month 2026-10            列出该月将被打包的任务夹与体积（dry-run）
 #   -Month 2026-10 -Apply     真正打包→解压校验→移除原夹
+#   -EndDay 15                        只收 1~15 号（上旬）；不传则用 config.archive.monthEndDay，再无则全月
 #   -Exclude '2026-10-10_桌面核心脚本'  额外排除
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)][string]$Month,
     [switch]$Apply,
+    [int]$EndDay = 0,
     [string[]]$Exclude = @()
 )
 $ErrorActionPreference = 'Stop'
@@ -18,8 +20,15 @@ Import-Module (Join-Path $PSScriptRoot '..\lib\Workspace.psm1') -Force
 
 if ($Month -notmatch '^\d{4}-\d{2}$') { throw "-Month 需为 YYYY-MM，收到：$Month" }
 
-$all = @(Get-TaskFolders | Where-Object { $_.Name -like "$Month-*" } | Sort-Object Name)
-if ($all.Count -eq 0) { Write-Output ("没有 {0} 的任务夹。" -f $Month); exit 0 }
+# 日号范围：显式 -EndDay 优先；否则看配置 archive.monthEndDay（如 2026-11=15）；再无则全月
+$cfg = Get-WorkspaceConfig
+if ($EndDay -le 0 -and $cfg.archive -and $cfg.archive.monthEndDay -and $cfg.archive.monthEndDay.$Month) {
+    $EndDay = [int]$cfg.archive.monthEndDay.$Month
+}
+$all = @(Get-TaskFolders | Where-Object {
+        $_.Name -like "$Month-*" -and ($EndDay -le 0 -or [int]$_.Name.Substring(8, 2) -le $EndDay)
+    } | Sort-Object Name)
+if ($all.Count -eq 0) { Write-Output ("没有 {0}（1~{1} 号）的任务夹。" -f $Month, $(if ($EndDay -gt 0) { $EndDay } else { '月底' })); exit 0 }
 
 $packList = @()
 $skipped = @()

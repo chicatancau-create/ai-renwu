@@ -123,4 +123,4 @@ open("out.txt", "wb").write(blob)
 
 - 相关记录：[[踩坑-执行环境Start-Process子进程在工具会话结束时被连带回收]]
 - 相关分类：[[03-通用/03-调试与验证/README|调试与验证]]
-- 相关代码、命令或文档：`G:\AIrenwu\01_任务归档\2026-11-01_DeepSeek客户端接入WorkBuddy密钥\asar_read.py`（本次使用的完整版读取器，支持列出与提取）
+- 相关代码、命令或文档：`【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-01_DeepSeek客户端接入WorkBuddy密钥\asar_read.py`（本次使用的完整版读取器，支持列出与提取（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回））

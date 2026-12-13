@@ -133,4 +133,4 @@ Python 侧同理，`subprocess.Popen` 同样会被回收；需要真正驻留时
 
 - 相关记录：[[踩坑-Win11托盘图标在独立溢出窗口且取证须先设DPI-aware]]（托盘取证方法，本次沿用：Win+B → Enter 展开溢出面板后截图）
 - 相关分类：[[03-通用/03-调试与验证/README|调试与验证]]
-- 相关代码、命令或文档：`G:\AIrenwu\01_任务归档\2026-11-01_任务栏透明软件隐藏\`（说明.md、工具\restore-tray.bat、diag\ab-test.txt、证据\shot-overflow-live-crop.png）
+- 相关代码、命令或文档：`【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-01_任务栏透明软件隐藏\`（说明.md、工具\restore-tray.bat、diag\ab-test.txt、证据\shot-overflow-live-crop.png（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回））
