@@ -4,6 +4,7 @@
 
 ## 记录
 
+- [[踩坑-CheatEngine中文安装路径致xmlSimple模块找不到]]（verified，2026-12-13）— CE 装在含中文目录下启动报 `module 'xmlSimple' not found`、路径里中文变 `???`：Lua 按安装目录拼 `package.path` 解析不了非 ASCII；装到纯英文路径（`D:\Tools\CheatEngine77`）即正常。判据＝报错路径含 `???` 先怀疑路径编码不是缺文件
 - [[踩坑-git白名单ignore放行顺序与重置暂存漏加回]]（verified，2026-12-13）— `!` 放行规则被后面的通配忽略覆盖（git 取最后一条匹配）+ `git rm --cached -r` 重置暂存后用窄 pathspec 重加漏文件，两者叠加会把 `_索引/*.md` 删出库。修法＝放行规则移到最后 + `git add -f` 补回 + `git diff --numstat HEAD` 确认只增不减；改 ignore 后用 `check-ignore -v` 逐个验证
 - [[踩坑-PowerShell脚本两坑-变量大小写重名与命名参数转发]]（verified，2026-12-13）— ①PowerShell 变量大小写不敏感：`[switch]$Missing` 与局部 `$missing` 同一变量，赋数组报 `Cannot convert Object[] to SwitchParameter`；②转发命名参数用数组 splat 会被当位置参数（子脚本 `-Month` 收到字面量 `-Month`），必须解析成 hashtable 再 `@splat`
 - [[踩坑-Compress-Archive默认不收Hidden文件致解压校验差数]]（verified，2026-12-13）— `Compress-Archive` 默认不打包 Hidden 文件，源里有隐藏件时「解压回校验文件数」必差数（实测 841 vs 839，缺 2 个隐藏备份）。打包安全流程＝压缩→解压回校验文件数+顶层目录数→一致才删源；校验失败先比对缺哪几个
