@@ -103,5 +103,23 @@ YYYY-MM-DD_任务名/
 1. 产出都在第 1 节规定的位置，任务夹分层符合第 3 节。
 2. 所在目录 README 索引已追加。
 3. 可复用结论已回写手册（并补分类 README 与 `03-通用/通用索引.md`）。
-4. 运行自检：`pwsh -NoProfile -File 脚本库\04_规则审计\check-workspace.ps1`，无 FAIL。
+4. 运行自检：`pwsh -NoProfile -File 脚本库\00_工作区治理\workspace.ps1 check`，无 FAIL（旧的 `04_规则审计\check-workspace.ps1` 是它的薄封装，等价）。
 5. 按第 8 节只提交自己的文件，汇报里写明改了什么、放在哪里。
+
+## 11. 治理框架（2026-12-13 建立，改治理逻辑先看这里）
+
+工作区治理收成「主程序 + 组件」，避免每次整理都大改：
+
+```
+脚本库/00_工作区治理/
+├─ workspace.ps1              主入口：check / slim / index / archive / help
+├─ lib/Workspace.psm1         共享库：路径/配置/体积/活体/索引/参数解析
+├─ config/workspace.config.json  单一配置：活体清单、阈值、H盘归档根、可清理类别
+└─ components/                可插拔组件：check / slim / index / archive
+```
+
+- **改规则** → 只改 `config/workspace.config.json`（活体保护清单、体积阈值、H 盘路径）。
+- **改某能力** → 只改对应 `components/*.ps1`，不动主程序。
+- **加新能力** → 新增一个 `components/<name>.ps1`，在 `workspace.ps1` 的 `$components` 表登记一行。
+- **旧入口** `04_规则审计\check-workspace.ps1`、`03_工作区扫描\workspace-slim.ps1` 是薄封装，指向框架组件，保留只为不打断既有引用。
+- 组件默认**只读**；删除类操作必须显式 `-Apply` 且活体保护路径自动跳过。

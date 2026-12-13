@@ -8,6 +8,7 @@
 
 | 编号 | 目录 | 放什么 |
 |---|---|---|
+| 00 | `00_工作区治理/` | **治理框架总入口**：主程序 `workspace.ps1`（check/slim/index/archive 子命令）+ 共享库 `lib/Workspace.psm1` + 单一配置 `config/workspace.config.json` + 可插拔组件 `components/*.ps1`。加新能力=加一个组件并登记，不动主程序 |
 | 01 | `01_git账号验证/` | Git 账号检查、凭据活验、邮箱修复、提交归属验证 |
 | 02 | `02_提交推送/` | 三仓库提交/推送、分块推送、提交信息模板 |
 | 03 | `03_工作区扫描/` | 工作区盘点、结构审查、技能质量审计、文档重生成 |
@@ -30,11 +31,31 @@
 
 ## 现状
 
-11 个分类目录 + 107 个脚本文件（2026-12-06 实测，新增 `11_电源与游戏模式/`：`游戏模式自动切换.ps1`、`信标.ps1`）。新增脚本请归入最贴近的现有分类；确实没有合适分类再新建编号目录，并在本表补一行。完整放置与命名规则见 [工作区规范](../.agents/rules/workspace.md)。
+12 个分类目录（`00_工作区治理` 框架 + `01`–`11` 用途分类）。新增脚本请归入最贴近的现有分类；确实没有合适分类再新建编号目录，并在本表补一行。完整放置与命名规则见 [工作区规范](../.agents/rules/workspace.md)。
+
+> **框架化（2026-12-13）**：工作区治理从「两个各自为政的脚本」收成「主程序 + 组件」。`check-workspace.ps1`（04 类）与 `workspace-slim.ps1`（03 类）保留为**薄封装**，逻辑单一真源在 `00_工作区治理/components/`；活体保护清单、体积阈值、H 盘归档根统一在 `config/workspace.config.json`，改规则只改配置，不再到处改脚本。
 
 ## 逐脚本明细（2026-12-01 从根 README「脚本索引」原样迁入）
 
 > 下面各节内容未改写，只是换了位置；脚本名均相对本目录对应分类子目录。
+
+### 00_工作区治理 — 治理框架（主程序 + 组件）
+| 文件 | 作用 |
+|---|---|
+| `workspace.ps1` | **主入口/调度器**：`check` / `slim` / `index` / `archive` / `help`。稳定的总接口，内部换组件不影响调用方 |
+| `lib/Workspace.psm1` | 共享库：根路径推导、配置加载、体积统计、任务夹枚举、活体判定、索引合并、参数解析。组件都从这里取公共能力 |
+| `config/workspace.config.json` | **单一配置**：活体保护清单、体积阈值、H 盘归档根、可清理类别。改规则只改这里 |
+| `components/check.ps1` | 组件：规范只读自检（命名/分层/索引覆盖/活体）。旧 `04_规则审计/check-workspace.ps1` 薄封装到此 |
+| `components/slim.ps1` | 组件：膨胀体检（依赖/构建/缓存/临时profile/日志、超限任务夹与大文件）。旧 `03_工作区扫描/workspace-slim.ps1` 薄封装到此 |
+| `components/index.ps1` | 组件：任务索引覆盖校验与按月统计（`-Missing` 列出未进索引的任务夹） |
+| `components/archive.ps1` | 组件：老任务按月打包迁出（默认 dry-run，`-Apply` 打包→解压校验→移除原夹，自动跳过活体） |
+
+用法示例：
+```powershell
+pwsh -NoProfile -File 脚本库\00_工作区治理\workspace.ps1 check
+pwsh -NoProfile -File 脚本库\00_工作区治理\workspace.ps1 slim -Apply -Categories cache,logs
+pwsh -NoProfile -File 脚本库\00_工作区治理\workspace.ps1 archive -Month 2026-11 -Apply
+```
 
 ### 01_git账号验证 — Git 账号检查 / 验证 / 邮箱修复
 | 脚本 | 作用 |

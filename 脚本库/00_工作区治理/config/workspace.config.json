@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "description": "工作区治理框架单一配置。所有治理脚本从本文件读路径、阈值与活体清单，改规则只改这里。",
+  "paths": {
+    "archive": "01_任务归档",
+    "indexDir": "01_任务归档\\_索引",
+    "projects": "02_项目代码",
+    "backup": "03_备份",
+    "handbook": "本地AI使用手册"
+  },
+  "external": {
+    "archiveRoot": "H:\\_归档",
+    "installerArchive": "H:\\_归档\\安装包归档",
+    "migrateRoot": "H:\\_归档\\AIrenwu-备份\\20261213_整理迁出",
+    "monthlyPackDir": "H:\\_归档\\AIrenwu-备份\\历史任务归档"
+  },
+  "thresholds": {
+    "bigTaskMB": 200,
+    "bigFileMB": 10
+  },
+  "strictFrom": "2026-12-02",
+  "protected": [
+    { "path": "01_任务归档\\2026-10-10_桌面核心脚本", "reason": "计划任务 WindowCenter 常驻 watch.py" },
+    { "path": "01_任务归档\\2026-11-25_电源按钮锁死休眠", "reason": "48 个脚本硬编码 $root，根层 log 有未知写入者" },
+    { "path": "01_任务归档\\2026-11-27_瑞克莫蒂S01视频讲解准备\\05_第一集精讲", "reason": "CapCut 草稿写死素材路径" },
+    { "path": "02_项目代码\\dsh-preset-switcher", "reason": "DSH profile 以 link: 引用" },
+    { "path": "03_备份\\archived-cleanup-20261115", "reason": "node_modules 是 Junction，指向活体依赖" }
+  ],
+  "protectedExternal": [
+    { "path": "D:\\AI-Tool-State\\fullindex", "reason": "自建 Everything 兼容索引" },
+    { "path": "D:\\AI-Tool-State\\Everything", "reason": "自建 Everything 兼容索引" }
+  ],
+  "cleanableCategories": {
+    "deps": ["node_modules", ".venv", "venv", "__pycache__", "site-packages"],
+    "build": ["bin", "obj", "dist", "build", "target", ".next", ".nuxt"],
+    "cache": ["Cache", "GPUCache", "Code Cache", "DawnWebGPUCache", "DawnGraphiteCache", ".pnpm-store", ".cache"],
+    "tmpprofile": ["verify-profile-*"],
+    "logs": ["*.log"]
+  }
+}

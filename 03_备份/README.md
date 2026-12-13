@@ -1,6 +1,6 @@
 # 03_备份 · 备份清单
 
-> 本目录是各类**原件 / 配置 / 数据库 / 代码快照备份**，当前 **26** 套（2026-12-13 迁出 dsh-better-sidebar、Folia低功耗两套到 H 盘并删 Folia 官方档案的浏览器缓存；2026-12-13 新增 headroom-upstream-to-magpie、wire-guard-refactor；2026-12-11 实测校准）。
+> 本目录是各类**原件 / 配置 / 数据库 / 代码快照备份**，当前 **27** 套（2026-12-13 迁出 dsh-better-sidebar、Folia低功耗两套到 H 盘并删 Folia 官方档案的浏览器缓存；2026-12-13 新增 headroom-remove、headroom-upstream-to-magpie、wire-guard-refactor；2026-12-13 实测校准）。
 > 备份内部内容**不改写、不搬运**。
 > 命名惯例：`<对象>-原件备份-<日期>`、`<对象>_<版本或日期>`；一次性废弃脚本归 `_已废弃脚本归档_<日期>`。
 > **去重原则（2026-11-30 起）**：同一对象的连续快照若确认是「严格子集」关系（后者包含前者全部文件），只留最新一套，更旧的压成一个 zip 留档，不再平铺成 N 个目录。
@@ -48,6 +48,7 @@
 | Folia官方用户档案_20261202 | 4112 | ~119MB | 官方 Folia 0.8.2 用户档案副本（2026-12-13 已删浏览器缓存子目录约 130MB） | 候选版档案继承前的官方原件回滚点；树哈希原为 `7aa58d45...`（删缓存后已变，不再校验整树） |
 | cs2_调优_20261206_201517 | 4 | 0.02MB | 电源计划_原值.txt、cs2_machine_convars.vcfg、cs2_user_convars_0_slot0.vcfg、cs2_video.txt | CS2 帧率与视频设置调优前的回滚点：拷回原路径即还原 convar 与视频配置，电源方案原值可供 powercfg 回退 |
 | 注册表备份 | 1 + README | <0.01MB | `HKCU_Run_backup_20261206.reg`（用户自启项完整备份） | 回滚电源/自启调优用（2026-12-06）；2026-12-11 补登记入表 |
+| headroom-remove-20261213 | 3 | <0.01MB | ensure-headroom.ps1 / headroom-autostart.vbs / manifest.json 改前原件 | 移除 headroom 相关自启/清单时的回滚点；拷回原路径即还原 |
 | headroom-upstream-to-magpie-20261213 | 3 | <0.01MB | manifest.json / ensure-headroom.ps1 / providers.json 改前原件 | headroom 上游 15721(cc-switch)→3425(magpie)、客户端 provider 3425→8787 的回滚点；拷回原路径即还原 |
 | wire-guard-refactor-20261213 | 2 | <0.01MB | wire_guard.py / SKILL.md 改前原件 | wire_guard 重构（删 cc-switch headroom 守卫、保留技能库镜像/git备份/proxy看门狗三职责）的回滚点 |
 
