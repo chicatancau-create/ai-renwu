@@ -37,5 +37,5 @@ After cleanup: 9 keys left, active scheme unchanged.
 `@%SystemRoot%\...` 间接字符串，要按 GUID 兜底成人名。
 工具与账目已固化在 `G:\AIrenwu\脚本库\09_机器体检与垃圾扫描\power_schemes.py`（`--backup` 会拒绝 TEMP 落点）；
 11-03 存在 `%TEMP%\regbk` 的那份 `.reg` 已在 11-11 的更新重启里被清掉，替代基线改放
-`【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-03_后台进程盘点\02_证据日志\电源方案基线-20261115\`。（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回）
+`G:\AIrenwu\01_任务归档\2026-11-03_后台进程盘点\02_证据日志\电源方案基线-20261115\`。
 手册记录：`E:\本地AI使用手册\03-通用\03-调试与验证\踩坑-电源计划被驱动更新工具复制成同名方案且FriendlyName是REG_EXPAND_SZ.md`。

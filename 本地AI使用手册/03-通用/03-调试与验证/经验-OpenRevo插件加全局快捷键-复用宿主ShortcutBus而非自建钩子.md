@@ -41,7 +41,7 @@ tags: ["OpenRevo", "快捷键", "全局热键", "Tauri IPC", "插件", "WH_KEYBO
 - 二进制佐证（`open-revo.exe` 字符串表）：插件桥命令白名单含 `register_custom_shortcut(binding)` /
   `unregister_custom_shortcut` / `trigger_shortcut_action` / `check_hotkey_conflict`；
   `struct ShortcutBinding with 8 elements`；`Initialized OpenRevo Universal Shortcut Bus (loaded {} persistent custom shortcuts)`。
-- 本地存档：`【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-14_OpenRevo快捷键插件\02_证据日志\`（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回）
+- 本地存档：`G:\AIrenwu\01_任务归档\2026-11-14_OpenRevo快捷键插件\02_证据日志\`
 
 ## 根因分析
 
@@ -95,5 +95,5 @@ tags: ["OpenRevo", "快捷键", "全局热键", "Tauri IPC", "插件", "WH_KEYBO
 ## 关联
 
 - 相关记录：`2026-11-11_OpenRevo电池限充`、`2026-11-13_OpenRevo插件优化`
-- 相关代码：`【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-14_OpenRevo快捷键插件\04_产物\hotkey-binder\`（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回）
+- 相关代码：`G:\AIrenwu\01_任务归档\2026-11-14_OpenRevo快捷键插件\04_产物\hotkey-binder\`
 - 相关文档：同目录 `02_证据日志\宿主接口契约.md`

@@ -20,7 +20,7 @@ tags: [chcp 65001, 代码页, GBK, BOM, 编码纪律, 批量改写, 自引入回
 - 项目或功能：`G:\AIrenwu` 全库编码纪律整治（2026-11-26）
 - 环境与版本：Windows + PowerShell 5.1（没有 pwsh 时也可用 `C:\Program Files\PowerShell\7\pwsh.exe`）
 - 触发条件：脚本里既有中文、又有 `chcp 65001`（或 `chcp65001`），且没带 BOM / 能按 GBK 解码
-- 影响范围：`【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-01_CCSwitch接入WorkBuddy密钥\03_工具脚本\`（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回） 下 4 个 `.bat`
+- 影响范围：`G:\AIrenwu\01_任务归档\2026-11-01_CCSwitch接入WorkBuddy密钥\03_工具脚本\` 下 4 个 `.bat`
   （`一键接入.bat` / `停止转发.bat` / `启动转发.bat` / `回滚.bat`）被错误转成 GBK，控制台输出反成乱码
 
 ## 复现步骤
@@ -44,10 +44,10 @@ tags: [chcp 65001, 代码页, GBK, BOM, 编码纪律, 批量改写, 自引入回
 全库扫出的 7 个自带 `chcp 65001` 的 `.cmd/.bat`（登记为**合规例外**，不再动）：
 
 ```
-【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-01_CCSwitch接入WorkBuddy密钥\03_工具脚本\（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回）  一键接入.bat / 停止转发.bat / 启动转发.bat / 回滚.bat
-【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-01_DeepSeek客户端接入WorkBuddy密钥\03_工具脚本\（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回）  rollback.bat
-【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-01_任务栏透明软件隐藏\03_工具脚本\（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回）  restore-tray.bat
-【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-11_OpenRevo电池限充\03_工具脚本\（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回）  RUN-AS-ADMIN.cmd
+G:\AIrenwu\01_任务归档\2026-11-01_CCSwitch接入WorkBuddy密钥\03_工具脚本\  一键接入.bat / 停止转发.bat / 启动转发.bat / 回滚.bat
+G:\AIrenwu\01_任务归档\2026-11-01_DeepSeek客户端接入WorkBuddy密钥\03_工具脚本\  rollback.bat
+G:\AIrenwu\01_任务归档\2026-11-01_任务栏透明软件隐藏\03_工具脚本\  restore-tray.bat
+G:\AIrenwu\01_任务归档\2026-11-11_OpenRevo电池限充\03_工具脚本\  RUN-AS-ADMIN.cmd
 ```
 
 ## 根因分析

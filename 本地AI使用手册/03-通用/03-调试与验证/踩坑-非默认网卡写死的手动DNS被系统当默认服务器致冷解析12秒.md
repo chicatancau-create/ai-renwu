@@ -124,7 +124,7 @@ Set-DnsClientServerAddress -InterfaceIndex 8 -ResetServerAddresses
 - 工具升级：`E:\DeskBox\VPN\fix-network.bat` v2.0(438 行/16,151B) → **v2.1(681 行/25,555B)**，
   新增同级探针 `E:\DeskBox\VPN\fix-network.dns.ps1`(6,990B)；
   原件备份 `G:\AIrenwu\03_备份\DeskBox-原件备份-20261106\VPN\fix-network.v2.0.bat`（sha256 前 12 位 `e82f32dca824`，与原件逐字节一致）。
-- 脚本与日志：`【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-03_后台进程盘点\03_工具脚本\{cold_dns_attribution,dns_cold_probe,dns_truncate_probe,cold_path_repro,dns_srv_probe}.py`、（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回）
+- 脚本与日志：`G:\AIrenwu\01_任务归档\2026-11-03_后台进程盘点\03_工具脚本\{cold_dns_attribution,dns_cold_probe,dns_truncate_probe,cold_path_repro,dns_srv_probe}.py`、
   `{dns_dead_fix_ab2,dns_which_server,net_stability_readonly,net_stability_readonly2,optimize_wifi_power,patch_fix_network,patch_fix_network2,patch_fix_network3}.ps1|.py`；
   取证在 `02_证据日志\`。
 - 仍未动：网卡节能（`LowPowerEnable=Auto`、`RoamIndicateTh=5.中高`）、路由器 TCP:53 不应答、

@@ -32,7 +32,7 @@
 - 每个任务一个独立目录，目录名以日期开头，便于时间线追溯。
 - 交付物与中间产物分离，中间产物进 `tmp/` 或 `output/`，不污染任务根目录。
 - **标准分层（2026-11-12 整理后统一）**：`01_报告/`（报告与说明）、`02_证据日志/`（原始输出、截图、备份）、
-  `03_工具脚本/`（可重跑脚本）、`04_产物/`（交付文件，可选）。例外：`【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-11_DeepSeek崩溃修复（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回）`
+  `03_工具脚本/`（可重跑脚本）、`04_产物/`（交付文件，可选）。例外：`G:\AIrenwu\01_任务归档\2026-11-11_DeepSeek崩溃修复`
   是 pnpm workspace 功能布局，根层功能文件（package.json/pnpm-*.yaml/cordis*.yml）不动。
 - **动手前先查本机 AI 知识库**（`G:\AIrenwu\本地AI使用手册`，技能 `local-ai-handbook`）：
   任何工程类任务先检索已验证经验与踩坑记录，完工后按用户 2026-10-13 授权自动回写（汇报中说明写了什么）。
@@ -43,7 +43,7 @@
 
 （2026-11-15 起：日期任务夹在 `01_任务归档\` 下，项目夹在 `02_项目代码\` 下。）
 
-- **`【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-01_CCSwitch接入WorkBuddy密钥（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回）`**
+- **`G:\AIrenwu\01_任务归档\2026-11-01_CCSwitch接入WorkBuddy密钥`**
   - 把 WorkBuddy 网关接进 CC Switch 4.0.4 + Claude Code Haha（cc-haha）。
   - 入口 `03_工具脚本\一键接入.bat`（提示填密钥 → 备份 → 写入 → 校验 → 激活 → 重启）。
   - 回滚 `03_工具脚本\回滚.bat`（`apply_ccswitch.py --restore`，自动重启）。
@@ -88,26 +88,26 @@
     ② `_bake(mat=X)` 的 mat 必须是精灵实际压住的**该处真实底色**（卡内用 `HUD._mat_at(y)`），
     写死色会露出平色矩形。
 
-- **`【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-11_Doubao-uninstall（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回）`**
+- **`G:\AIrenwu\01_任务归档\2026-11-11_Doubao-uninstall`**
   - 豆包卸载已**全部完成**（文件系统+用户级+系统级注册表 100% 清除）；HKLM 4 项已于 2026-11-13 20:55
     经 UAC 提权删除（`03_工具脚本/doubao-hklm-worker.ps1`，独立复核 PRESENT_COUNT=0，任务完结）。
   - 回滚：`03_工具脚本/restore-registry.ps1`（registry-backup.json 存 18 键快照）。
   - 本机 reg.exe 被安全策略拉黑，注册表操作一律走 PowerShell。
 
-- **`【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-11_OpenRevo电池限充（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回）`**
+- **`G:\AIrenwu\01_任务归档\2026-11-11_OpenRevo电池限充`**
   - 60% 限充门控修复：battery-gate-keeper 插件（%APPDATA%\OpenRevo\plugins\）保活 EC 0x07C3=4；
     OpenRevoSdtPboAgent 登录任务经用户批准已禁用（备份 XML 在 `03_工具脚本/`）。
   - cmd→ps1→py 同目录相对调用，整组不可拆散；`orv_gate_probe.py` 会写 EC，非只读。
   - 详见 `01_报告/说明.md`（2026-11-12 整理时据 11-11 日记补写）。
 
-- **`【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-12_工作区整理（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回）`**
+- **`G:\AIrenwu\01_任务归档\2026-11-12_工作区整理`**
   - 全工作区规范化：12 个扁平任务目录分层到 01/02/03(/04)，根目录散落清零（debug.log 归入崩溃修复），
     删 GPUCache/NVIDIA 空壳/5 处活树 __pycache__；55 处文档与脚本路径引用同步更新。
   - **回滚**：`03_工具脚本/rollback_整理.py --execute`（清单 整理清单.csv + 被改文件原件在 02_证据日志/整理前备份）。
   - **活体未动**：WindowCenter/watch.py（2026-10-10_桌面核心脚本）、dsh-preset-switcher（DSH link 插件源，
     被 .dsh profile 与崩溃修复 package.json 双重引用）、崩溃修复 pnpm workspace、DeskBox 备份×2、workbuddy-backup。
 
-- **`【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-15_文件夹归类与大纲规矩（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回）`**（第二轮归类）
+- **`G:\AIrenwu\01_任务归档\2026-11-15_文件夹归类与大纲规矩`**（第二轮归类）
   - 51 个根文件夹归入 6 类大纲；156 文件 235 处引用 patch；WindowCenter 改路径重启；
     dsh-preset-switcher 的 node_modules 链接重建为 Junction→`02_项目代码\dsh-preset-switcher`。
   - 回滚：`03_工具脚本/organize2.py` 的搬迁日志2.tsv + `02_证据日志/整理前备份2`（被 patch 文件原件）。

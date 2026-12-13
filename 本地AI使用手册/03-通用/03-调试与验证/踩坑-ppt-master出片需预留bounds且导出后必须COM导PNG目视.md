@@ -21,7 +21,7 @@ ppt-master 的质量门是「几何 + 元数据」双重硬约束，靠肉眼估
 
 ## 触发条件与影响
 
-- 项目或功能：任何用 `D:\QoderToolkit\ppt-master` 生成 `.pptx` 的任务（本轮：【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-04_影视飓风账号分析（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回））。
+- 项目或功能：任何用 `D:\QoderToolkit\ppt-master` 生成 `.pptx` 的任务（本轮：G:\AIrenwu\01_任务归档\2026-11-04_影视飓风账号分析）。
 - 环境与版本：Windows 10.0.28000 / x64，Python 3.x（`D:\PyCharm\Python`），PowerPoint（ClickToRun）已装。
 - 触发条件：手写 23 页 SVG → 跑 `svg_quality_checker.py` → 导出 → 取证。
 - 影响范围：交付时间（一轮返工约 15 分钟）与「交付物是否真的渲染成预期样子」。
@@ -47,7 +47,7 @@ ppt-master 的质量门是「几何 + 元数据」双重硬约束，靠肉眼估
 - 预览失败原文：`File "…\svg_editor\server.py", line 39, in <module> from flask import Flask … ModuleNotFoundError: No module named 'flask'`。
 - 最终一轮：`Total files: 23 / Fully passed: 13 / With warnings: 10 / With errors: 0`，导出 `[POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=23`。
 - 递归遍历后：`TOTAL pictures 20 textshapes 566 groups 142`，与 checker 的 `carrier_receipt.totals`（image_placements 20、text_elements 566）逐项相等。
-- 留档：`【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-04_影视飓风账号分析\02_证据日志\pptx_render\s01..s23.png`（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回） 与 `contact_all.jpg`。
+- 留档：`G:\AIrenwu\01_任务归档\2026-11-04_影视飓风账号分析\02_证据日志\pptx_render\s01..s23.png` 与 `contact_all.jpg`。
 
 ## 根因分析
 
@@ -117,4 +117,4 @@ ppt-master 的质量门是「几何 + 元数据」双重硬约束，靠肉眼估
 
 - 相关记录：[[踩坑-沙箱只放行工作区致写E盘被拒且write会抹掉源码BOM]]（同属「写盘与编码」类）
 - 相关分类：03-通用 / 交付取证
-- 相关代码、命令或文档：`D:\QoderToolkit\ppt-master\references\executor-base.md` §3（bounds 与 width estimation）、`references\native-data-interface.md` §2、`【已打包】H:\_归档\AIrenwu-备份\历史任务归档\2026-11-04_影视飓风账号分析\03_工具脚本\export_slides.ps1`（解压 H:\_归档\AIrenwu-备份\历史任务归档\2026-11_任务归档.zip 取回）
+- 相关代码、命令或文档：`D:\QoderToolkit\ppt-master\references\executor-base.md` §3（bounds 与 width estimation）、`references\native-data-interface.md` §2、`G:\AIrenwu\01_任务归档\2026-11-04_影视飓风账号分析\03_工具脚本\export_slides.ps1`
