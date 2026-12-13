@@ -4,6 +4,7 @@
 
 ## 记录
 
+- [[经验-DeskBox连接异常与索引刷新死循环修复]]（verified，2026-12-13）— DeskBox 设置页「无法检测 Everything 连接」/Alt+D「Everything 当前未运行」不是索引坏了：①watchdog 跨权限读不到进程路径误判 `service missing` 每 3 秒拉进程；②usn_watch 持 `index.db` SQLite 句柄致 refresh 的 `os.replace` 必失败 → 刷新死循环（判据：`refresh finished` 后紧跟 `recent_log too large` 且计数只增不减）；③换库时旧 `-wal` 残留把新库回放成 malformed。修法=暂停时关 DB、换库连 `-wal/-shm` 一起挪+建库后 `quick_check`、SYSTEM/Session 0 拒绝建窗、闲置 60s 释放 mmap+`EmptyWorkingSet`（245MB→1.8MB，唤醒首查 120ms）
 - [[踩坑-CheatEngine中文安装路径致xmlSimple模块找不到]]（verified，2026-12-13）— CE 装在含中文目录下启动报 `module 'xmlSimple' not found`、路径里中文变 `???`：Lua 按安装目录拼 `package.path` 解析不了非 ASCII；装到纯英文路径（`D:\Tools\CheatEngine77`）即正常。判据＝报错路径含 `???` 先怀疑路径编码不是缺文件
 - [[踩坑-git白名单ignore放行顺序与重置暂存漏加回]]（verified，2026-12-13）— `!` 放行规则被后面的通配忽略覆盖（git 取最后一条匹配）+ `git rm --cached -r` 重置暂存后用窄 pathspec 重加漏文件，两者叠加会把 `_索引/*.md` 删出库。修法＝放行规则移到最后 + `git add -f` 补回 + `git diff --numstat HEAD` 确认只增不减；改 ignore 后用 `check-ignore -v` 逐个验证
 - [[踩坑-PowerShell脚本两坑-变量大小写重名与命名参数转发]]（verified，2026-12-13）— ①PowerShell 变量大小写不敏感：`[switch]$Missing` 与局部 `$missing` 同一变量，赋数组报 `Cannot convert Object[] to SwitchParameter`；②转发命名参数用数组 splat 会被当位置参数（子脚本 `-Month` 收到字面量 `-Month`），必须解析成 hashtable 再 `@splat`
