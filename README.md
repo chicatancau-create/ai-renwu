@@ -94,6 +94,7 @@ G:\AIrenwu（AI 任务工作区）的版本化备份，**双平台私有仓库**
 | `脚本库\07_机器修复与clash清理\sync-repo.ps1` | 本仓库双推入口，内置 `git add -A` | 多会话并行时会把**别人的未提交改动**卷进提交（见「日常用法」警告） |
 | 根目录临时探针散件（`_*.py` / `_tmp_*` 等） | **可能有并行会话正在写** | 属临时探针，**勿动**；工作区整理时只把**已确认无进程占用**的挪进对应任务目录（2026-11-30 处理了 26 个），不删除 |
 | `D:\AI-Tool-State\fullindex\` 与 `D:\AI-Tool-State\Everything\` | 自建 Everything 兼容全盘索引；依赖 Startup `ai-search-service.vbs`、计划任务 `AI-Index-Refresh` / `AI-Search-IPC-Watchdog`、HKLM/HKCU `voidtools\Everything` 键 | 移动/删除→DeskBox 全局搜索失效；接管清单见 `01_任务归档\2026-12-02_Everything索引任务接管\01_报告\继承清单.md` |
+| `D:\Tools\superuser\PsExec64.exe`（同目录 `PsExec.exe`） | Sysinternals PsExec v2.43，提权到 SYSTEM 跑卸载/杀 Session 0 进程/写 HKLM 靠它；不在 PATH，调用前 `Test-Path`；提权入口=`Start-Process -Verb RunAs` 先提 PsExec 自己，再 `-s -h` 派 SYSTEM 子进程 | 勿删；脚本示例与踩坑见 `本地AI使用手册\03-通用\03-调试与验证\踩坑-PsExec在普通shell装服务被拒需Start-Process提权.md` |
 
 ## 仓库设计：白名单 .gitignore
 

@@ -57,6 +57,7 @@ DeskBox 的「我的桌面 / 编程工具 / VPN」等格子是**文件夹映射*
 2. **改这个文件禁用 PowerShell 正则手改**（多层转义 `\u0022` 引号 / `\u7F16` 中文 / `\\` 反斜杠极易破坏 JSON），用 Python `json` 库读写。
 3. **判定死链**：把 `Item:` 路径还原后 `Test-Path` 该 .lnk 是否存在；注意大小写（布局存 `POWERTOYS (PREVIEW).LNK`、磁盘可能是 `PowerToys (Preview).lnk`），同一软件可能在多个分类格子。
 4. 删除前逐条 `Test-Path` 核实有效项，别按名字一刀切（本次误删 PowerToys/火绒后从备份恢复）。
+5. **卸载软件时要清的不止 `FileStackGroupOrder`（2026-12-15 补充，Herdsman 实例）**：同一图标在 `widget-layout.json` 里可能同时有 3 处记录——`items` 数组的 `{path, sortOrder}` 条目、`fileAddedAt` 字典的时间戳键、`FileStackGroupOrder` 里转义成 `\u0022…\u0022` 的字符串元素。本次三处一次清掉、写前 `ConvertFrom-Json` 校验通过、全文检索 `Herdsman` 为 0；**仅删 `.lnk` 是否足够未单独验证**（当时 DeskBox 在运行，配置改在运行中，界面是否即时消失同样未验证）。改前必备份 `widget-layout.json`。
 
 ## 适用范围与不适用范围
 

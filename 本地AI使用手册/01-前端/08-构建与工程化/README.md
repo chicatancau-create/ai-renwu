@@ -17,3 +17,5 @@
 
 - [[踩坑-vite构建报esbuild临时文件Access-is-denied-改terser加双esnext|vite build 报 esbuild 临时文件 Access is denied：改 terser + 双 target esnext]]（verified，2026-12-12）— Windows 本机 esbuild transform 服务在 Temp 写删临时文件被拒致构建中断；`build.minify:'terser'` + `build.target:'esnext'` + `esbuild.target:'esnext'` 三处同设 + `npm i -D terser`，只改 minify 不够。
 
+- [[踩坑-Vite下jsencrypt子路径导入报Missing-specifier-新版包有exports字段须从主入口导入|Vite 下 jsencrypt 子路径导入报 Missing specifier：新版包有 exports 字段，须从主入口导入]]（verified，2026-12-15）— 从 webpack 工程照抄的 `import JSEncrypt from 'jsencrypt/bin/jsencrypt.min'` 在装了 3.5.4（带 `exports` 字段）的 Vite 工程里构建失败，报 `Missing "./bin/jsencrypt.min" specifier`；旧版 3.0.0-rc.1 没有 `exports` 所以原写法可用。改成 `import JSEncrypt from 'jsencrypt'` 即可，功能不变。
+

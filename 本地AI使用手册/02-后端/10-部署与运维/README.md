@@ -10,3 +10,5 @@
 
 - [[踩坑-代码生成器勾选丢失是模板缺edit与required判断且IDE与jar双份生成器]]（verified，2026-12-13）— 勾了「编辑/必填」但生成代码没有：UI、提交、入库全正常，根因是内嵌 Velocity 模板只判 `insert/list/query`、漏 `edit` 且把 `required` 错绑 `insert`；改 `index.vue.vm` + `mapper.xml.vm` 两个模板，并注意 IDE 读 Maven 仓库、`java -jar` 读内嵌 jar 的双份陷阱，三处同改
 
+- [[踩坑-脚本调PUT-tool-gen保存生成器配置报表描述不能为空-请求体须是扁平GenTable而非嵌套|脚本调 PUT /tool/gen 保存生成器配置报「表描述不能为空」：请求体须是扁平 GenTable 而非嵌套]]（verified，2026-12-15）— 用脚本保存生成器配置时，把 `GET /tool/gen/{id}` 返回的 `{info, rows, tables}` 原样提交会报「表描述不能为空」（值其实都有）；接口接收的是单个扁平表对象，基本信息放顶层、字段列表放 `columns`。页面提交不受影响，只有自己写脚本调用时才会遇到。
+
