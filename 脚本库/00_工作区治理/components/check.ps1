@@ -30,14 +30,27 @@ if ($badName.Count -eq 0) { Out-Result 'PASS' ("{0} 个任务夹命名均为 YYY
 else { foreach ($t in $badName) { Out-Result 'FAIL' ("任务夹命名不合规：{0}" -f $t.Name) } }
 
 $layers = @('01_报告', '02_证据日志', '03_工具脚本', '04_产物', '05_原件备份', 'README.md', '已移出说明.md')
+# 已登记的历史非标准子目录（README「历史非标准子目录登记」表格第一列）视为有意保留，不再报警；
+# 未登记的历史任务夹仍报 WARN，提示补登记或归位。
+$regText = Read-Utf8 (Join-Path (Get-WorkspacePath 'archive') 'README.md')
+$registered = @{}
+$inReg = $false
+foreach ($ln in ($regText -split "`n")) {
+    if ($ln -match '^##\s*历史非标准子目录登记') { $inReg = $true; continue }
+    if ($inReg -and $ln -match '^##\s') { break }
+    if ($inReg -and $ln -match '^\|\s*(2026-\d{2}-\d{2}_[^|]+?)\s*[⚠\s]*\|') { $registered[$Matches[1].Trim()] = $true }
+}
 $legacy = 0
+$legacyUnregistered = @()
 foreach ($t in $tasks) {
     $odd = @(Get-ChildItem -LiteralPath $t.FullName -Force | Where-Object { $layers -notcontains $_.Name } | ForEach-Object { $_.Name })
     if ($odd.Count -eq 0) { continue }
     if ($t.Name.Substring(0, 10) -ge $strictFrom) { Out-Result 'FAIL' ("{0} 有非标准项：{1}" -f $t.Name, ($odd -join ', ')) }
-    else { $legacy++ }
+    elseif ($registered.ContainsKey($t.Name)) { $legacy++ }
+    else { $legacyUnregistered += $t.Name }
 }
-if ($legacy -gt 0) { Out-Result 'WARN' ("{0} 个历史任务夹含非标准子目录/散件（已在 01_任务归档\README.md「历史非标准子目录登记」，保持原样）" -f $legacy) }
+if ($legacy -gt 0) { Out-Result 'PASS' ("{0} 个历史任务夹含非标准子目录/散件，均已在 README「历史非标准子目录登记」声明，保持原样" -f $legacy) }
+foreach ($u in $legacyUnregistered) { Out-Result 'WARN' ("历史任务夹有未登记的非标准项：{0}（请补登记到 README 或归位）" -f $u) }
 
 $archive = Get-WorkspacePath 'archive'
 $idxDir = Get-WorkspacePath 'indexDir'
@@ -49,11 +62,25 @@ if ($missing.Count -eq 0) { Out-Result 'PASS' '01_任务归档 索引（主 READ
 else { foreach ($m in $missing) { Out-Result 'FAIL' ("任务夹未进索引：{0}" -f $m.Name) } }
 
 $bigTasks = @()
+$bigProtected = @()
 foreach ($t in $tasks) {
-    $sz = (Get-ChildItem -LiteralPath $t.FullName -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum
-    if ($sz -gt ($cfg.thresholds.bigTaskMB * 1MB)) { $bigTasks += ("{0}({1}MB)" -f $t.Name, [math]::Round($sz / 1MB)) }
+    # 只统计「非受保护」部分：任务夹内被 config protected 命中的子目录（如 CapCut 草稿活体）体积不计入
+    $sz = 0
+    foreach ($child in @(Get-ChildItem -LiteralPath $t.FullName -Force -ErrorAction SilentlyContinue)) {
+        if (Test-ProtectedPath $child.FullName) { continue }
+        if ($child.PSIsContainer) {
+            $sz += (Get-ChildItem -LiteralPath $child.FullName -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum
+        } else {
+            $sz += $child.Length
+        }
+    }
+    if ($sz -gt ($cfg.thresholds.bigTaskMB * 1MB)) {
+        if (Test-ProtectedPath $t.FullName) { $bigProtected += ("{0}({1}MB)" -f $t.Name, [math]::Round($sz / 1MB)) }
+        else { $bigTasks += ("{0}({1}MB)" -f $t.Name, [math]::Round($sz / 1MB)) }
+    }
 }
-if ($bigTasks.Count -gt 0) { Out-Result 'WARN' ("单任务夹 >{0}MB，建议按 workspace.md 第7节把大素材移 H:\_归档\：{1}" -f $cfg.thresholds.bigTaskMB, ($bigTasks -join '; ')) }
+if ($bigProtected.Count -gt 0) { Out-Result 'PASS' ("{0} 个 >{1}MB 的任务夹是受保护活体依赖（config protected），不移" -f $bigProtected.Count, $cfg.thresholds.bigTaskMB) }
+if ($bigTasks.Count -gt 0) { Out-Result 'WARN' ("单任务夹 >{0}MB（扣除受保护子目录后），建议按 workspace.md 第7节把大素材移 H:\_归档\：{1}" -f $cfg.thresholds.bigTaskMB, ($bigTasks -join '; ')) }
 if (-not (Test-Path -LiteralPath $idxDir)) { Out-Result 'WARN' '缺少 01_任务归档\_索引\ 按月索引目录（2026-12-13 起应有）' }
 
 $idxMain = Read-Utf8 (Join-Path $archive 'README.md')
@@ -91,7 +118,13 @@ foreach ($rel in $changed) {
 }
 if ($changedBad -eq 0) { Out-Result 'PASS' ("本次改动的 {0} 个脚本：无写死根路径、.ps1 编码合规" -f $changed.Count) }
 $legacyHard = @(git -C $root -c core.quotepath=false grep -l -i -F $root -- '*.ps1' '*.py' '*.bat' '*.cmd' '*.js' '*.mjs' 2>$null)
-if ($legacyHard.Count -gt 0) { Out-Result 'WARN' ("已入库的历史脚本仍有 {0} 个写死根路径（存量，改到时顺手修）" -f $legacyHard.Count) }
+# config historicalDataScripts 声明的是「历史数据脚本」：写死根路径是数据/匹配键，必须保留，不算缺陷
+$histData = @{}
+foreach ($hd in @($cfg.historicalDataScripts)) { if ($hd.path) { $histData[($hd.path -replace '/', '\')] = $true } }
+$legacyHardReal = @($legacyHard | Where-Object { -not $histData.ContainsKey(($_ -replace '/', '\')) })
+$legacyHardOk = @($legacyHard | Where-Object { $histData.ContainsKey(($_ -replace '/', '\')) })
+if ($legacyHardOk.Count -gt 0) { Out-Result 'PASS' ("{0} 个历史数据脚本写死根路径（config historicalDataScripts 声明为匹配键/数据，保留）" -f $legacyHardOk.Count) }
+if ($legacyHardReal.Count -gt 0) { Out-Result 'WARN' ("已入库的历史脚本仍有 {0} 个写死根路径（存量，改到时顺手修）：{1}" -f $legacyHardReal.Count, ($legacyHardReal -join '; ')) }
 
 # ---------- 5. 活体依赖仍然完好 ----------
 $watch = Join-Path $archive '2026-10-10_桌面核心脚本\03_工具脚本\watch.py'

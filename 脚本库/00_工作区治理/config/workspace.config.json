@@ -26,6 +26,9 @@
     { "path": "02_项目代码\\dsh-preset-switcher", "reason": "DSH profile 以 link: 引用" },
     { "path": "03_备份\\archived-cleanup-20261115", "reason": "node_modules 是 Junction，指向活体依赖" }
   ],
+  "historicalDataScripts": [
+    { "path": "脚本库/10_清理与空间回收/restore_selected.ps1", "reason": "回收站恢复脚本：写死的是回收站记录的原始删除路径前缀，是匹配键，改相对路径功能即失效（历史数据，必须保持写死）" }
+  ],
   "protectedExternal": [
     { "path": "D:\\AI-Tool-State\\fullindex", "reason": "自建 Everything 兼容索引" },
     { "path": "D:\\AI-Tool-State\\Everything", "reason": "自建 Everything 兼容索引" }

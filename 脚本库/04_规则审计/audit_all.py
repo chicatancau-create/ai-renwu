@@ -17,6 +17,8 @@ import urllib.error
 import urllib.request
 
 HOME = r"C:\Users\Admin"
+# 工作区根：本脚本位于 <root>\脚本库\04_规则审计\audit_all.py，向上三级即 root
+WS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LIB = r"D:\Skills"
 ACTIVE = r"D:\Skills-active"
 DISABLED = r"D:\Skills-disabled"
@@ -307,7 +309,7 @@ for f_ in ["router.py", "ops.py", "wire_agents.py", "wire_headroom.py",
     rec("PASS" if os.path.isfile(p) else "FAIL", "file %s" % f_,
         "%d B" % os.path.getsize(p) if os.path.isfile(p) else "MISSING")
 
-# stale absolute references to the pre-reorg G:\AIrenwu layout
+# stale absolute references to the pre-reorg workspace layout
 stale_refs = {}
 for f_ in os.listdir(ROUTER):
     if not f_.endswith((".py", ".md")):
@@ -463,7 +465,7 @@ for drv in ("C:\\", "D:\\", "G:\\"):
             "%.1f GB free (%.1f%%)" % (u.free / 1e9, pct))
     except OSError as e:
         rec("WARN", "free space %s" % drv, str(e))
-for cand in [r"G:\AIrenwu\03_备份", r"G:\AIrenwu\_backup"]:
+for cand in [os.path.join(WS, "03_备份"), os.path.join(WS, "_backup")]:
     if os.path.isdir(cand):
         n = sum(len(f) for _, _, f in os.walk(cand))
         rec("PASS", "backups at %s" % cand, "%d files" % n)
