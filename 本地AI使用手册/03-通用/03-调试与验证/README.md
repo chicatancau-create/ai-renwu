@@ -4,6 +4,8 @@
 
 ## 记录
 
+- [[规则-自检WARN指向已声明例外应让工具识别声明而非删保留项]]（verified，2026-12-16）— 自检/审计 WARN 若指向它自己引用的例外声明（登记表/protected/白名单），正解是让脚本读这些声明豁免已声明项、未声明违规仍报警，比原来更严且不动保留内容；功能必需的写死（回收站原始路径前缀、检测残留的正则）是数据本身，用 historicalDataScripts 白名单登记保留；归零后必须对抗测试证没放宽（造未登记违规仍应报 WARN/FAIL）
+- [[规则-多会话共享索引用干净blob暂存只提交自己的改动]]（verified，2026-12-16）— 多会话共享的 README/_索引 文件混有他人未提交内容时，`git show HEAD:` 取基线→Python 只叠加自己的改动→`git hash-object -w` + `git update-index --cacheinfo` 写暂存区，全程不碰工作区；暂存 diff 只含自己的改动、提交后工作区仍 M（他人内容未动）；分不清归属先问，别整文件 git add；遇 index.lock 先查活 git 进程别删锁；共享索引的裸 CR 断行要字节级修（splitlines 会把 \r 当换行）
 - [[踩坑-删防火墙规则报拒绝访问-普通令牌下netsh与NetSecurity都须提权]]（verified，2026-12-15）— 卸载软件后遗留的防火墙放行规则（`DisplayName`=软件名、`Program` 指向已删 exe）在普通令牌下删不掉：`Remove-NetFirewallRule` 报「拒绝访问」、`netsh advfirewall firewall delete rule` 报 `requires elevation`，`IsInRole(Administrator)=False` 即定性；修法＝把删除与复查写进临时 `.ps1`（UTF-8 带 BOM + CRLF），`Start-Process powershell -Verb RunAs -PassThru -Wait -ArgumentList '-File',<脚本>` 提权跑、结果写日志回读、跑完删临时件（会弹一次 UAC）；只按 `DisplayName` 精确匹配删，别通配批量删
 
 - [[踩坑-magpie签到parse失败-plugin-checkin时间戳双重转义]]（verified，2026-12-15）— magpie 全部账号签到失败统一报 `plugin-checkin.json doesn't parse ... cannot parse "B08:00" as "Z07:00"`：文件里 39 处时间戳的 `+08:00` 被双重转义成字面 6 字符 `B08:00`，Go 解析器（jsoniter/gjson 类）未把 `B` 还原为 `+` 直接 `time.Parse(RFC3339)` 报错；备份后**字节级**把 `B08:00` 改回 `+08:00` 即可，其余字段（msg 中文、+50 显示串）保留不动；实测每轮 tick 重读文件，热修安全不必退进程。两条铁律：①Edit 工具与 bash 内联 python -c 处理反斜杠转义都会被吞（前者退化为子串匹配、后者 `\u002` 被吃掉），必须用 .py 文件 + `bytes([0x5C,...])` 显式字节字面量；②判进程是否重读文件：修个中间态看下一轮 tick 是否报新错，报新错=重读=热修安全
