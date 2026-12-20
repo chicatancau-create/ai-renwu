@@ -82,3 +82,16 @@ tags: [git, github, push, 代理, 分块推送, curl56]
 - 相关记录：[[踩坑-Git推GitHub报TLS握手失败换SSL后端只改报错]]（握手层，与本记录不同层）、
   [[03-通用/04-工程规范与安全/规则-AtomGit与GitHub差异与国内推送判据]]
 - 相关代码：`G:\AIrenwu\脚本库\02_提交推送\push-cw-chunked.ps1`
+
+### 2026-12-20 补充：单个大提交拆不开时，代理 + HTTP/1.1 + 大 postBuffer 可一次推成功
+
+- 场景：`fullstack-code` 重构提交（约 9,300 个新文件 / 约 260MB）是**单个提交**；三端 pushurl 里 GitCode、Gitee 成功，GitHub 报 `error: RPC failed; curl 55 Send failure: Connection was reset`。分块法在这里不适用（只有一个提交，拆不开）。
+- 改法（按 URL 显式挂本机代理 + HTTP/1.1 + 大 postBuffer）：
+
+```bash
+git -c http.https://github.com.proxy=<本机代理地址>     -c http.version=HTTP/1.1     -c http.postBuffer=524288000     push https://github.com/<owner>/<repo>.git main
+```
+
+- 结果：`500d573..2ae138d  main -> main` 成功，`ls-remote` 核对一致。默认 schannel + 代理（不带 HTTP/1.1 / postBuffer）也失败过一次。
+- 同轮 `git clone --mirror` 两个大仓直连失败（`remote end hung up unexpectedly` / `early EOF`），按 URL 挂本机代理后成功。
+- 适用边界：仍是「小请求通、大传输死」的传输层重置；单文件超 100MB 仍需 LFS/拆历史。

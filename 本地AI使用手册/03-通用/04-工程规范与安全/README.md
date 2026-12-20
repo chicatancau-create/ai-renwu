@@ -74,3 +74,4 @@
 - [[规则-热门GitHub项目采用前先核星标增速改名许可与自报基准]]（verified，2026-12-13，severity medium）— 突然爆火的新仓库先核五件事：星标增速、改名史、宣传与代码是否对齐、许可、安装脚本权限；sculta 实例＝11 天 2.1 万星、v0.4.3 标题仍叫 Forma、宣传 B-rep 实为 mesh 内核、GPL-3.0、agent-setup 会改 MCP 配置；自报性能未复现，星标与倍数不能当质量证据
 - [[踩坑-批量路径替换token前界未排除连字符误伤外部路径]]（verified，2026-12-16，severity medium）— 批量改目录名时替换正则前界漏排除 `-`，`C:/carbon/validation-tools/...` 被误改成 `validation-工具脚本/...`、`tools/nginx-access.log` 被误成 `部署-access.log`；修法＝前界排除 `-`/`.` 并恢复 4 个验证配置；分开字符串参数（`os.path.join(BASE, "tools", ...)`、`ROOT / 'learn'`）与无尾斜杠路径会漏替换；改名后必须跑旧 token + 路径存在性 + md 链接 + py_compile 四件套回归
 - [[规则-三库职责与教学包例外及单一进度源]]（verified，2026-12-20，severity medium）— 三库分工：数据库=教材与正式进度、fullstack-code=代码运行与项目实践、工程师教学方案=教学方式与历史归档；资料库实验/题库为自包含教学包原地运行，不搬入代码仓库；个人进度只回写资料库进度看板；双碳历史工具归档默认不参与全栈教学
+- [[踩坑-目录重构改名后gitignore隐私规则失效会推入公开仓库]]（verified，2026-12-20，severity high）— 目录改名后 .gitignore 旧路径静默失效（`git check-ignore -v` 可判），268MB 含学生信息素材会被 add -A 推进公开仓；改名后逐条 check-ignore 实测，大批量 add 前看未跟踪规模
