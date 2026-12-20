@@ -126,7 +126,8 @@ pwsh -NoProfile -File 脚本库\00_工作区治理\workspace.ps1 archive -Month 
 `restore_from_bin.py`（解析回收站 $I 元数据证明删了什么/何时/从哪，还原技能库/默认窗口所属文件）、
 `search_recycle.py`（在回收站搜被清掉的 skill-router/headroom 文件）、
 `who_reverted.py`（追查谁在 02:23:48 回退了 D:\Skills\skill-router\router.py；shutil.copy2 保留 mtime，镜像还原是头号嫌疑）、
-`msg-organize-20261115.txt` / `msg-organize2-20261115.txt` / `msg-session-cleanup.txt`（归类/会话清理轮提交信息）
+`msg-organize-20261115.txt` / `msg-organize2-20261115.txt` / `msg-session-cleanup.txt`（归类/会话清理轮提交信息）、
+`wait-steam-then-wallpaper.ps1`（Wallpaper Engine 开机自启辅助，2026-12-17 起由 Run 项 `WallpaperEngine` 调用：等 `steam.exe` 出现且 `connection_log.txt` 有晚于本次 Steam 启动时间的 `[Logged On` 记录后再 `wallpaper64.exe -silent`；超时 900 秒仍兜底启动；路径从注册表 `SteamPath` + `libraryfolders.vdf` 推导；点源加载时只定义函数不执行主流程，便于单测）
 
 ### 08_实验与预览 — 实验 / 预览测试
 `vslang-probe.ps1` + `02_项目代码/vslang-probe/`（VSLANG A/B 实验夹具与日志）、

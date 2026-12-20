@@ -1,6 +1,6 @@
 # 目标模式技能 goal-mode：Stop 钩子持续执行到完成
 
-`verified`（2026-12-11）
+`verified`（2026-12-11，2026-12-18 更新）
 
 ## 问题
 
@@ -53,10 +53,12 @@
    `settings.local.json` 是「项目级」路径（`<cwd>/.claude/`），用户级是 `<CLAUDE_CONFIG_DIR>/settings.json`。
    写错位置钩子根本不加载（`--debug hooks` 显示 `Found 0 total hooks`）。
 
-2. **钩子命令要用 PowerShell 调用运算符 `&`**
-   本机 git bash 不可用，钩子默认由 PowerShell 执行。
-   直接写 `"D:\path\hook.cmd"` 在 PowerShell 里只是**打印字符串**，不会执行。
-   必须 `& "D:\path\hook.cmd"`。
+2. **钩子命令的写法取决于客户端的执行器（2026-12-15 修正）**
+   旧记录「本机 git bash 不可用，钩子默认由 PowerShell 执行，必须 `& "D:\path\hook.cmd"`」在 cc-haha 上不成立：cc-haha 经 `/usr/bin/bash -c` 执行钩子，`&` 开头直接报 `syntax error near unexpected token '&'`。
+   跨两种宿主都能跑的写法是 `cmd.exe //c "D:\path\hook.cmd"`（Git Bash/MSYS 下 `/c` 会被路径转换吃成 `C:\`，必须 `//c`）。详见 [[踩坑-CC-Haha钩子在Windows由bash执行-PowerShell写法报错改cmd.exe双斜杠c]]。（2026-12-18：`goal_ctl.py` 的 `_hook_command()` 已改为返回 `cmd.exe //c "<wrapper>"`，`start` 不再写回 PowerShell 写法。）
+
+2b. **`state.json` 的 `session_id` 为空会拦所有会话（2026-12-15 补）**
+   `hook()` 只在 `bound` 非空时比对；多会话环境里 `start` 若没写进 session_id，任何会话的 Stop 都会被 block。修法：把 `state.json` 的 `session_id` 设为启动目标的那个会话 id（2026-12-18 起 `cmd_hook()` 在 `session_id` 为空时自动绑定第一次收到 Stop 的会话，仍建议 `start` 时用 `--session-id` 显式指定）。
 
 3. **钩子输出会被按系统代码页解码，中文变乱码**
    用 `ensure_ascii=True` 输出纯 ASCII 的 JSON 转义，模型才读得懂；

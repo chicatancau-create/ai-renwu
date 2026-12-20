@@ -106,6 +106,13 @@ tags: [Codex, persistent, Fast, 模型目录, 派生目录, 生成物]
 - 上游能力差异：`Fast`/`persistent` 在部分线路上可能被忽略或另计费用，本机未调真实上游验证。
 - 官方模板字段若随 Codex 版本改名，缓存与补齐逻辑需重新核对（本次 0.177.4 有效）。
 
+## 2026-12-15 更新：Magpie 新版原生带 persistent，派生目录可退场
+
+- Magpie 0.1.6465 源码 `internal/provider/persistent.go` 的 `withPersistent` 会对「GPT-6.3 Astra 及以后家族 + 走 Responses」的模型自己追加 `persistent` 档（`internal/codexcat/codexcat.go` 另加 `clock` 工具；main 分支已补 `persistent_turn_budget`）。分组模型继承成员档位。
+- 实测 Magpie 重写后的 `magpie-models.json`（8 模型）里 `group/gpt-command-execute`、`jinitaimei/gpt-6.3-astra` 自带 `persistent`（`model_messages` 为空）。所以 Magpie 重写目录/Codex 回写 config 后，∞ 仍会在——不再依赖派生目录。
+- 因此本机已退场旧增强：注销计划任务 `CodexPersistentModeGuard`，备份并删除 `D:\DevCache\.codex\persistent-mode\`，config 保持 Magpie 原样（`magpie-models.json` + `high`），零后台零维护。程序仍在 `D:\AI任务\Codex持续模式\`，想要 8/8 全模型 + 完整预算可重跑 `install.ps1 -Light`。
+- 代价：只有 astra 家族模型/含它的分组有 ∞，其余模型没有；没有 24h 持续指令/预算。
+
 ## 关联
 
 - 相关记录：[[踩坑-PS5.1读UTF8无BOM大JSON误报文件损坏]]（同一套工具的自检脚本踩的坑）、

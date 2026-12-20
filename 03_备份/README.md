@@ -1,6 +1,6 @@
 # 03_备份 · 备份清单
 
-> 本目录是各类**原件 / 配置 / 数据库 / 代码快照备份**，当前 **27** 套（2026-12-13 迁出 dsh-better-sidebar、Folia低功耗两套到 H 盘并删 Folia 官方档案的浏览器缓存；2026-12-13 新增 headroom-remove、headroom-upstream-to-magpie、wire-guard-refactor；2026-12-13 实测校准）。
+> 本目录是各类**原件 / 配置 / 数据库 / 代码快照备份**，当前 **28** 套（2026-12-16 新增 dsh-profile-历史备份-20261216；2026-12-13 迁出 dsh-better-sidebar、Folia低功耗两套到 H 盘并删 Folia 官方档案的浏览器缓存；2026-12-13 新增 headroom-remove、headroom-upstream-to-magpie、wire-guard-refactor）。
 > 备份内部内容**不改写、不搬运**。
 > 命名惯例：`<对象>-原件备份-<日期>`、`<对象>_<版本或日期>`；一次性废弃脚本归 `_已废弃脚本归档_<日期>`。
 > **去重原则（2026-11-30 起）**：同一对象的连续快照若确认是「严格子集」关系（后者包含前者全部文件），只留最新一套，更旧的压成一个 zip 留档，不再平铺成 N 个目录。
@@ -51,6 +51,8 @@
 | headroom-remove-20261213 | 3 | <0.01MB | ensure-headroom.ps1 / headroom-autostart.vbs / manifest.json 改前原件 | 移除 headroom 相关自启/清单时的回滚点；拷回原路径即还原 |
 | headroom-upstream-to-magpie-20261213 | 3 | <0.01MB | manifest.json / ensure-headroom.ps1 / providers.json 改前原件 | headroom 上游 15721(cc-switch)→3425(magpie)、客户端 provider 3425→8787 的回滚点；拷回原路径即还原 |
 | wire-guard-refactor-20261213 | 2 | <0.01MB | wire_guard.py / SKILL.md 改前原件 | wire_guard 重构（删 cc-switch headroom 守卫、保留技能库镜像/git备份/proxy看门狗三职责）的回滚点 |
+| hosts_20261215_before_jetbrains.bak | 1 | <0.01MB | `C:\Windows\System32\drivers\etc\hosts` 改前原件（未含 JetBrains 钉 IP 两行） | IDEA 插件市场 hosts 钉 IP 的回滚点；拷回原路径即还原 |
+| dsh-profile-历史备份-20261216 | 38 | 0.63MB | DSH profile 历史残留：`local-patches`（memsearch 源码补丁）、`repatch-backups`、`super-agent-sync`（含 sync.mjs/zh.json/log）、`_backup_before_pnpm_install_20261112`、`_backup_before_super-agent`、`_backup_dsh-preset-unlock_nm`、`_bak-archive`、`_backup_retrypolicy_20261129`、`sync-memsearch-patches.ps1` | 2026-12-16 清理 DSH 补丁与删 dsh-super-agent 时从 profile 移出的历史件；源码补丁已还原官方原版，此套仅作回滚参考（无 Junction） |
 
 ## 备注
 

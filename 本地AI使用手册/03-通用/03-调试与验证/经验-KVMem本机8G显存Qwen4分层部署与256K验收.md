@@ -45,3 +45,9 @@ tags: [本地大模型, KVMem, PolyStrata, MoE, KV分层, 256K, Agent, 性能调
 完整报告、矩阵、原始监控、错误与配置：`01_任务归档/2026-12-14_KVMem部署与性能极限调优/`。使用说明与启停入口：该任务 `04_产物/`。
 
 适用于本机 KVMem/PolyStrata 同版本 Qwen4 MoE 分层部署与长文验收，不外推为其它模型/硬件的保证，也不把官方 8 GB 35W 卡自报速度当本机结果。
+
+## 接入 CC GUI / Codex CLI（2026-12-15 补）
+
+- 新版 codex CLI（0.179）**只认 `wire_api = "responses"`**，写 `"chat"` 会直接报 `wire_api = "chat" is no longer supported` 退出；KVMem 的 `/v1/responses` 接口可用。
+- `env_key = "OPENAI_API_KEY"` 这行要删（否则报 Missing environment variable）；KVMem 不校验鉴权，也不校验模型名（填 gpt-5.6-sol 也能跑）。
+- CC GUI（mossx.vscode-cc-gui）的 CODEX_HOME 是 `D:\DevCache\.codex`（与 `C:\Users\Admin\.codex` 同一份文件），供应商模板另存在 `C:\Users\Admin\.codemoss\config.json` 的 configToml 字符串里——**三处要同步改**，否则切换供应商会把旧值写回 config.toml。

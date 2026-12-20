@@ -12,3 +12,5 @@
 
 - [[踩坑-脚本调PUT-tool-gen保存生成器配置报表描述不能为空-请求体须是扁平GenTable而非嵌套|脚本调 PUT /tool/gen 保存生成器配置报「表描述不能为空」：请求体须是扁平 GenTable 而非嵌套]]（verified，2026-12-15）— 用脚本保存生成器配置时，把 `GET /tool/gen/{id}` 返回的 `{info, rows, tables}` 原样提交会报「表描述不能为空」（值其实都有）；接口接收的是单个扁平表对象，基本信息放顶层、字段列表放 `columns`。页面提交不受影响，只有自己写脚本调用时才会遇到。
 
+- [[踩坑-nginx改配置reload不生效是多实例混用同一conf|nginx 改了配置 reload 不生效，是多实例混用同一 conf]]（verified，2026-12-16）— `-s reload` 只发给 `logs/nginx.pid` 记录的 master；Windows 下反复起停会有两组 master/worker 混用同一 conf，真正监听端口的是另一个实例。处理：先按 PID 终止全部旧 nginx，再单一实例 `./nginx.exe -c conf/xxx.conf` 重启；改配置前先 `Get-NetTCPConnection -LocalPort <端口>` 核对监听 PID 是否等于 pid 文件。
+

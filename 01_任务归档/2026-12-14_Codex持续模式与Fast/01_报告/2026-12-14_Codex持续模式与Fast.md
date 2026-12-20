@@ -1,9 +1,9 @@
 # Codex 持续模式与Fast
 
-> 开工日期：2026-12-14　｜　最后更新：2026-12-14（同日续聊：轻模式复发 + Fast 界面门禁与 D 盘修改版）
-> 标签：`Codex` `模型目录` `持续模式` `Fast档位` `计划任务` `轻模式` `PowerShell` `MSIX` `界面补丁`
-> 验证状态：轻模式同步【已验证】；重启后桌面回写【已复现】；Fast 账户门禁【已定位】；D 盘修改版启动与闪电显示【未验证】
-> 一句话总结：Persistent/Fast 的派生模型目录仍有效，但轻模式无法阻止桌面端回写默认档位；Fast 闪电另有 ChatGPT/Bedrock 账户门禁，已制作并应用到 D 盘 Codex 副本，原 Store 包未改，修改版尚未启动验收。
+> 开工日期：2026-12-14　｜　最后更新：2026-12-15（续聊：Magpie 新版原生带 persistent，旧增强机制退场；清理旧程序与 CodexFast 副本；确认用量监视器为随 Codex 启停的轻量模式）
+> 标签：`Codex` `模型目录` `持续模式` `Fast档位` `计划任务` `轻模式` `PowerShell` `MSIX` `界面补丁` `Magpie` `清理`
+> 验证状态：轻模式同步【已验证】；重启后桌面回写【已复现】；Fast 账户门禁【已定位】；D 盘修改版启动与闪电显示【未验证】（副本已删除）；Magpie 原生 persistent【已验证】；旧增强退场与清理【已验证】；用量监视器运行状态【已验证】
+> 一句话总结：Persistent/Fast 的派生模型目录仍有效，但轻模式无法阻止桌面端回写默认档位；Fast 闪电另有 ChatGPT/Bedrock 账户门禁，已制作并应用到 D 盘 Codex 副本，原 Store 包未改，修改版尚未启动验收。2026-12-15：Magpie 新版对 astra 家族原生带 persistent，旧增强机制退场并清理；CodexFast 副本与补丁、旧程序目录均已删除；用量监视器为随 Codex 启停的轻量模式。
 
 ## 一、目标与结论
 
@@ -171,3 +171,31 @@ return r.account?.type==="chatgpt"||r.account?.type==="amazonBedrock"
 4. **更新边界**：D 盘修改版不随 Store 自动更新；Codex 更新后不得把当前哈希/目标文件名/门禁代码强行套到新版，应重新定位与验证。
 5. **能力边界**：Fast 闪电只代表客户端允许选择 Fast；此前记录的上游完成响应为标准档，实际加速仍未证明。Persistent 的 24 小时预算同样未做付费上游实测。
 6. **是否建议回写手册**：是。建议补充「Codex 桌面 Fast 控件有账户类型门禁，模型目录字段正确不等于第三方供应商显示闪电」及「Store WindowsApps 修改遇 ACL 后仍拒写时，不要继续放宽权限；D 盘副本需单独验证与维护」。本轮受限归档不执行手册回写。
+
+## 九、2026-12-15 续记：Magpie 新版原生带 persistent，旧增强机制退场
+
+- **现象**：用户在 Magpie 里换过模型（14:56 Magpie applied codex model=group/gpt-command-execute、effort=max；14:57 Codex 重启并把 config 写回 `model_catalog_json = "magpie-models.json"`、`model_reasoning_effort = "high"`），按旧经验以为持续模式会被冲掉，但 Codex 里 ∞ 仍在。
+- **原因**：Magpie 0.1.6465 源码 `internal/provider/persistent.go` 的 `withPersistent` 对「GPT-6.3 Astra 及以后家族、走 Responses API」的模型自己追加 `persistent` 档；`internal/codexcat/codexcat.go` 还给它加 `clock` 工具（main 分支已补 `persistent_turn_budget`，本机版本还没有）。分组模型继承成员档位。14:56 重写后的 `magpie-models.json`（8 模型）里 `group/gpt-command-execute`、`jinitaimei/gpt-6.3-astra` 自带 `persistent`（`model_messages` 为空）。所以 ∞ 不再依赖我们的派生目录，Magpie 每次重写都会自带。
+- **现状**：派生目录 `D:\DevCache\.codex\persistent-mode\` 停在 12-14 的 4 模型（`catalog_out_of_sync`），config 已指回 Magpie 源目录；轻模式任务 `CodexPersistentModeGuard` 下次登录还会把它翻回去 → 来回抢。
+- **处理（一次改好、零后台）**：
+  1. `Unregister-ScheduledTask -TaskName CodexPersistentModeGuard -Confirm:$false`（不跑 uninstall 的 restore，避免还原旧 config 值）。
+  2. 备份 `persistent-mode` 到 `D:\AI任务\Codex持续模式\备份\persistent-mode-20261215\` 后删除；`D:\AI任务\Codex持续模式\` 程序与备份当时保留（同日清理时已整体删除，见第十节）。
+  3. 不动 `config.toml`（保持 `magpie-models.json` + `high`）；确认无 `pm_daemon` 进程。
+- **验证**：任务已不存在、pm_daemon 0；config 仍指 `magpie-models.json`；`magpie-models.json` 中仅 `group/gpt-command-execute`、`jinitaimei/gpt-6.3-astra` 含 `persistent`。
+- **边界**：其余 6 个模型没有 ∞；无 24h 持续指令/预算（等 Magpie 更新）。想要 8/8 全模型 + 完整预算，原本可重跑 `install.ps1 -Light`（登录时同步）或 `install.ps1`（常驻）；该程序目录同日已删（见第十节），此路已不可用。
+
+## 十、2026-12-15 续记二：清理退场产物与确认用量监视器
+
+- **用户要求**：「本次没用的东西清掉」「把有用的东西留下，没用的东西再清掉」。按用户确认后删除（不可恢复，未进回收站）：
+  - `D:\AI任务\Codex持续模式\`（1.7MB）：已退场的持续模式旧程序 `pm_core.py` / `pm_daemon.py` / `pm_admin.py`、`install.ps1` / `uninstall.ps1` / `验收.ps1` / `同步持续模式.ps1` / `同步持续模式.lnk`、`README.md` / `验收报告.md`、`sandbox\`、`备份\`（含 `20261214-125636` 与 `persistent-mode-20261215`）。
+  - `D:\DevCache\.codex\persistent-mode\`（200KB，已过期派生目录，前一轮已删）。
+  - `D:\Tools\CodexFast\`（1.7GB，2886 个文件）：Store 版 Codex `26.1209.5187.0` 的整份 D 盘副本，`resources\app.asar` 已打 Fast 闪电界面补丁（SHA256 前缀 `bbe967bf…`，与 `manifest.json` 的 patched 哈希一致）；12-14 19:10 启动过一次（首次运行生成插件/技能目录），之后未再运行，无桌面/开始菜单快捷方式。
+  - `D:\AI任务\CodexFast界面补丁\`（53MB）：`patch_fast_icon.py`、`app.asar.patched`（27MB）、`备份\26.1209.41427\app.asar` + `manifest.json`、`应用Fast闪电补丁.ps1` / `还原Fast闪电补丁.ps1`（当时因 Store 目录 `Permission denied` 失败已作废）、`应用结果.json`、`ACL恢复结果.txt`、`系统写保护检查.txt`、`README.md`。仅适用于 `26.1209.5187.0`（前端 `26.1209.41427`）。
+  - 9 个 `D:\DevCache\.codex\..codex-global-state*.tmp-*`（336KB，8–10 月旧临时备份）。
+  - `E:\cc-haha\settings.json.bak.goalhook-20261215`、`D:\AI-Tool-State\goal-mode\state.json.bak.20261215`（2KB）。
+- **删除依据**：Store 版 Codex 当天已更新到 `26.1212.2500.0`，旧版 `26.1209.5187.0` 的 Store 目录已不存在，补丁脚本的 Store 路径失效；D 盘副本是旧版独立副本、无进程无快捷方式，补丁后闪电是否出现从未验证（【未验证】，随删除作废）。
+- **Codex Usage Monitor 1.3 仍保留并在运行**（用户询问）：
+  - 程序 `D:\Tools\CodexUsageMonitor\1.3\`；数据 `%LOCALAPPDATA%\CodexUsageMonitor\`（`state.json`、`ui-settings.json` 主题 `olive`）。
+  - `state.json`：`startupPhase: ready`、`injectorPid: 13656`、`port: 9335`、`startedAt: 2026-12-15T14:56:56+08:00`；进程 `node injector.mjs --watch --port 9335 --monitor-only`。
+  - **模式：轻量（随 Codex 启停），非常驻**：从「Codex Usage Monitor」图标启动 Codex（带 CDP 9335）时拉起注入器；Codex 退出后端点消失，持续 3 分钟（`TARGET_ABSENCE_EXIT_MS = 180000`）探不到就自动退出；无计划任务、无开机自启。直接启动 Codex（不带调试端口）则无统计面板，会提示先退出 Codex 再从图标启动。
+- **关联**：同会话的 Stop 钩子修复另立任务夹 `2026-12-15_修复goal-mode的Stop钩子在bash下报错`（见其报告）。
