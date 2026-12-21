@@ -4,6 +4,8 @@
 
 ## 记录
 
+- [[踩坑-磁盘日报间隔多日把累计增量误报为单日净增]]（verified，2026-12-21，severity low）— 磁盘日报脚本把上一份快照当「昨日」，11-26→12-21 隔 25 天，把 25 天累计报成「单日净增>5GB」（C +41.90、E +70.78 被标预警），实际当天新建仅 2.3GB；读报告先看「日变化（vs 日期）」的基准日期
+- [[经验-代理挡GitHubRelease与HuggingFace时用gh-release-download与hf-mirror取文件]]（verified，2026-12-21，severity medium）— 代理挡 release 资产时用 `gh release download` + SHA256 校验；huggingface.co 不通时用 hf-mirror.com 手动落到 GNM_CACHE_DIR\v4_0\；Windows bsdtar 解 .tar.zst 报窗口内存不足时用 Python zstandard max_window_size=2**31 流式提取
 - [[踩坑-批量路径替换必须限定范围并恢复外部镜像误改]]（verified，2026-12-20，severity high）— 批量替换旧代码路径时误改 `05-外部资料库` 第三方镜像 15 个文件；按替换词反向恢复后回归零残留。规则：先限定允许修改的文件集合，排除外部资料镜像与归档；先 dry-run 输出命中清单，再分批执行；替换后做旧 token 残留与路径存在性检查
 
 - [[踩坑-CC-Haha钩子在Windows由bash执行-PowerShell写法报错改cmd.exe双斜杠c]]（verified，2026-12-15，更新 2026-12-18）— cc-haha 在 Windows 用 `/usr/bin/bash -c` 执行钩子，`settings.json` 里 PowerShell 写法 `& "D:\...\goal-hook.cmd"` 每轮报 `syntax error near unexpected token '&'`；改 `cmd.exe //c "D:\..."`（`/c` 会被 Git Bash/MSYS 转成 `C:\`，必须 `//c`），并把 `D:\AI-Tool-State\goal-mode\state.json` 为空的 `session_id` 绑回目标会话（空 = 拦所有会话）；2026-12-17 复发、12-18 根治：`goal_ctl.py` 的 `_hook_command()` 改返回 `cmd.exe //c`，`cmd_hook()` 空绑定自动绑首次 Stop 的会话，`start` 不再写回 PowerShell 写法
