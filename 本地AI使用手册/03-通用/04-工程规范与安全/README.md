@@ -4,6 +4,8 @@
 
 ## 记录
 
+- [[踩坑-StartProcess提权执行含中文路径ps1脚本乱码-写文件必须带UTF8BOM]]（verified，2026-12-22，severity medium）— `Start-Process -Verb RunAs -File xxx.ps1` 提权执行时，PS5.1 按 GBK 读无 BOM 的 UTF-8 脚本，中文路径变 `鑴氭湰搴` 类乱码报「无法识别为 cmdlet」；临时脚本必须 `[IO.File]::WriteAllText($path, $script, (New-Object System.Text.UTF8Encoding $true))` 显式带 BOM
+
 - [[规则-探查推荐不等于安装授权-装软件改环境须用户明确指令]]（verified，2026-12-21，severity high）— 用户说「探查/推荐/看适不适合装」只允许只读调研与建议；计划模式批准也不等于安装授权（2026-12-21 误装 jcode 与 GNM 被要求全清）；安装软件、写用户环境变量、改 PATH 前必须等用户明确说「装」
 - [[踩坑-PS5.1读UTF8无BOM大JSON误报文件损坏]]（verified，2026-12-14）— 同一份 190KB UTF-8 无 BOM 的模型目录，PS 5.1 `Get-Content -Raw | ConvertFrom-Json` 抛 `Invalid object passed in, ':' or '}' expected. (9746)`（异常回显正文本身已乱码、读出 189,541 字符 < 190,047 字节），pwsh 7 与 Python 都正常 → 是 5.1 按代码页 936 解码把引号字节吞进汉字，**不是文件坏**；自检脚本一律 `ReadAllBytes` + `[Text.Encoding]::UTF8.GetString` 再解析，改后 14/14 → 18/18
 - [[规则-软件一律装D盘-安装器无视DIR先装C复制D再卸C]]（verified，2026-12-13，更新 2026-12-19）— 用户硬规则：软件一律装 D 盘、**绝对不装 C 盘**；NSIS 用 `/S /D=D:\Program Files\<App>`（`/D=` 放最后），Inno Setup 等不认 `/DIR` 时用「装 C→整目录复制到 D→卸 C 副本→快捷方式指 D」归位（CE 7.7）；装完必须核对实际路径、快捷方式与卸载注册表。2026-12-19 补 Argus 0.9.1 NSIS 实例

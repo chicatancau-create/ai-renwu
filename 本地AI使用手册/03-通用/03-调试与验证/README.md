@@ -4,6 +4,8 @@
 
 ## 记录
 
+- [[踩坑-WMI事件订阅直接调PowerShell会弹5.1蓝框-wscript隐藏启动器根治]]（verified，2026-12-22，severity medium）— `CommandLineEventConsumer` 是控制台子系统宿主，`powershell.exe -WindowStyle Hidden` 只隐藏 PowerShell 自身窗口、不隐藏控制台宿主，WMI 触发时桌面仍弹蓝框；改用 `wscript.exe //B //Nologo hidden-run.vbs` 启动器（GUI 子系统 + 子进程窗口样式 0）彻底消除，注册脚本模板须同步更新防覆盖
+
 - [[踩坑-磁盘日报间隔多日把累计增量误报为单日净增]]（verified，2026-12-21，severity low）— 磁盘日报脚本把上一份快照当「昨日」，11-26→12-21 隔 25 天，把 25 天累计报成「单日净增>5GB」（C +41.90、E +70.78 被标预警），实际当天新建仅 2.3GB；读报告先看「日变化（vs 日期）」的基准日期
 - [[经验-代理挡GitHubRelease与HuggingFace时用gh-release-download与hf-mirror取文件]]（verified，2026-12-21，severity medium）— 代理挡 release 资产时用 `gh release download` + SHA256 校验；huggingface.co 不通时用 hf-mirror.com 手动落到 GNM_CACHE_DIR\v4_0\；Windows bsdtar 解 .tar.zst 报窗口内存不足时用 Python zstandard max_window_size=2**31 流式提取
 - [[踩坑-批量路径替换必须限定范围并恢复外部镜像误改]]（verified，2026-12-20，severity high）— 批量替换旧代码路径时误改 `05-外部资料库` 第三方镜像 15 个文件；按替换词反向恢复后回归零残留。规则：先限定允许修改的文件集合，排除外部资料镜像与归档；先 dry-run 输出命中清单，再分批执行；替换后做旧 token 残留与路径存在性检查
