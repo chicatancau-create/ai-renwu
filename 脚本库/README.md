@@ -1,6 +1,6 @@
 # 脚本库 · 可复用脚本索引
 
-> 本目录沉淀**能重复用的脚本**，区别于 `01_任务归档/*/03_工具脚本/` 里的一次性探针。
+> 本目录沉淀**能重复用的脚本**，区别于 `G:\数据库\AI归档\*/03_工具脚本/` 里的一次性探针。
 > 分工：任务目录放「这次任务怎么查出来的」的一次性脚本；这里放「下次还会再用」的成品。
 > 本文件 = 分类导航 + 使用约定 + 逐脚本明细（2026-12-01 起逐脚本明细从根 README 迁到本文件末尾）。
 
@@ -22,6 +22,7 @@
 | 11 | `11_电源与游戏模式/` | 高性能场景自动切电源计划 + GPU 限频；`信标.ps1` 负责按软件名维护规则 |
 | 12 | `12_硬件监控/` | 硬件温度/功耗监控 |
 | 13 | `13_超权模式/` | 临时最高权限：成品是桌面 exe「系统维护模式.exe」（明文源码已删、双击进入输 yes+分钟数、借 `D:\Tools\superuser\PsExec64.exe` 弹 SYSTEM 独立「维护终端」窗口，到点/误关自动杀树退出）；不入启动项不注册任务；本目录只留 `README-使用与重建说明.md`（不记 exe 去向） |
+| 14 | `14_记忆归类/` | 工作区知识图谱（graphify）与 cc-haha 记忆库维护：`update-graph.ps1`（增量建图/更新，code/docs/all/archive/memory）、`check-graph.ps1`（体检）、`tidy-memory.ps1`（记忆备份+只读检查） |
 
 ## 使用约定
 
@@ -33,7 +34,7 @@
 
 ## 现状
 
-13 个分类目录（`00_工作区治理` 框架 + `01`–`13` 用途分类）。新增脚本请归入最贴近的现有分类；确实没有合适分类再新建编号目录，并在本表补一行。完整放置与命名规则见 [工作区规范](../.agents/rules/workspace.md)。
+14 个分类目录（`00_工作区治理` 框架 + `01`–`14` 用途分类）。新增脚本请归入最贴近的现有分类；确实没有合适分类再新建编号目录，并在本表补一行。完整放置与命名规则见 [工作区规范](../.agents/rules/workspace.md)。
 
 > **框架化（2026-12-13）**：工作区治理从「两个各自为政的脚本」收成「主程序 + 组件」。`check-workspace.ps1`（04 类）与 `workspace-slim.ps1`（03 类）保留为**薄封装**，逻辑单一真源在 `00_工作区治理/components/`；活体保护清单、体积阈值、H 盘归档根统一在 `config/workspace.config.json`，改规则只改配置，不再到处改脚本。
 
@@ -47,7 +48,7 @@
 | `workspace.ps1` | **主入口/调度器**：`check` / `slim` / `index` / `archive` / `help`。稳定的总接口，内部换组件不影响调用方 |
 | `lib/Workspace.psm1` | 共享库：根路径推导、配置加载、体积统计、任务夹枚举、活体判定、索引合并、参数解析。组件都从这里取公共能力 |
 | `config/workspace.config.json` | **单一配置**：活体保护清单、体积阈值、H 盘归档根、可清理类别。改规则只改这里 |
-| `components/check.ps1` | 组件：规范只读自检（命名/分层/索引覆盖/活体）。旧 `04_规则审计/check-workspace.ps1` 薄封装到此 |
+| `components/check.ps1` | 组件：规范只读自检（命名/分层/索引覆盖/活体）。默认全量；`-Scope archive -Task 名` 只核本次归档（报告/索引/计数），不扫历史体积与系统项。旧 `04_规则审计/check-workspace.ps1` 薄封装到此 |
 | `components/slim.ps1` | 组件：膨胀体检（依赖/构建/缓存/临时profile/日志、超限任务夹与大文件）。旧 `03_工作区扫描/workspace-slim.ps1` 薄封装到此 |
 | `components/index.ps1` | 组件：任务索引覆盖校验与按月统计（`-Missing` 列出未进索引的任务夹） |
 | `components/archive.ps1` | 组件：老任务按月打包迁出（默认 dry-run，`-Apply` 打包→解压校验→移除原夹，自动跳过活体） |
@@ -55,6 +56,7 @@
 用法示例：
 ```powershell
 pwsh -NoProfile -File 脚本库\00_工作区治理\workspace.ps1 check
+pwsh -NoProfile -File 脚本库\00_工作区治理\workspace.ps1 check -Scope archive -Task YYYY-MM-DD_任务名
 pwsh -NoProfile -File 脚本库\00_工作区治理\workspace.ps1 slim -Apply -Categories cache,logs
 pwsh -NoProfile -File 脚本库\00_工作区治理\workspace.ps1 archive -Month 2026-11 -Apply
 ```

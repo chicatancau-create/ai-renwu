@@ -3,6 +3,7 @@
 #
 # 用法：
 #   pwsh -NoProfile -File 脚本库\00_工作区治理\workspace.ps1 check
+#   pwsh -NoProfile -File 脚本库\00_工作区治理\workspace.ps1 check -Scope archive -Task YYYY-MM-DD_任务名
 #   pwsh -NoProfile -File 脚本库\00_工作区治理\workspace.ps1 slim [-Apply -Categories deps,build,cache]
 #   pwsh -NoProfile -File 脚本库\00_工作区治理\workspace.ps1 index [-Verify|-Missing]
 #   pwsh -NoProfile -File 脚本库\00_工作区治理\workspace.ps1 archive -Month 2026-10 [-Apply]
@@ -26,7 +27,7 @@ $components = @{
 if ($Command -in @('help', '-h', '--help', '/?')) {
     Write-Output '工作区治理主入口（组件化）'
     Write-Output ''
-    Write-Output '  check    规范只读自检（命名/分层/索引覆盖/活体）'
+    Write-Output '  check    规范只读自检（默认全量；-Scope archive -Task 名 只核本次归档）'
     Write-Output '  slim     膨胀体检（依赖/构建/缓存/临时profile/日志，>阈值任务夹与大文件）'
     Write-Output '  index    任务索引覆盖校验与按月统计'
     Write-Output '  archive  老任务按月打包迁出（默认 dry-run，-Apply 执行）'
