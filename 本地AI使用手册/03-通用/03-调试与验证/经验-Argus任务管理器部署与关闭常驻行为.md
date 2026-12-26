@@ -68,6 +68,15 @@ Argus 0.9.1 用 NSIS `/S /D=D:\Program Files\Argus` 装到 D 盘；默认 `close
 
 - 软件一律装 D 盘；NSIS 用 `/S /D=<路径>`，装完核对实际路径、快捷方式与卸载注册表。
 - **系统后台查询优先用 Argus（2026-12-26 增）**：查进程、开机自启、服务、资源占用、历史记录等系统后台信息，优先用 Argus 的 MCP 工具 `mcp__argus__*`（`get_overview`、`list_processes`、`list_services`、`list_startup_items`、`find_history_events`、`get_history_*`），不要先用 tasklist/Get-Process 手搓。`list_startup_items` 一次列出 HKCU/HKLM Run、启动文件夹、计划任务（含触发器和 enabled），但显示名与实际命令行可能不同（如 Node.js→CodeWeave Unified Local、Python→WindowCenter/MemSearch Tidy），需再用 `Get-ScheduledTask` 补查 Action 参数。汇报自启清单时区分「启用中/已禁用」，已禁用的不重复列成可关项；Argus 只读，关闭自启须用户点名。
+
+> 📌 **2026-12-26 补充（自启漏网复查：禁用计划任务需提权、看 `Settings.Enabled`、隐藏任务要提权枚举）**
+> - 普通权限 `Disable-ScheduledTask` 对 `FlClashAdmin`、NVIDIA 更新任务返回「拒绝访问」→ 用 `Start-Process powershell -Verb RunAs -WindowStyle Hidden -EncodedCommand <base64>` 提权执行并写日志回读。
+> - 禁用后 `Get-ScheduledTask` 的 `State` 可能仍是 `Running`（登录时启动的实例还在跑），要看 `Settings.Enabled`（或 `schtasks`）判定，别误判没禁用成功。
+> - 隐藏计划任务普通权限枚举不到（`\CloudflareWARPServiceRecovery`、`\LaoYing\RyzenTunerRecovery`），盘点自启要提权全量 `Get-ScheduledTask`；`\CloudflareWARPServiceRecovery` 是 Cloudflare 的 SessionUnlock 触发任务（`sc start CloudflareWARP cf-unlock-recovery-v1`），WARP 不用时也要禁。
+> - Run 键禁了不等于没自启：`FlClash` 的 HKCU Run 已禁用，但 `\FlClashAdmin` 计划任务仍登录拉起 → 自启项要 Run 键 + 计划任务 + 服务 + 启动文件夹 + WMI 订阅交叉核对。
+> - WMI 订阅核对：`Get-CimInstance -Namespace root/subscription -ClassName __EventFilter / CommandLineEventConsumer / ActiveScriptEventConsumer`（本机只有用户自配的 GameModeAutoSwitch 与 ProxyGuard）。
+> - `SQLWriter` 随 SQL Server 2019 LocalDB 安装（无 MSSQL 引擎服务属正常，LocalDB 无常驻服务），不是孤儿，别当残留关。
+> - 证据：`G:\数据库\AI归档\2026-12-26_开机自启清理与3dsMax按需启动\01_报告\2026-12-26_开机自启清理与3dsMax按需启动.md` 第 10–13 节。
 - 判断任务管理器类软件「关了是否占后台」：看 `closeToTray` 一类设置，并同时检查是否存在后台服务/自启/托盘监控。
 - 判断历史记录是否继续：看历史文件最后写入时间；主程序退出后服务不会代替记录。
 - 清理第三方驱动（如 PawnIO）前先查既有安装记录，不能把它当当前任务的附属物直接卸载。
