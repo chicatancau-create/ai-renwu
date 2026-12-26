@@ -67,6 +67,7 @@ Argus 0.9.1 用 NSIS `/S /D=D:\Program Files\Argus` 装到 D 盘；默认 `close
 ## 可复用规则
 
 - 软件一律装 D 盘；NSIS 用 `/S /D=<路径>`，装完核对实际路径、快捷方式与卸载注册表。
+- **系统后台查询优先用 Argus（2026-12-26 增）**：查进程、开机自启、服务、资源占用、历史记录等系统后台信息，优先用 Argus 的 MCP 工具 `mcp__argus__*`（`get_overview`、`list_processes`、`list_services`、`list_startup_items`、`find_history_events`、`get_history_*`），不要先用 tasklist/Get-Process 手搓。`list_startup_items` 一次列出 HKCU/HKLM Run、启动文件夹、计划任务（含触发器和 enabled），但显示名与实际命令行可能不同（如 Node.js→CodeWeave Unified Local、Python→WindowCenter/MemSearch Tidy），需再用 `Get-ScheduledTask` 补查 Action 参数。汇报自启清单时区分「启用中/已禁用」，已禁用的不重复列成可关项；Argus 只读，关闭自启须用户点名。
 - 判断任务管理器类软件「关了是否占后台」：看 `closeToTray` 一类设置，并同时检查是否存在后台服务/自启/托盘监控。
 - 判断历史记录是否继续：看历史文件最后写入时间；主程序退出后服务不会代替记录。
 - 清理第三方驱动（如 PawnIO）前先查既有安装记录，不能把它当当前任务的附属物直接卸载。
