@@ -76,7 +76,9 @@ Argus 0.9.1 用 NSIS `/S /D=D:\Program Files\Argus` 装到 D 盘；默认 `close
 > - Run 键禁了不等于没自启：`FlClash` 的 HKCU Run 已禁用，但 `\FlClashAdmin` 计划任务仍登录拉起 → 自启项要 Run 键 + 计划任务 + 服务 + 启动文件夹 + WMI 订阅交叉核对。
 > - WMI 订阅核对：`Get-CimInstance -Namespace root/subscription -ClassName __EventFilter / CommandLineEventConsumer / ActiveScriptEventConsumer`（本机只有用户自配的 GameModeAutoSwitch 与 ProxyGuard）。
 > - `SQLWriter` 随 SQL Server 2019 LocalDB 安装（无 MSSQL 引擎服务属正常，LocalDB 无常驻服务），不是孤儿，别当残留关。
-> - 证据：`G:\数据库\AI归档\2026-12-26_开机自启清理与3dsMax按需启动\01_报告\2026-12-26_开机自启清理与3dsMax按需启动.md` 第 10–13 节。
+> - 三轮补充：Argus `list_startup_items` 只扫当前用户 + HKLM，**不扫系统账户配置单元**（`HKU\S-1-5-18`/`.DEFAULT`/`S-1-5-19`/`S-1-5-20`）；卸载残留的失效 Run 项要提权遍历 `Registry::HKEY_USERS\*\Software\Microsoft\Windows\CurrentVersion\Run` 并用 `Test-Path` 校验目标程序（实例：GoogleDriveFS 4 处死链，已删）；`.DEFAULT` 与 `S-1-5-18` 是同一视图。
+> - 更新器常分主/副两个服务：禁了 `edgeupdate` 还有 `edgeupdatem`（Manual + ETW 触发，`sc qtriggerinfo <服务>` 可查），要一起禁。
+> - 证据：`G:\数据库\AI归档\2026-12-26_开机自启清理与3dsMax按需启动\01_报告\2026-12-26_开机自启清理与3dsMax按需启动.md` 第 10–14 节。
 - 判断任务管理器类软件「关了是否占后台」：看 `closeToTray` 一类设置，并同时检查是否存在后台服务/自启/托盘监控。
 - 判断历史记录是否继续：看历史文件最后写入时间；主程序退出后服务不会代替记录。
 - 清理第三方驱动（如 PawnIO）前先查既有安装记录，不能把它当当前任务的附属物直接卸载。
